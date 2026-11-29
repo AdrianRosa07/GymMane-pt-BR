@@ -1,5 +1,6 @@
 import java.util.Properties
-import java.io.FileInputStream
+import java.security.KeyStore
+import java.security.MessageDigest
 import com.android.build.gradle.internal.api.ApkVariantOutputImpl
 
 plugins {
@@ -9,9 +10,9 @@ plugins {
 }
 
 val keystoreProperties = Properties()
-val keystorePropertiesFile = rootProject.file("key.properties")
+val keystorePropertiesFile = rootProject.file(System.getenv("GYMMANE_SIGNING_PROPERTIES") ?: "key.properties")
 if (keystorePropertiesFile.exists()) {
-    keystoreProperties.load(FileInputStream(keystorePropertiesFile))
+    keystorePropertiesFile.inputStream().use { keystoreProperties.load(it) }
 }
 
 android {
@@ -30,7 +31,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.gymmane.app"
+        applicationId = "io.github.adrianrosa07.gymmane.ptbr"
         minSdk = 24
         targetSdk = 36
         versionCode = flutter.versionCode
@@ -42,9 +43,9 @@ android {
         includeInBundle = false
     }
 
-    if (keystorePropertiesFile.exists()) {
-        signingConfigs {
-            create("release") {
+    signingConfigs {
+        create("release") {
+            if (keystorePropertiesFile.exists()) {
                 keyAlias = keystoreProperties["keyAlias"] as String
                 keyPassword = keystoreProperties["keyPassword"] as String
                 storeFile = keystoreProperties["storeFile"]?.let { file(it) }
@@ -55,11 +56,26 @@ android {
 
     buildTypes {
         release {
-            signingConfig = if (keystorePropertiesFile.exists()) {
-                signingConfigs.getByName("release")
-            } else {
-                signingConfigs.getByName("debug")
-            }
+            signingConfig = signingConfigs.getByName("release")
+        }
+    }
+}
+
+// Refuse to distribute an APK that installed users would be unable to update.
+tasks.matching { it.name == "preReleaseBuild" }.configureEach {
+    doFirst {
+        check(keystorePropertiesFile.isFile) {
+            "Configure GYMMANE_SIGNING_PROPERTIES or android/key.properties for a release build."
+        }
+        val store = KeyStore.getInstance(
+            file(keystoreProperties.getProperty("storeFile")),
+            keystoreProperties.getProperty("storePassword").toCharArray()
+        )
+        val certificate = checkNotNull(store.getCertificate(keystoreProperties.getProperty("keyAlias")))
+        val fingerprint = MessageDigest.getInstance("SHA-256").digest(certificate.encoded)
+            .joinToString("") { "%02x".format(it) }
+        check(fingerprint == "ce0c92dc5cc8b125d62fb127b99222351f3204503bdc90e07a09e195e305b28f") {
+            "Release builds must use the GymMane PT-BR production certificate."
         }
     }
 }

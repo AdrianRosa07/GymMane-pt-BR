@@ -11,16 +11,25 @@ com registro em medidas caseiras.
 2. Abra o arquivo baixado. Se o Android pedir, autorize a instalação pelo app que abriu o arquivo.
 3. Abra o GymMane. O app requer Android 7.0 ou superior.
 
-Quem já usa o GymMane original deve exportar um backup antes de trocar de versão.
-A assinatura deste APK é diferente da original, então a troca exige desinstalar a
-versão original, instalar este APK e restaurar o backup.
+### Migrar para o GymMane PT-BR 2.5.1
+
+A edição 2.5.1 tem um identificador Android próprio e aparece no celular como **GymMane PT-BR**. Ela pode ficar instalada ao lado do **GymMane** original ou do APK PT-BR 2.5.0. Para transferir o histórico uma vez:
+
+1. No app antigo, abra **Configurações → Dados e cópia de segurança → Exportar backup**. Na versão 2.5.0, o botão diz **Exportar backup (JSON)**, mas gera um arquivo `.zip`. Salve-o em uma pasta que você consiga abrir pelo seletor de arquivos.
+2. Instale o APK 2.5.1 e abra **GymMane PT-BR**. Em **Configurações → Dados e cópia de segurança → Importar backup**, selecione o ZIP. A importação substitui o conteúdo da nova instalação. Faça isso antes de registrar treinos nela.
+3. Confira no histórico o último treino, as cargas e as repetições. Confira também suas fichas e refeições. Guarde o ZIP e mantenha o app antigo instalado até terminar a conferência.
+4. Se usava backup automático, escolha a pasta e a frequência de novo no GymMane PT-BR. O Android concede acesso à pasta separadamente para cada instalação.
+
+Nas próximas versões desta edição, abra o APK mais recente e toque em **Atualizar**. Se o Android recusar a atualização, preserve a instalação e o histórico enquanto confere a origem e a versão do arquivo.
 
 O código está disponível sob a [GPL-3.0](LICENSE) e os [termos adicionais de atribuição](ADDITIONAL_TERMS.md).
 As fontes dos dados nutricionais estão nos [créditos](CREDITS.md).
 
 ## Compilar
 
-Com Flutter 3.41.9 e o SDK do Android configurados, gere o APK com estes comandos.
+Use Flutter 3.41.9 e o SDK do Android. Para desenvolvimento, execute `flutter pub get` e `flutter build apk --debug`.
+
+Para gerar a versão de distribuição, configure `GYMMANE_SIGNING_PROPERTIES` com o caminho do arquivo privado de assinatura ou use `android/key.properties`. Ele contém `storeFile` (caminho absoluto do keystore), `storePassword`, `keyAlias` e `keyPassword`. Mantenha uma cópia de recuperação dos arquivos em armazenamento seguro fora do computador. O projeto verifica o certificado de produção para o pacote `io.github.adrianrosa07.gymmane.ptbr`. Aumente o número após o `+` em `pubspec.yaml` a cada atualização.
 
 ```sh
 flutter pub get

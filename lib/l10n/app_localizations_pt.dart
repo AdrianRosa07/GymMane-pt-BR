@@ -1412,14 +1412,14 @@ class AppLocalizationsPt extends AppLocalizations {
   String get exportCsv => 'Exportar treinos (CSV)';
 
   @override
-  String get exportBackup => 'Exportar backup (JSON)';
+  String get exportBackup => 'Exportar backup (ZIP)';
 
   @override
   String get importBackup => 'Importar backup';
 
   @override
   String get importHint =>
-      'Escolha um backup .json exportado do GymMane. Isso substituirá seus dados atuais.';
+      'Escolha o backup .zip ou .json do GymMane. A importação substitui os dados desta instalação pelos do backup.';
 
   @override
   String get import => 'Importar';
