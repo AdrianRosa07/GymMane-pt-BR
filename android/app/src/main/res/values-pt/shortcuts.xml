@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shortcut_start_short">Iniciar treino</string>
+    <string name="shortcut_start_long">Iniciar treino</string>
+    <string name="qs_today">Treino de hoje</string>
+    <string name="qs_pass">Passe da academia</string>
+</resources>

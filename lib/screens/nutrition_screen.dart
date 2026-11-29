@@ -84,9 +84,19 @@ String portionName(PortionKind k, [int n = 1]) => switch (k) {
       PortionKind.tsp => t.portionTsp(n),
       PortionKind.cup => t.portionCup(n),
       PortionKind.glass => t.portionGlass(n),
+      PortionKind.ladle => t.portionLadle(n),
     };
 
-String _servingLine(FoodEntry e, FoodItem? food) => fit.servingLabel(e);
+String _servingLine(FoodEntry e, FoodItem? food) {
+  final weight = fit.servingLabel(e);
+  final portion = food?.portion;
+  if (food == null || portion == null || food.portionGrams <= 0 || e.cooked > 0) return weight;
+  final count = e.totalGrams / food.portionGrams;
+  if (!count.isFinite) return weight;
+  final whole = count.round();
+  if (whole <= 0 || (count - whole).abs() > 0.000001) return weight;
+  return '${portionName(portion, whole)} · $weight';
+}
 
 Future<void> _copyDay(BuildContext context) async {
   final gc = context.gc;

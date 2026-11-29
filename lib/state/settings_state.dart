@@ -139,9 +139,6 @@ mixin SettingsState on FitCore, ToolsState, LibraryState {
 
   Locale get locale => localeOf(language);
 
-  void _adoptDeviceLanguage() =>
-      _applyLanguage(PlatformDispatcher.instance.locale.toLanguageTag());
-
   void _applyLanguage(String code) {
     setAppLanguage(code);
     language = appLanguage;

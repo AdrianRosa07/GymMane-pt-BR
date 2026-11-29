@@ -42,3 +42,17 @@ are unchanged.
 
 Nunito, by the Nunito Project Authors, under the SIL Open Font License
 (`assets/fonts/Nunito-OFL.txt`).
+
+## Alimentos brasileiros
+
+A composição nutricional e as porções de referência dos novos alimentos vêm da
+Tabela Brasileira de Composição de Alimentos (TBCA, USP e FoRC). Os pratos
+combinam esses alimentos em porções editáveis. O peso de uma medida caseira
+varia conforme o utensílio e o preparo.
+
+- [Arroz branco cozido, BRC0018A](https://www.tbca.net.br/base-dados-en/int_food_composition.php?cod_produto=BRC0018A)
+- [Feijão-carioca cozido com caldo, BRC0001T](https://www.tbca.net.br/base-dados-en/int_food_composition.php?cod_produto=BRC0001T)
+- [Tapioca sem recheio, BRC0906B](https://www.tbca.net.br/base-dados-en/int_food_composition.php?cod_produto=BRC0906B)
+- [Cuscuz de milho cozido, BRC0409A](https://www.tbca.net.br/base-dados-en/int_food_composition.php?cod_produto=BRC0409A)
+- [Queijo minas frescal, BRC0052G](https://www.tbca.net.br/base-dados-en/int_food_composition.php?cod_produto=BRC0052G)
+- [Pão de queijo assado, BRC0123B](https://www.tbca.net.br/base-dados-en/int_food_composition.php?cod_produto=BRC0123B)

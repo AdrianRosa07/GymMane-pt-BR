@@ -13,6 +13,7 @@ class LibraryFood {
     this.cat,
     this.approx = false,
     this.cookedYield = 0,
+    this.hasPhoto = true,
   });
 
   final String id;
@@ -24,6 +25,7 @@ class LibraryFood {
   final FoodCat? cat;
   final bool approx;
   final double cookedYield;
+  final bool hasPhoto;
 
   String get slug => id.substring(kLibraryPrefix.length);
 
@@ -34,7 +36,7 @@ class LibraryFood {
   FoodItem item(String lang) => FoodItem(
         id: id,
         name: nameFor(lang),
-        photo: 'asset:$asset',
+        photo: hasPhoto ? 'asset:$asset' : '',
         grams: 100,
         liquid: liquid,
         portion: portion,
@@ -169,6 +171,7 @@ class FoodLibrary {
         cat: cats[cell(c, 'cat')],
         approx: cell(c, 'ax').isNotEmpty,
         cookedYield: n(c, 'cy'),
+        hasPhoto: cell(c, 'photo') != '-',
       );
       foods.add(f);
       _byId[f.id] = f;

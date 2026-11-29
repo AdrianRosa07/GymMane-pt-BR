@@ -4262,6 +4262,17 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String portionLadle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cucharones rasos',
+      one: '1 cucharón raso',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get recentFoods => 'Recientes';
 
   @override

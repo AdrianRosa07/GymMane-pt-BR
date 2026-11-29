@@ -1,3 +1,37 @@
+# GymMane em português do Brasil
+
+Diário de treinos e nutrição para Android, baseado no [GymMane de InlitX](https://github.com/InlitX/GymMane).
+Esta versão foi modificada em 29 de novembro de 2026. Ela abre em português do Brasil
+e inclui pratos como arroz com feijão, tapioca com queijo minas e cuscuz de milho,
+com registro em medidas caseiras.
+
+## Instalar no Android
+
+1. No celular, abra a página de [download do APK](https://github.com/AdrianRosa07/GymMane-pt-BR/releases/latest/download/GymMane-pt-BR.apk).
+2. Abra o arquivo baixado. Se o Android pedir, autorize a instalação pelo app que abriu o arquivo.
+3. Abra o GymMane. O app requer Android 7.0 ou superior.
+
+Quem já usa o GymMane original deve exportar um backup antes de trocar de versão.
+A assinatura deste APK é diferente da original, então a troca exige desinstalar a
+versão original, instalar este APK e restaurar o backup.
+
+O código está disponível sob a [GPL-3.0](LICENSE) e os [termos adicionais de atribuição](ADDITIONAL_TERMS.md).
+As fontes dos dados nutricionais estão nos [créditos](CREDITS.md).
+
+## Compilar
+
+Com Flutter 3.41.9 e o SDK do Android configurados, gere o APK com estes comandos.
+
+```sh
+flutter pub get
+flutter build apk --release
+```
+
+O APK gerado fica em `build/app/outputs/flutter-apk/app-release.apk`.
+
+<details>
+<summary>Documentação do projeto original em inglês</summary>
+
 <div align="center">
 
 <img src="docs/screenshots/banner-en.png" alt="GymMane — Lift. Log it. Grow." width="860" />
@@ -249,3 +283,5 @@ the SIL Open Font License. [CREDITS.md](CREDITS.md) has the details.
    <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=inlitx/gymmane&type=date&legend=top-left" />
  </picture>
 </a>
+
+</details>

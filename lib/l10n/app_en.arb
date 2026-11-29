@@ -1459,6 +1459,8 @@
   "@portionCup": {"placeholders": {"count": {"type": "int"}}},
   "portionGlass": "{count, plural, one{1 glass} other{{count} glasses}}",
   "@portionGlass": {"placeholders": {"count": {"type": "int"}}},
+  "portionLadle": "{count, plural, one{1 level ladle} other{{count} level ladles}}",
+  "@portionLadle": {"placeholders": {"count": {"type": "int"}}},
   "recentFoods": "Recent",
   "recipeItems": "{count, plural, one{1 food} other{{count} foods}}",
   "@recipeItems": {"placeholders": {"count": {"type": "int"}}},

@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
   <base href="$FLUTTER_BASE_HREF">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="GymMane: free, private gym tracker. Your workouts, routines, progress and nutrition on your own server.">
+  <meta name="description" content="GymMane é um diário de academia gratuito e privado. Registre treinos, rotinas, progresso e alimentação no seu próprio servidor.">
   <meta name="theme-color" content="#0A0A0A">
   <meta name="color-scheme" content="dark">
   <meta name="mobile-web-app-capable" content="yes">
@@ -66,11 +66,10 @@
   </div>
   <script>
     (function () {
-      var es = (navigator.language || '').toLowerCase().indexOf('es') === 0;
       var text = document.getElementById('gm-text');
-      text.textContent = es ? 'Cargando…' : 'Loading…';
+      text.textContent = 'Carregando…';
       var slow = setTimeout(function () {
-        text.textContent = es ? 'La primera vez tarda un poco más. Ya casi está.' : 'The first time takes a little longer. Almost there.';
+        text.textContent = 'O primeiro acesso pode levar um pouco mais de tempo.';
       }, 6000);
       window.addEventListener('flutter-first-frame', function () {
         clearTimeout(slow);

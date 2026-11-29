@@ -6,7 +6,8 @@
   "display": "standalone",
   "background_color": "#0A0A0A",
   "theme_color": "#0A0A0A",
-  "description": "Free, private gym tracker on your own server.",
+  "lang": "pt-BR",
+  "description": "Diário de academia gratuito e privado no seu próprio servidor.",
   "orientation": "any",
   "prefer_related_applications": false,
   "icons": [

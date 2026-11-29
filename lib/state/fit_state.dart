@@ -120,7 +120,7 @@ class FitState extends FitCore
   void loadFromStore() {
     final data = withMergedExercises(Store.instance.load());
     _loading = true;
-    if (data['language'] == null) _adoptDeviceLanguage();
+    _applyLanguage(data['language'] as String? ?? kDefaultAppLanguage);
     if (data.isNotEmpty) {
       profile = Profile.fromJson((data['profile'] as Map?)?.cast<String, dynamic>() ?? {});
       if (const {'Athlete', 'Atleta', 'Name'}.contains(profile.name)) {
@@ -131,7 +131,6 @@ class FitState extends FitCore
       units = data['units'] as String? ?? 'kg';
       lengthUnits = FitCore._lengthFrom(data['lengthUnits']);
 
-      _applyLanguage(data['language'] as String? ?? language);
       restSeconds = (data['rest'] as num?)?.toInt() ?? 90;
       miniRestSeconds = (data['miniRest'] as num?)?.toInt() ?? 20;
       changeRestSeconds = (data['changeRest'] as num?)?.toInt() ?? 0;

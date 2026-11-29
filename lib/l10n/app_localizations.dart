@@ -7610,6 +7610,12 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{1 glass} other{{count} glasses}}'**
   String portionGlass(int count);
 
+  /// No description provided for @portionLadle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 level ladle} other{{count} level ladles}}'**
+  String portionLadle(int count);
+
   /// No description provided for @recentFoods.
   ///
   /// In en, this message translates to:

@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/l10n/l10n.dart';
 import 'package:gymmane/models/nutrition.dart';
 import 'package:gymmane/models/workout.dart';
+import 'package:gymmane/screens/nutrition_screen.dart' show portionName;
 import 'package:gymmane/services/food_library.dart';
 import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/services/supplement_reminder.dart';
@@ -305,6 +306,43 @@ void main() {
       expect(milk.liquid, isTrue);
       expect(milk.portion, PortionKind.glass);
       expect(milk.portionGrams, 250);
+    });
+  });
+
+  group('Brazilian foods and household measures', () {
+    setUp(() => setAppLanguage('pt'));
+    tearDown(() => setAppLanguage('en'));
+
+    test('the Brazilian catalogue exposes household portions for cooked foods', () {
+      final measures = [
+        ('arroz branco cozido', 'a:br-rice-cooked', PortionKind.tbsp, 20, '1 colher de sopa'),
+        ('feijao carioca', 'a:br-carioca-beans-cooked', PortionKind.ladle, 80, '1 concha rasa'),
+        ('queijo minas', 'a:br-minas-cheese', PortionKind.slice, 30, '1 fatia'),
+        ('cuscuz de milho', 'a:br-corn-couscous-cooked', PortionKind.slice, 70, '1 fatia'),
+      ];
+      for (final (query, id, kind, grams, label) in measures) {
+        final food = FoodLibrary.search(query, appLanguage).firstWhere((f) => f.id == id).item(appLanguage);
+        expect(food.portion, kind);
+        expect(food.portionGrams, grams);
+        expect(food.canCook, isFalse);
+        expect(food.approx, isTrue);
+        expect(food.photo, isEmpty);
+        expect(portionName(kind), label);
+      }
+      expect(portionName(PortionKind.ladle, 2), '2 conchas rasas');
+    });
+
+    test('Brazilian ready dishes resolve their ingredients and log the selected amount', () {
+      final riceAndBeans = fit.searchDishes('arroz com feijao').single;
+      expect(riceAndBeans.name, 'Arroz com feijão');
+      expect(riceAndBeans.items.map((entry) => entry.shownGrams), [80, 80]);
+      expect(riceAndBeans.total.kcal, closeTo(161.6, 0.01));
+      expect(fit.searchDishes('tapioca').single.items.map((entry) => entry.shownGrams), [60, 30]);
+      expect(fit.searchDishes('cuscuz').single.items.map((entry) => entry.shownGrams), [70, 5]);
+
+      final logged = fit.logRecipe(riceAndBeans, meal: Meal.lunch, factor: 2);
+      expect(logged.map((entry) => entry.totalGrams), [160, 160]);
+      expect(fit.totalOn(fit.nutritionDay).kcal, closeTo(323.2, 0.01));
     });
   });
 

@@ -1243,6 +1243,7 @@
   "portionTsp": "{count, plural, =1{1 cucharadita} other{{count} cucharaditas}}",
   "portionCup": "{count, plural, =1{1 taza} other{{count} tazas}}",
   "portionGlass": "{count, plural, =1{1 vaso} other{{count} vasos}}",
+  "portionLadle": "{count, plural, =1{1 cucharón raso} other{{count} cucharones rasos}}",
   "recentFoods": "Recientes",
   "recipeItems": "{count, plural, =1{1 alimento} other{{count} alimentos}}",
   "renameLabel": "Renombrar",

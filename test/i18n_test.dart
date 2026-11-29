@@ -1,6 +1,5 @@
 import 'dart:convert';
 import 'dart:io';
-import 'dart:ui' show PlatformDispatcher;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/catalog/exercise_catalog.dart';
@@ -8,6 +7,7 @@ import 'package:gymmane/l10n/catalog_es.dart';
 import 'package:gymmane/l10n/l10n.dart';
 import 'package:gymmane/models/exercise.dart';
 import 'package:gymmane/models/workout.dart';
+import 'package:gymmane/services/food_library.dart';
 import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/state/fit_state.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -65,15 +65,18 @@ void main() {
     expect(appLanguage, 'es');
   });
 
-  test('a fresh install follows the phone language', () async {
+  test('a fresh install uses Brazilian Portuguese', () async {
     SharedPreferences.setMockInitialValues({});
     await Store.instance.init();
     fit.loadFromStore();
-    final phone = PlatformDispatcher.instance.locale.languageCode.toLowerCase();
-    expect(fit.language, phone == 'es' ? 'es' : 'en');
+    expect(fit.language, 'pt');
+    expect(t.startWorkout, 'INICIAR TREINO');
+    expect(intlLocale, 'pt_BR');
+    expect(t.shortDate(DateTime(2026, 7, 16)), '16 de jul.');
+    expect(decimalSeparator, ',');
   });
 
-  test('a chosen language always beats the phone one', () async {
+  test('a saved language takes precedence over the default', () async {
     SharedPreferences.setMockInitialValues({});
     await Store.instance.init();
     fit.setLanguage('es');
@@ -81,6 +84,30 @@ void main() {
     fit.loadFromStore();
     expect(fit.language, 'es', reason: 'lo que elige el usuario manda');
     fit.setLanguage('en');
+  });
+
+  test('Brazilian Portuguese covers the interface and exercise catalogue', () {
+    setAppLanguage('pt-BR');
+    final english = jsonDecode(File('lib/l10n/app_en.arb').readAsStringSync()) as Map<String, dynamic>;
+    final brazilian = jsonDecode(File('lib/l10n/app_pt.arb').readAsStringSync()) as Map<String, dynamic>;
+    final messages = english.keys.where((key) => !key.startsWith('@'));
+    expect(messages.where((key) => !brazilian.containsKey(key)), isEmpty);
+    expect(t.ramadanFasted(2), '2 jejuns');
+    expect(t.fastLasted('12 h'), 'Durou 12 h');
+    for (final exercise in kExercises) {
+      expect(exerciseName(exercise), isNotEmpty);
+      expect(exerciseSteps(exercise), hasLength(exercise.steps.length));
+      expect(t.catalogName(exercise.id, ''), isNotEmpty, reason: exercise.id);
+      expect(t.catalogSteps(exercise.id, const []), hasLength(exercise.steps.length),
+          reason: exercise.id);
+    }
+  });
+
+  test('every ready dish has a Brazilian Portuguese name', () {
+    FoodLibrary.parseDishes(File('assets/data/dishes.tsv').readAsStringSync());
+    expect(FoodLibrary.dishes, isNotEmpty);
+    expect(FoodLibrary.dishes.where((dish) => dish.names['pt']?.isNotEmpty != true), isEmpty);
+    expect(FoodLibrary.searchDishes('cafe com leite', 'pt').single.nameFor('pt'), 'Café com leite');
   });
 
   test('the switch actually changes the language', () {

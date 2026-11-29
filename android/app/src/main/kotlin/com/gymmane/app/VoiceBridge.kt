@@ -117,7 +117,8 @@ object VoiceBridge {
         if (!ready || engine == null) return "noEngine"
         if (lang.isEmpty()) return "ok"
         return try {
-            if (engine.isLanguageAvailable(Locale.forLanguageTag(lang)) >= TextToSpeech.LANG_AVAILABLE) "ok" else "noLang"
+            val locale = Locale.forLanguageTag(lang.replace('_', '-'))
+            if (engine.isLanguageAvailable(locale) >= TextToSpeech.LANG_AVAILABLE) "ok" else "noLang"
         } catch (_: Exception) {
             "noLang"
         }
@@ -132,7 +133,9 @@ object VoiceBridge {
     private fun speak(text: String, lang: String, id: String = "gymmane") {
         val engine = tts ?: return
         try {
-            if (lang.isNotEmpty()) engine.setLanguage(Locale.forLanguageTag(lang))
+            if (lang.isNotEmpty()) {
+                engine.setLanguage(Locale.forLanguageTag(lang.replace('_', '-')))
+            }
             engine.setAudioAttributes(
                 AudioAttributes.Builder()
                     .setUsage(AudioAttributes.USAGE_ASSISTANCE_NAVIGATION_GUIDANCE)

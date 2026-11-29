@@ -4295,6 +4295,17 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
+  String portionLadle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count level ladles',
+      one: '1 level ladle',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get recentFoods => 'Ostatnie';
 
   @override

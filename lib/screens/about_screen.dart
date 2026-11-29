@@ -195,8 +195,11 @@ class AboutScreen extends StatelessWidget {
   }
 
   Widget _credits(GymColors gc) {
+    final attribution = appLanguage == 'pt'
+        ? 'Baseado no GymMane de'
+        : 'Based on GymMane by';
     final rows = <(IconData, String, String, String, Color?)>[
-      (PhosphorIconsFill.heart, t.madeWithLoveBy, _kAuthor, _kAuthorUrl, gc.accent),
+      (PhosphorIconsFill.heart, attribution, _kAuthor, _kAuthorUrl, gc.accent),
       (PhosphorIconsRegular.githubLogo, t.sourceCode, 'InlitX/GymMane', _kRepoUrl, null),
       (PhosphorIconsRegular.coffee, t.buyCoffee, 'ko-fi.com/inlitx', _kKofiUrl, null),
     ];

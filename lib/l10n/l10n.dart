@@ -39,6 +39,8 @@ String groupedInt(int n) {
 const Map<String, Map<String, String>> _catalogNames = {'es': kExerciseNameEs, 'it': kExerciseNameIt, 'pt': kExerciseNamePt, 'zh': kExerciseNameZh};
 const Map<String, Map<String, List<String>>> _catalogSteps = {'es': kExerciseStepsEs, 'it': kExerciseStepsIt, 'pt': kExerciseStepsPt, 'vi': kExerciseStepsVi, 'zh': kExerciseStepsZh};
 
+const kDefaultAppLanguage = 'pt';
+
 String appLanguage = 'en';
 AppLocalizations t = lookupAppLocalizations(const Locale('en'));
 
@@ -57,7 +59,11 @@ Locale localeOf(String code) {
 
 String languageNameOf(String code) => lookupAppLocalizations(localeOf(code)).languageName;
 
-String get intlLocale => appLanguage == 'zh_Hant' ? 'zh_TW' : appLanguage;
+String get intlLocale => switch (appLanguage) {
+      'pt' => 'pt_BR',
+      'zh_Hant' => 'zh_TW',
+      _ => appLanguage,
+    };
 
 String resolveLanguage(String code) {
   if (appLanguages.contains(code)) return code;
