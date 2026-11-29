@@ -3,12 +3,14 @@ name: Build & Release
 on:
   pull_request:
     branches: [main]
+  push:
+    branches: [main]
+    paths: [pubspec.yaml]
   workflow_dispatch:
-    inputs:
-      tag:
-        description: 'Release tag / version, e.g. v1.0.0'
-        required: true
-        type: string
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: false
 
 permissions:
   contents: read
@@ -16,9 +18,49 @@ permissions:
 # Keep local and CI builds on the same Flutter version.
 env:
   FLUTTER_VERSION: '3.41.9'
+  GH_REPO: ${{ github.repository }}
 
 jobs:
+  version:
+    runs-on: ubuntu-latest
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    outputs:
+      tag: ${{ steps.version.outputs.tag }}
+      name: ${{ steps.version.outputs.name }}
+      code: ${{ steps.version.outputs.code }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check Android version against the latest public release
+        id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          latest=$(gh release view --json tagName --jq .tagName)
+          [[ "$latest" =~ ^v[0-9]+\.[0-9]+\.[0-9]+-ptbr\.[0-9]+$ ]]
+          current=$(awk '$1=="version:" {print $2}' pubspec.yaml)
+          previous=$(git show "$latest:pubspec.yaml" | awk '$1=="version:" {print $2}')
+          if [[ "$current" == "$previous" ]]; then
+            echo "Version $current is already public."
+            exit 0
+          fi
+          [[ "$current" =~ ^([0-9]+\.[0-9]+\.[0-9]+)\+([1-9][0-9]*)$ ]]
+          name=${BASH_REMATCH[1]}
+          code=${BASH_REMATCH[2]}
+          [[ "$previous" =~ ^([0-9]+\.[0-9]+\.[0-9]+)\+([1-9][0-9]*)$ ]]
+          [[ "$(printf '%s\n' "${BASH_REMATCH[1]}" "$name" | sort -V | tail -1)" == "$name" ]]
+          (( code > ${previous##*+} ))
+          echo "tag=v$name-ptbr.$code" >> "$GITHUB_OUTPUT"
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+
   build:
+    needs: version
+    if: always() && (github.event_name == 'pull_request' || needs.version.outputs.tag != '')
     name: Test Android build
     runs-on: ubuntu-latest
 
@@ -55,47 +97,32 @@ jobs:
         run: flutter build apk --debug
 
   release:
-    name: Prepare signed release
+    name: Publish signed Android update
     permissions:
       contents: write
-    needs: build
+    needs: [version, build]
     runs-on: ubuntu-latest
-    if: github.event_name == 'workflow_dispatch'
-
-    # Reproducible build: keep the pub cache at a fixed path inside the workspace
-    # (/home/runner/work/GymMane/GymMane/.pub-cache). F-Droid relocates its build
-    # to this exact same path and uses the same PUB_CACHE, so the embedded paths
-    # match.
-    env:
-      PUB_CACHE: ${{ github.workspace }}/.pub-cache
+    if: needs.version.outputs.tag != ''
+    environment: android-production
 
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
-      - name: Set up Java
-        uses: actions/setup-java@v4
+      - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Flutter
-        uses: subosito/flutter-action@v2
+      - uses: subosito/flutter-action@v2
         with:
-          channel: stable
           flutter-version: ${{ env.FLUTTER_VERSION }}
           cache: true
 
       - name: Install dependencies
         run: flutter pub get --enforce-lockfile
 
-      # Reproducibility: the jni package bakes a unique build-id into libdartjni.so.
-      # Force --build-id=none so the native lib is deterministic. F-Droid applies
-      # this exact same patch in its recipe.
-      - name: Patch jni build-id
-        run: sed -i -e 's/-Wl,/-Wl,--build-id=none,/' "$PUB_CACHE"/hosted/pub.dev/jni-*/src/CMakeLists.txt
-
-      # Signing credentials are supplied only to the manual release job.
       - name: Set up signing
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
@@ -103,30 +130,37 @@ jobs:
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
         run: |
-          echo "$KEYSTORE_BASE64" | base64 -d > android/app/gymmane-release.jks
-          cat > android/key.properties <<EOF
-          storePassword=$KEYSTORE_PASSWORD
-          keyPassword=$KEY_PASSWORD
-          keyAlias=$KEY_ALIAS
-          storeFile=gymmane-release.jks
-          EOF
+          set -euo pipefail
+          umask 077
+          printf %s "${KEYSTORE_BASE64:?}" | base64 -d > "$RUNNER_TEMP/gymmane.p12"
+          printf '%s\n' "storeFile=$RUNNER_TEMP/gymmane.p12" "storePassword=${KEYSTORE_PASSWORD:?}" \
+            "keyAlias=${KEY_ALIAS:?}" "keyPassword=${KEY_PASSWORD:?}" > "$RUNNER_TEMP/signing.properties"
+          echo "GYMMANE_SIGNING_PROPERTIES=$RUNNER_TEMP/signing.properties" >> "$GITHUB_ENV"
 
-      - name: Build universal APK
+      - name: Build and verify universal APK
+        env:
+          VERSION_CODE: ${{ needs.version.outputs.code }}
         run: |
-          flutter build apk --release --split-debug-info=build/symbols
-          mv build/app/outputs/flutter-apk/{app-release,GymMane-pt-BR}.apk
-
-      - name: Verify signing certificate
-        run: |
-          verifier=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)
-          "$verifier" verify --print-certs build/app/outputs/flutter-apk/GymMane-pt-BR.apk > "$RUNNER_TEMP/certificate.txt"
+          set -euo pipefail
+          flutter build apk --release --no-pub
+          cp build/app/outputs/flutter-apk/app-release.apk "$RUNNER_TEMP/GymMane-pt-BR.apk"
+          bt=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)
+          "$bt" verify --print-certs "$RUNNER_TEMP/GymMane-pt-BR.apk" > "$RUNNER_TEMP/certificate.txt"
           grep -Fx 'Signer #1 certificate SHA-256 digest: ce0c92dc5cc8b125d62fb127b99222351f3204503bdc90e07a09e195e305b28f' "$RUNNER_TEMP/certificate.txt"
+          "$(dirname "$bt")/aapt" dump badging "$RUNNER_TEMP/GymMane-pt-BR.apk" > "$RUNNER_TEMP/badging.txt"
+          grep -F "package: name='io.github.adrianrosa07.gymmane.ptbr' versionCode='$VERSION_CODE'" "$RUNNER_TEMP/badging.txt"
 
-      - name: Prepare GitHub Release
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: ${{ inputs.tag }}
-          target_commitish: ${{ github.sha }}
-          name: GymMane PT-BR ${{ inputs.tag }}
-          draft: true
-          files: build/app/outputs/flutter-apk/GymMane-pt-BR.apk
+      - name: Publish verified APK on GitHub
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.version.outputs.tag }}
+          VERSION: ${{ needs.version.outputs.name }}
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" --json isDraft,targetCommitish > "$RUNNER_TEMP/release.json"; then
+            jq -e --arg commit "$GITHUB_SHA" '.isDraft and .targetCommitish == $commit' "$RUNNER_TEMP/release.json"
+          else
+            gh release create "$TAG" --draft --target "$GITHUB_SHA" --title "GymMane PT-BR $VERSION" --generate-notes
+          fi
+          gh release upload "$TAG" "$RUNNER_TEMP/GymMane-pt-BR.apk" --clobber
+          gh release edit "$TAG" --draft=false --latest

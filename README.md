@@ -11,6 +11,14 @@ com registro em medidas caseiras.
 2. Abra o arquivo baixado. Se o Android pedir, autorize a instalação pelo app que abriu o arquivo.
 3. Abra o GymMane. O app requer Android 7.0 ou superior.
 
+### Receber atualizações pelo GitHub no celular
+
+1. Instale o [Obtainium para Android](https://obtainium.imranr.dev/).
+2. No celular, abra [Adicionar GymMane PT-BR ao Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22io.github.adrianrosa07.gymmane.ptbr%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FAdrianRosa07%2FGymMane-pt-BR%22%2C%22author%22%3A%22AdrianRosa07%22%2C%22name%22%3A%22GymMane%20PT-BR%22%7D) e confirme. Você também pode colar a URL deste repositório em **Adicionar aplicativo**.
+3. Permita as notificações do Obtainium. Quando aparecer uma versão nova, toque em **Atualizar** e confirme a instalação se o Android pedir. O Obtainium acompanha as versões mesmo com o GymMane fechado.
+
+Quem prefere baixar pelo navegador pode usar sempre o link de download acima. Quem vem da edição 2.5.0 precisa fazer a migração abaixo uma vez.
+
 ### Migrar para o GymMane PT-BR 2.5.1
 
 A edição 2.5.1 tem um identificador Android próprio e aparece no celular como **GymMane PT-BR**. Ela pode ficar instalada ao lado do **GymMane** original ou do APK PT-BR 2.5.0. Para transferir o histórico uma vez:
@@ -37,6 +45,12 @@ flutter build apk --release
 ```
 
 O APK gerado fica em `build/app/outputs/flutter-apk/app-release.apk`.
+
+### Publicar uma atualização Android
+
+Envie para `main` uma nova versão de `pubspec.yaml`, por exemplo, de `2.5.1+18` para `2.5.2+19`. O GitHub Actions compara a versão com a última publicação, roda os testes e compila o APK. Ele confere o identificador, o código de versão e a assinatura antes de disponibilizar o arquivo `GymMane-pt-BR.apk` em **Releases**. O link de download e a fonte cadastrada no Obtainium continuam os mesmos.
+
+A assinatura no GitHub usa o ambiente `android-production` e os segredos `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS` e `KEY_PASSWORD`. Uma publicação que falhar pode ser executada novamente na aba **Actions**.
 
 <details>
 <summary>Documentação do projeto original em inglês</summary>
