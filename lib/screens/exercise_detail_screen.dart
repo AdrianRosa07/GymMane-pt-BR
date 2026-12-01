@@ -333,7 +333,8 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
         const SizedBox(height: 24),
       ],
     ];
-    final similar = fit.similarExercises(ex, 4);
+    final equivalents = fit.equivalentExercises(ex);
+    final similar = equivalents.isEmpty ? fit.similarExercises(ex, 4) : equivalents;
     final tail = <Widget>[
       if (desktop) ...[
         _section(gc, t.exerciseSettings),
@@ -352,7 +353,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
         const SizedBox(height: 24),
       ],
       if (similar.isNotEmpty)
-        _fold(gc, t.similar, _similarOpen, () => setState(() => _similarOpen = !_similarOpen), [
+        _fold(gc, equivalents.isEmpty ? t.similar : t.equivalentMovements, _similarOpen, () => setState(() => _similarOpen = !_similarOpen), [
           for (final s in similar) _similarRow(gc, s),
         ]),
     ];

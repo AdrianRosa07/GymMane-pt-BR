@@ -1,5 +1,11 @@
 {
   "@@locale": "pt",
+  "equivalentMovements": "Exercícios equivalentes",
+  "equivalentHint": "Mesmo movimento e músculo principal. Se você configurou um local, só aparecem os equipamentos disponíveis nele.",
+  "accumulatedFatigue": "Fadiga acumulada",
+  "fatigueNoData": "Registre séries de trabalho para estimar a recuperação. A estimativa considera os últimos oito dias.",
+  "fatigueLow": "As séries recentes indicam pouca fadiga residual nos grupos musculares.",
+  "fatigueEstimate": "{muscle} é o grupo com mais fadiga. Sem um novo treino, a previsão é chegar a 80% de recuperação em cerca de {hours} h.",
   "languageName": "Português (Brasil)",
   "vsLastMonthLabel": "{pct}% em relação ao mês passado",
   "levelStreakLabel": "Nível {level} · {streak}",

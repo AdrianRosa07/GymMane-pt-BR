@@ -9,6 +9,28 @@ class AppLocalizationsEs extends AppLocalizations {
   AppLocalizationsEs([String locale = 'es']) : super(locale);
 
   @override
+  String get equivalentMovements => 'Ejercicios equivalentes';
+
+  @override
+  String get equivalentHint =>
+      'Mismo movimiento y músculo principal. Si has configurado un lugar, solo se muestra el equipo disponible allí.';
+
+  @override
+  String get accumulatedFatigue => 'Fatiga acumulada';
+
+  @override
+  String get fatigueNoData =>
+      'Registra series de trabajo para estimar la recuperación. Se consideran los últimos ocho días.';
+
+  @override
+  String get fatigueLow => 'Las series recientes indican poca fatiga residual en los grupos musculares.';
+
+  @override
+  String fatigueEstimate(String muscle, int hours) {
+    return '$muscle es el grupo con más fatiga. Sin otra sesión, se estima que alcanzará un 80% de recuperación en unas $hours h.';
+  }
+
+  @override
   String get languageName => 'Español';
 
   @override

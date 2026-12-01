@@ -1357,6 +1357,7 @@ class _MuscleMapCardState extends State<_MuscleMapCard> {
     final heat = week ? fit.muscleHeatThisWeek : fit.muscleHeatOver(_days);
     final focus = _focus;
     final behind = week ? fit.neglectedThisWeek : fit.neglectedMuscles(_days);
+    final fatigue = fit.accumulatedFatigue();
 
     return SoftCard(
       radius: 22,
@@ -1366,6 +1367,21 @@ class _MuscleMapCardState extends State<_MuscleMapCard> {
         children: [
           _header(gc),
           const SizedBox(height: 16),
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(t.accumulatedFatigue, style: AppTheme.f(14, weight: FontWeight.w700, color: gc.text)),
+            subtitle: Text(fatigue == null
+                ? t.fatigueNoData
+                : fatigue.hours == null
+                    ? t.fatigueLow
+                    : t.fatigueEstimate(t.muscle(fatigue.muscle), fatigue.hours!)),
+            trailing: fatigue == null ? null : const Icon(Icons.chevron_right),
+            onTap: fatigue == null ? null : () => setState(() {
+              _days = 0;
+              _focus = fatigue.muscle;
+            }),
+          ),
+          const SizedBox(height: 10),
           BodyHeatMap(
             intensity: heat,
             focus: focus,

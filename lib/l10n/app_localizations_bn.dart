@@ -9,6 +9,28 @@ class AppLocalizationsBn extends AppLocalizations {
   AppLocalizationsBn([String locale = 'bn']) : super(locale);
 
   @override
+  String get equivalentMovements => 'Equivalent exercises';
+
+  @override
+  String get equivalentHint =>
+      'Same movement pattern and primary muscle. If you set a training location, only its available equipment is shown.';
+
+  @override
+  String get accumulatedFatigue => 'Accumulated fatigue';
+
+  @override
+  String get fatigueNoData =>
+      'Log working sets to estimate recovery. This estimate uses the last eight days.';
+
+  @override
+  String get fatigueLow => 'Recent working sets suggest low residual fatigue across muscle groups.';
+
+  @override
+  String fatigueEstimate(String muscle, int hours) {
+    return '$muscle has the most residual fatigue. Estimated time to 80% recovery without another session: about $hours h.';
+  }
+
+  @override
   String get languageName => 'বাংলা';
 
   @override

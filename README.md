@@ -5,6 +5,10 @@ Esta versão foi modificada em 29 de novembro de 2026. Ela abre em português do
 e inclui pratos como arroz com feijão, tapioca com queijo minas e cuscuz de milho,
 com registro em medidas caseiras.
 
+Durante um treino, abra **Trocar exercício → Exercícios equivalentes** para ver opções com o mesmo movimento e músculo principal, de acordo com o equipamento do local. As séries já concluídas continuam no histórico. A ficha de cada exercício também mostra equivalentes quando há opções.
+
+Em **Progresso → Mapa muscular → Fadiga acumulada**, toque no resumo para abrir a recuperação do grupo mais exigido. O cálculo usa as séries de trabalho dos últimos oito dias, o esforço registrado e o tempo desde cada treino.
+
 ## Instalar no Android
 
 1. No celular, abra a página de [download do APK](https://github.com/AdrianRosa07/GymMane-pt-BR/releases/latest/download/GymMane-pt-BR.apk).

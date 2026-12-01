@@ -1,6 +1,7 @@
 part of 'fit_state.dart';
 
 typedef _Best = ({double score, double weight, double volume, List<(int, double)> front});
+typedef _FatigueDose = ({double ageHours, double effort, double tau});
 
 mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineState {
   List<Exercise> recommendedExercises(int n) {
@@ -1209,12 +1210,16 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
   }
 
   Map<String, double> muscleFatigue({DateTime? now}) {
-    final at = now ?? DateTime.now();
-    final out = <String, double>{};
+    return _recentDoses(now ?? DateTime.now()).map((id, doses) => MapEntry(id, _remainingFatigue(doses, 0)));
+  }
+
+  Map<String, List<_FatigueDose>> _recentDoses(DateTime at) {
+    final out = <String, List<_FatigueDose>>{};
     final tops = _topOneRm;
     for (final s in sessions) {
+      if (s.date.isAfter(at)) continue;
       final hours = at.difference(s.date).inMinutes / 60;
-      if (hours < 0 || hours > 24 * 8) continue;
+      if (hours > 24 * 8) continue;
       final dose = <String, double>{};
       for (final e in s.exercises) {
         final top = isAssisted(e.id) ? null : tops[e.id];
@@ -1226,18 +1231,27 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
         }
       }
       for (final d in dose.entries) {
-        out[d.key] = (out[d.key] ?? 0) + d.value * math.exp(-hours / _tau(d.key, d.value));
+        (out[d.key] ??= []).add((ageHours: hours, effort: d.value, tau: _tau(d.key, d.value)));
       }
     }
     return out;
   }
 
-  int? _hoursUntil(String muscle, double limit, DateTime at) {
-    if ((muscleFatigue(now: at)[muscle] ?? 0) <= limit) return null;
+  double _remainingFatigue(List<_FatigueDose> doses, int hoursAhead) {
+    var total = 0.0;
+    for (final dose in doses) {
+      final age = dose.ageHours + hoursAhead;
+      if (age <= 24 * 8) total += dose.effort * math.exp(-age / dose.tau);
+    }
+    return total;
+  }
+
+  int? _hoursUntil(List<_FatigueDose> doses, double limit) {
+    if (_remainingFatigue(doses, 0) <= limit) return null;
     var lo = 1, hi = 24 * 9;
     while (lo < hi) {
       final mid = (lo + hi) >> 1;
-      if ((muscleFatigue(now: at.add(Duration(hours: mid)))[muscle] ?? 0) <= limit) {
+      if (_remainingFatigue(doses, mid) <= limit) {
         hi = mid;
       } else {
         lo = mid + 1;
@@ -1260,9 +1274,24 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
   }
 
   int? hoursUntilRecovery(String muscle, double target, {DateTime? now}) =>
-      _hoursUntil(muscle, _fullFatigue * (1 - target.clamp(0.0, 0.99)), now ?? DateTime.now());
+      _hoursUntil(_recentDoses(now ?? DateTime.now())[muscle] ?? const [], _fullFatigue * (1 - target.clamp(0.0, 0.99)));
 
-  int? hoursUntilRecovered(String muscle, {DateTime? now}) => _hoursUntil(muscle, _fullFatigue * 0.2, now ?? DateTime.now());
+  int? hoursUntilRecovered(String muscle, {DateTime? now}) => hoursUntilRecovery(muscle, 0.8, now: now);
+
+  ({String muscle, int? hours})? accumulatedFatigue({DateTime? now}) {
+    final doses = _recentDoses(now ?? DateTime.now());
+    String? highest;
+    var peak = 0.0;
+    for (final muscle in kMuscles) {
+      final fatigue = _remainingFatigue(doses[muscle.id] ?? const [], 0);
+      if (fatigue > peak) {
+        highest = muscle.id;
+        peak = fatigue;
+      }
+    }
+    if (highest == null) return null;
+    return (muscle: highest, hours: _hoursUntil(doses[highest]!, _fullFatigue * 0.2));
+  }
 
   List<String> stillRecovering({DateTime? now}) {
     final r = muscleRecovery(now: now);

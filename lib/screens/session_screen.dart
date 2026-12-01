@@ -2841,7 +2841,14 @@ void showSwapExerciseSheet(BuildContext context, int exIdx) {
         builder: (sheetCtx, setSheet) {
           final q = search.text.trim();
           final alts = q.isEmpty ? fit.sessionAltsFor(exIdx) : const <Exercise>[];
-          final skip = {for (final a in alts) a.id};
+          final original = fit.exerciseById(from.id);
+          final equivalents = q.isEmpty && original != null
+              ? fit.equivalentExercises(original, exclude: {
+                  for (final ex in fit.session!.exercises) ex.id,
+                  for (final ex in alts) ex.id,
+                })
+              : const <Exercise>[];
+          final skip = {for (final a in [...alts, ...equivalents]) a.id};
           final list = q.isEmpty
               ? fit.swapOptions(from.id).where((e) => !skip.contains(e.id)).toList()
               : fit.trainSearchResults(q).where((e) => !fit.inSession(e.id)).toList();
@@ -2892,8 +2899,14 @@ void showSwapExerciseSheet(BuildContext context, int exIdx) {
                           for (final ex in alts) _swapRow(sheetCtx, gc, ex, () => pick(ex)),
                           const SizedBox(height: 12),
                         ],
-                        label(q.isEmpty ? t.swapSameMuscle(muscleLabel(from.primary)) : t.results),
-                        if (list.isEmpty)
+                        if (equivalents.isNotEmpty) ...[
+                          label(t.equivalentMovements),
+                          Text(t.equivalentHint, style: AppTheme.s(12, color: gc.textSecondary)),
+                          const SizedBox(height: 10),
+                          for (final ex in equivalents) _swapRow(sheetCtx, gc, ex, () => pick(ex)),
+                        ],
+                        if (list.isNotEmpty) label(q.isEmpty ? t.swapSameMuscle(muscleLabel(from.primary)) : t.results),
+                        if (list.isEmpty && alts.isEmpty && equivalents.isEmpty)
                           Padding(
                             padding: const EdgeInsets.symmetric(vertical: 18),
                             child: Text(t.noMatches,

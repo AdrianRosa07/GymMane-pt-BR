@@ -134,6 +134,42 @@ abstract class AppLocalizations {
     Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hant'),
   ];
 
+  /// No description provided for @equivalentMovements.
+  ///
+  /// In en, this message translates to:
+  /// **'Equivalent exercises'**
+  String get equivalentMovements;
+
+  /// No description provided for @equivalentHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Same movement pattern and primary muscle. If you set a training location, only its available equipment is shown.'**
+  String get equivalentHint;
+
+  /// No description provided for @accumulatedFatigue.
+  ///
+  /// In en, this message translates to:
+  /// **'Accumulated fatigue'**
+  String get accumulatedFatigue;
+
+  /// No description provided for @fatigueNoData.
+  ///
+  /// In en, this message translates to:
+  /// **'Log working sets to estimate recovery. This estimate uses the last eight days.'**
+  String get fatigueNoData;
+
+  /// No description provided for @fatigueLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent working sets suggest low residual fatigue across muscle groups.'**
+  String get fatigueLow;
+
+  /// No description provided for @fatigueEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'{muscle} has the most residual fatigue. Estimated time to 80% recovery without another session: about {hours} h.'**
+  String fatigueEstimate(String muscle, int hours);
+
   /// This language, written in itself. Shown in the language picker.
   ///
   /// In en, this message translates to:

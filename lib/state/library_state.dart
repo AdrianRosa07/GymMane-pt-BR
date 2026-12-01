@@ -218,6 +218,22 @@ mixin LibraryState on FitCore {
 
   List<String> activeExerciseSteps(Exercise ex) => exerciseSteps(ex);
 
+  List<Exercise> equivalentExercises(Exercise from, {Set<String> exclude = const {}, int limit = 4}) {
+    final movement = exerciseMovements[from.id];
+    if (movement == null) return const [];
+    final mode = modeOf(from.id);
+    final matches = [
+      for (final ex in allExercises)
+        if (ex.id != from.id && exerciseMovements[ex.id] == movement &&
+            ex.primary == from.primary && !exclude.contains(ex.id) && !isArchived(ex.id) &&
+            fitsHere(ex) && modeOf(ex.id) == mode)
+          (ex: ex, score: ex.secondary.where(from.secondary.contains).length * 8 +
+              (ex.difficulty == from.difficulty ? 4 : 0) +
+              (ex.equipment != from.equipment ? 2 : 0) + (favorites[ex.id] == true ? 1 : 0)),
+    ]..sort((a, b) => a.score == b.score ? a.ex.name.compareTo(b.ex.name) : b.score.compareTo(a.score));
+    return [for (final match in matches.take(limit)) match.ex];
+  }
+
   List<Exercise> similarExercises(Exercise ex, int n) => allExercises
       .where((e) => e.id != ex.id && e.primary == ex.primary)
       .take(n)

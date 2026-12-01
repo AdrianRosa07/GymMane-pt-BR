@@ -27,6 +27,20 @@ void main() {
 
   tearDown(fit.saveAndExit);
 
+  test('equivalents match the movement and respect gear, exclusions and archived exercises', () {
+    final from = fit.exerciseById(bench)!;
+    final home = fit.addPlace('Casa', equipment: {'Dumbbell'});
+    fit.setActivePlace(home);
+    List<String> ids([Set<String> skip = const {}]) =>
+        fit.equivalentExercises(from, exclude: skip, limit: 50).map((e) => e.id).toList();
+    expect(ids(), contains('SpYC0Kp')); // Dumbbell bench press
+    expect(ids(), isNot(contains('yz9nUhF'))); // Dumbbell fly also targets the chest
+    expect(ids(), isNot(contains('smith-incline-bench-press')));
+    expect(ids({'SpYC0Kp'}), isNot(contains('SpYC0Kp')));
+    fit.toggleArchived('SpYC0Kp');
+    expect(ids(), isNot(contains('SpYC0Kp')));
+  });
+
   test('las opciones son del mismo músculo y no repiten lo que ya está en el entreno', () {
     fit.startRoutine(fit.routines.single);
     final options = fit.swapOptions(bench);

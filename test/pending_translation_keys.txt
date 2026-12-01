@@ -1,1 +1,7 @@
 portionLadle
+equivalentMovements
+equivalentHint
+accumulatedFatigue
+fatigueNoData
+fatigueLow
+fatigueEstimate

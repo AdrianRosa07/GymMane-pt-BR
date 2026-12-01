@@ -135,6 +135,25 @@ void main() {
     test('nothing trained means fully recovered', () {
       expect(fit.overallRecovery(), 100);
       expect(fit.stillRecovering(), isEmpty);
+      expect(fit.accumulatedFatigue(), isNull);
+    });
+
+    test('fatigue accumulates across completed workouts and falls as time passes', () {
+      final at = DateTime(2026, 9, 18, 18);
+      LoggedSession benchDay(DateTime day) => LoggedSession(day, 1200, [
+        LoggedExercise(idOf('Barbell Bench Press'), 'Bench', 'chest',
+            [for (var i = 0; i < 5; i++) LoggedSet(8, 65)]),
+      ]);
+      fit.sessions.add(benchDay(at));
+      final first = fit.accumulatedFatigue(now: at)!;
+      fit.sessions.add(benchDay(at.subtract(const Duration(hours: 12))));
+      final combined = fit.accumulatedFatigue(now: at)!;
+      expect(combined.muscle, 'chest');
+      expect(combined.hours, greaterThan(first.hours!));
+      fit.sessions.add(benchDay(at.add(const Duration(hours: 1))));
+      expect(fit.accumulatedFatigue(now: at), combined);
+      expect(fit.accumulatedFatigue(now: at.add(const Duration(days: 5)))!.hours, isNull);
+      expect(fit.accumulatedFatigue(now: at.add(const Duration(days: 10))), isNull);
     });
 
     test('a hard chest day tires the chest and it recovers in a few days', () {
