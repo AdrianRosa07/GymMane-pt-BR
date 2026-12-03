@@ -18,15 +18,17 @@ String muscleLevelName(int sets) => switch (sets) {
       _ => '',
     };
 
-Future<void> showMuscleGoalsSheet(BuildContext context) => showAppSheet<void>(
+Future<void> showMuscleGoalsSheet(BuildContext context, {bool showWeeklyProgress = false}) => showAppSheet<void>(
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
-      builder: (_) => const _MuscleGoalsSheet(),
+      builder: (_) => _MuscleGoalsSheet(showWeeklyProgress: showWeeklyProgress),
     );
 
 class _MuscleGoalsSheet extends StatefulWidget {
-  const _MuscleGoalsSheet();
+  const _MuscleGoalsSheet({required this.showWeeklyProgress});
+
+  final bool showWeeklyProgress;
 
   @override
   State<_MuscleGoalsSheet> createState() => _MuscleGoalsSheetState();
@@ -77,6 +79,7 @@ class _MuscleGoalsSheetState extends State<_MuscleGoalsSheet> {
                   child: SingleChildScrollView(
                     padding: const EdgeInsets.only(bottom: 84),
                     child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                      if (widget.showWeeklyProgress && !_month) _weeklyProgress(gc),
                       _allCard(gc),
                       if (!_month)
                         Row(children: [
@@ -106,6 +109,30 @@ class _MuscleGoalsSheetState extends State<_MuscleGoalsSheet> {
           ),
         ),
       ),
+    );
+  }
+
+  Widget _weeklyProgress(GymColors gc) {
+    final rows = fit.muscleProgress(7).where((row) => row.target > 0 && row.sets > 0).toList()
+      ..sort((a, b) => b.sets.compareTo(a.sets));
+    if (rows.isEmpty) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        for (final row in rows.take(3))
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Builder(builder: (_) {
+              final range = fit.muscleGoalRange(row.id);
+              return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text('${t.muscle(row.id)} · ${t.weekSeriesGoal(fmt(row.sets), fmt(row.target))}',
+                    style: AppTheme.s(14, color: gc.text)),
+                Text(t.weekSeriesRange(range.min, range.max),
+                    style: AppTheme.s(12, color: row.sets > range.max ? gc.warn : gc.textSecondary)),
+              ]);
+            }),
+          ),
+      ]),
     );
   }
 

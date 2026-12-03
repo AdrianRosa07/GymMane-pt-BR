@@ -180,8 +180,8 @@ class HomeScreen extends StatelessWidget {
       ],
       'week': [
             if (fit.showWeekStats) ...[
-              _section(gc, t.thisWeek, null, _weekStats(context, gc)),
-              if (fit.sessions.isNotEmpty) _away(_weeklyMuscleGoals(context, gc)),
+              _section(gc, t.thisWeek, () => showMuscleGoalsSheet(context, showWeeklyProgress: true),
+                  _weekStats(context, gc), actionLabel: t.muscleGoalsEdit),
             ],
       ],
       'routines': [
@@ -303,11 +303,11 @@ class HomeScreen extends StatelessWidget {
 
   Widget _away(Widget child, {double dim = 0.45}) => ScrollAway(radius: 22, dim: dim, child: child);
 
-  Widget _section(GymColors gc, String title, VoidCallback? onMore, Widget child) => _away(
+  Widget _section(GymColors gc, String title, VoidCallback? onMore, Widget child, {String? actionLabel}) => _away(
         Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            _heading(gc, title, onMore: onMore),
+            _heading(gc, title, onMore: onMore, actionLabel: actionLabel),
             const SizedBox(height: 14),
             child,
           ],
@@ -368,7 +368,7 @@ class HomeScreen extends StatelessWidget {
     return t.nutritionHomeDetail('${fit.energyOf(total.kcal)} ${fit.energyUnit}', total.protein.round());
   }
 
-  Widget _heading(GymColors gc, String title, {VoidCallback? onMore}) {
+  Widget _heading(GymColors gc, String title, {VoidCallback? onMore, String? actionLabel}) {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: onMore,
@@ -387,7 +387,7 @@ class HomeScreen extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(horizontal: 12),
                   alignment: Alignment.center,
                   decoration: BoxDecoration(color: gc.bgRaised, borderRadius: BorderRadius.circular(14)),
-                  child: Text(t.healthSeeAll, style: AppTheme.f(12, weight: FontWeight.w700, color: gc.text)),
+                  child: Text(actionLabel ?? t.healthSeeAll, style: AppTheme.f(12, weight: FontWeight.w700, color: gc.text)),
                 ),
             ],
           ),
@@ -618,31 +618,6 @@ class HomeScreen extends StatelessWidget {
           ],
         ),
       ),
-    );
-  }
-
-  Widget _weeklyMuscleGoals(BuildContext context, GymColors gc) {
-    final rows = fit.muscleProgress(7).where((row) => row.target > 0).toList()
-      ..sort((a, b) => b.sets.compareTo(a.sets));
-    return SoftCard(
-      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Row(children: [
-          Expanded(child: Text(t.muscleSetsList, style: AppTheme.s(15, color: gc.text))),
-          TextButton(onPressed: () => showMuscleGoalsSheet(context), child: Text(t.muscleGoalsEdit)),
-        ]),
-        for (final row in rows.take(3))
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 5),
-            child: Builder(builder: (_) {
-              final range = fit.muscleGoalRange(row.id);
-              return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text('${t.muscle(row.id)} · ${t.weekSeriesGoal(fmt(row.sets), fmt(row.target))}'),
-                Text(t.weekSeriesRange(range.min, range.max),
-                    style: AppTheme.s(12, color: row.sets > range.max ? gc.warn : gc.textSecondary)),
-              ]);
-            }),
-          ),
-      ]),
     );
   }
 

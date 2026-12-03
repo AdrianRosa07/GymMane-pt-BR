@@ -9,12 +9,15 @@ import 'package:gymmane/theme/app_colors.dart';
 import 'package:gymmane/theme/app_theme.dart';
 import 'package:gymmane/widgets/home_widget_views.dart';
 import 'package:gymmane/widgets/scroll_away.dart';
+import 'package:gymmane/widgets/ui_kit.dart' show titleCase;
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('home shows weekly muscle totals and the saved range', (tester) async {
+  testWidgets('home keeps muscle goals in the weekly header and opens details on demand', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(360, 760));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
     SharedPreferences.setMockInitialValues({});
     await Store.instance.init();
     fit.resetAllData();
@@ -26,10 +29,22 @@ void main() {
     ]));
     await tester.pumpWidget(MaterialApp(theme: AppTheme.light, home: const Scaffold(body: HomeScreen())));
     final row = find.text('${t.muscle('chest')} · ${t.weekSeriesGoal('8', '12')}');
-    await tester.scrollUntilVisible(row, 255, scrollable: find.byType(Scrollable).first);
+    final goals = find.text(t.muscleGoalsEdit);
+    await tester.scrollUntilVisible(goals, 150, scrollable: find.byType(Scrollable).first);
+    await tester.pumpAndSettle();
+    await Scrollable.ensureVisible(tester.element(goals), alignment: 0.35);
+    await tester.pumpAndSettle();
+    expect(row, findsNothing);
+    final headerY = tester.getCenter(goals).dy;
+    expect(headerY, closeTo(tester.getCenter(find.text(titleCase(t.thisWeek))).dy, 1));
+    await tester.tap(goals);
+    await tester.pumpAndSettle();
     expect(row, findsOneWidget);
     expect(find.text(t.weekSeriesRange(9, 15)), findsWidgets);
-    await tester.pump(const Duration(seconds: 1));
+    Navigator.of(tester.element(row)).pop();
+    await tester.pumpAndSettle();
+    expect(row, findsNothing);
+    expect(tester.getCenter(goals).dy, closeTo(headerY, 1));
   });
 
   group('rutinas en inicio', () {
