@@ -39,6 +39,7 @@ String groupedInt(int n) {
 const Map<String, Map<String, String>> _catalogNames = {'es': kExerciseNameEs, 'it': kExerciseNameIt, 'pt': kExerciseNamePt, 'zh': kExerciseNameZh};
 const Map<String, Map<String, List<String>>> _catalogSteps = {'es': kExerciseStepsEs, 'it': kExerciseStepsIt, 'pt': kExerciseStepsPt, 'vi': kExerciseStepsVi, 'zh': kExerciseStepsZh};
 
+const appBrandName = 'Repforja';
 const kDefaultAppLanguage = 'pt';
 
 String appLanguage = 'en';
