@@ -535,13 +535,15 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
     );
   }
 
-  FoodEntry? logQuick(String name, Macros macros, {Meal? meal}) {
+  FoodEntry? logQuick(String name, Macros macros, {Meal? meal, double grams = 0, bool liquid = false}) {
     if (macros.isEmpty) return null;
     final e = FoodEntry(
       id: _newId('e'),
       at: _stampFor(nutritionDay),
       meal: meal ?? defaultMeal,
       name: name.trim(),
+      grams: grams,
+      liquid: liquid,
       per: macros,
     );
     foodLog.add(e);

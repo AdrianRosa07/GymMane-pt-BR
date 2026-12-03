@@ -269,6 +269,7 @@ class FitState extends FitCore
             (target: (g['t'] as num).toDouble(), due: due == null ? null : DateTime.fromMillisecondsSinceEpoch(due)));
       }));
     muscleGoalAll = ((data['muscleGoal'] as num?)?.toInt() ?? 12).clamp(1, StatsState.muscleGoalMax);
+    muscleGoalMargin = ((data['muscleGoalMargin'] as num?)?.toInt() ?? 2).clamp(0, 10);
     recoverySpeed = ((data['recoverySpeed'] as num?)?.toInt() ?? 1).clamp(0, 2);
     muscleGoals
       ..clear()
@@ -656,6 +657,7 @@ class FitState extends FitCore
         'levelShown': Map.of(levelShown),
         'goals': exerciseGoals.map((k, g) => MapEntry(k, {'t': g.target, if (g.due != null) 'd': g.due!.millisecondsSinceEpoch})),
         if (muscleGoalAll != 12) 'muscleGoal': muscleGoalAll,
+        if (muscleGoalMargin != 2) 'muscleGoalMargin': muscleGoalMargin,
         if (recoverySpeed != 1) 'recoverySpeed': recoverySpeed,
         if (muscleGoals.isNotEmpty) 'muscleGoals': Map.of(muscleGoals),
         'barKg': exerciseBar,
@@ -846,6 +848,7 @@ class FitState extends FitCore
     exerciseGoals.clear();
     muscleGoals.clear();
     muscleGoalAll = 12;
+    muscleGoalMargin = 2;
     recoverySpeed = 1;
     videoMarks.clear();
     exerciseBar.clear();
@@ -1101,7 +1104,9 @@ class FitState extends FitCore
       for (final (name, sets) in day.exercises) {
         final found = matchExerciseByName(name);
         if (found == null) continue;
-        final ex = fitsHere(found) ? found : (alternativesHere(found, 1).firstOrNull ?? found);
+        final ex = fitsHere(found) ? found : template.id == 'abcBeginner'
+            ? (equivalentExercises(found, exclude: ids.keys.toSet(), limit: 1).firstOrNull ?? found)
+            : (alternativesHere(found, 1).firstOrNull ?? found);
         if (ids.containsKey(ex.id)) continue;
         ids[ex.id] = sets;
       }
@@ -1112,9 +1117,10 @@ class FitState extends FitCore
         if (planWasEmpty && day.weekday != null) weeklyPlan[day.weekday!] = twin;
         continue;
       }
-      final id = createRoutine(day.name);
+      final dayName = template.id == 'abcBeginner' ? t.abcDay(day.name) : day.name;
+      final id = createRoutine(dayName);
       sameDay[key] = id;
-      setRoutineGroup(id, template.name);
+      setRoutineGroup(id, template.id == 'abcBeginner' ? t.abcBeginner : template.name);
       for (final entry in ids.entries) {
         toggleRoutineExercise(id, entry.key);
         bumpRoutineSets(id, entry.key, entry.value - kDefaultRoutineSets);

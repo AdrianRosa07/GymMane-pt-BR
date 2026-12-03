@@ -423,7 +423,29 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     return _round3(fromDisplayWeight(math.max(0.0, next)));
   }
 
+  double? _highestRecentEffort(String id, int nth) {
+    double? highest;
+    for (final set in lastSetsFor(id, nth)) {
+      final effort = set.rpe;
+      if (set.counts && effort != null && (highest == null || effort > highest)) highest = effort;
+    }
+    return highest;
+  }
+
   ({List<SessionSet> sets, double weightKg, int reps, NextMove move})? _nextPlan(String id, [int nth = 0]) {
+    final plan = _rulePlan(id, nth);
+    if (plan == null || plan.move != NextMove.up || (_highestRecentEffort(id, nth) ?? 0) < 9.5) return plan;
+    final last = lastSetsFor(id, nth).where((set) => set.counts).toList();
+    final loads = last.map((set) => set.weight);
+    return (
+      sets: [for (final set in last) SessionSet(set.reps, set.weight, false)],
+      weightKg: loads.reduce(isAssisted(id) ? math.min : math.max),
+      reps: last.first.reps,
+      move: NextMove.hold,
+    );
+  }
+
+  ({List<SessionSet> sets, double weightKg, int reps, NextMove move})? _rulePlan(String id, int nth) {
     if (modeOf(id).isNotEmpty) return null;
     final rule = progressRule(id);
     if (rule.kind == ProgressKind.manual) return null;
@@ -527,13 +549,17 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
     final target = nextTarget(id);
     if (target == null) return null;
     final amrap = progressRule(id).kind == ProgressKind.amrap && !isRepsOnly(id);
-    return switch (target.move) {
+    final effort = _highestRecentEffort(id, 0);
+    final reason = switch (target.move) {
       NextMove.deload => t.nextDeload(stallStreak(id)),
-      NextMove.reps => isRepsOnly(id) ? null : t.nextMoreReps,
+      NextMove.reps => t.nextMoreReps,
       NextMove.addSet => t.nextAddSet,
+      NextMove.hold when (effort ?? 0) >= 9.5 && _rulePlan(id, 0)?.move == NextMove.up => t.nextHoldEffort,
       NextMove.hold => amrap ? t.nextAmrap : t.nextHold,
-      NextMove.up => amrap ? t.nextAmrap : null,
+      NextMove.up => amrap ? t.nextAmrap : t.nextLoadGoalHit,
     };
+    if (effort == null) return reason;
+    return '$reason · ${t.nextLoggedEffort(effortLabel(effort))}';
   }
 
   String? nextTargetLabel(String id) {

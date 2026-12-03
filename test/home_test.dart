@@ -2,15 +2,35 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/l10n/l10n.dart';
 import 'package:gymmane/models/workout.dart';
+import 'package:gymmane/screens/home_screen.dart';
 import 'package:gymmane/services/local_store.dart';
 import 'package:gymmane/state/fit_state.dart';
 import 'package:gymmane/theme/app_colors.dart';
+import 'package:gymmane/theme/app_theme.dart';
 import 'package:gymmane/widgets/home_widget_views.dart';
 import 'package:gymmane/widgets/scroll_away.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  testWidgets('home shows weekly muscle totals and the saved range', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    await Store.instance.init();
+    fit.resetAllData();
+    fit.setLanguage('pt');
+    fit.setMuscleGoal('chest', 12);
+    fit.setMuscleGoalMargin(3);
+    fit.sessions.add(LoggedSession(DateTime.now(), 1200, [
+      LoggedExercise('EIeI8Vf', 'Supino', 'chest', [for (var i = 0; i < 8; i++) LoggedSet(8, 40)]),
+    ]));
+    await tester.pumpWidget(MaterialApp(theme: AppTheme.light, home: const Scaffold(body: HomeScreen())));
+    final row = find.text('${t.muscle('chest')} · ${t.weekSeriesGoal('8', '12')}');
+    await tester.scrollUntilVisible(row, 255, scrollable: find.byType(Scrollable).first);
+    expect(row, findsOneWidget);
+    expect(find.text(t.weekSeriesRange(9, 15)), findsWidgets);
+    await tester.pump(const Duration(seconds: 1));
+  });
 
   group('rutinas en inicio', () {
     late List<String> ids;

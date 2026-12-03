@@ -15,6 +15,26 @@ class ProgramTemplate {
 }
 
 const List<ProgramTemplate> kProgramTemplates = [
+  ProgramTemplate('abcBeginner', 'ABC', [
+    ProgramDay('A', [
+      ('Barbell Bench Press', 2),
+      ('Dumbbell Standing Overhead Press', 2),
+      ('Dumbbell Lateral Raise', 2),
+      ('Cable Pushdown', 2),
+    ], weekday: 1),
+    ProgramDay('B', [
+      ('Cable Pulldown', 2),
+      ('Cable Seated Row', 2),
+      ('Barbell Curl', 2),
+      ('Dumbbell Hammer Curl', 2),
+    ], weekday: 3),
+    ProgramDay('C', [
+      ('Barbell Full Squat', 2),
+      ('Barbell Romanian Deadlift', 2),
+      ('Lying Leg Curl', 2),
+      ('Barbell Standing Calf Raise', 2),
+    ], weekday: 5),
+  ]),
   ProgramTemplate('fullbody', 'Full Body', [
     ProgramDay('Full Body', [
       ('Barbell Squat', 3),

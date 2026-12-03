@@ -18,6 +18,7 @@ import '../widgets/entrance.dart';
 import '../widgets/exercise_media.dart';
 import '../widgets/glass.dart';
 import '../widgets/home_folder.dart';
+import '../widgets/muscle_goals_sheet.dart';
 import '../widgets/recovery_art.dart';
 import '../widgets/routine_folder.dart';
 import '../widgets/scroll_away.dart';
@@ -180,6 +181,7 @@ class HomeScreen extends StatelessWidget {
       'week': [
             if (fit.showWeekStats) ...[
               _section(gc, t.thisWeek, null, _weekStats(context, gc)),
+              if (fit.sessions.isNotEmpty) _away(_weeklyMuscleGoals(context, gc)),
             ],
       ],
       'routines': [
@@ -616,6 +618,31 @@ class HomeScreen extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+
+  Widget _weeklyMuscleGoals(BuildContext context, GymColors gc) {
+    final rows = fit.muscleProgress(7).where((row) => row.target > 0).toList()
+      ..sort((a, b) => b.sets.compareTo(a.sets));
+    return SoftCard(
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Row(children: [
+          Expanded(child: Text(t.muscleSetsList, style: AppTheme.s(15, color: gc.text))),
+          TextButton(onPressed: () => showMuscleGoalsSheet(context), child: Text(t.muscleGoalsEdit)),
+        ]),
+        for (final row in rows.take(3))
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 5),
+            child: Builder(builder: (_) {
+              final range = fit.muscleGoalRange(row.id);
+              return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text('${t.muscle(row.id)} · ${t.weekSeriesGoal(fmt(row.sets), fmt(row.target))}'),
+                Text(t.weekSeriesRange(range.min, range.max),
+                    style: AppTheme.s(12, color: row.sets > range.max ? gc.warn : gc.textSecondary)),
+              ]);
+            }),
+          ),
+      ]),
     );
   }
 

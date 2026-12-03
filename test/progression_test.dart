@@ -28,6 +28,17 @@ void main() {
 
     String bench() => fit.matchExerciseByName('Bench Press')!.id;
 
+    test('holds the next load when the last working set was near failure', () {
+      final id = bench();
+      fit.toggleProgress(id);
+      logged(id, 3, [LoggedSet(8, 60, rpe: 9.5), LoggedSet(8, 60, rpe: 9)]);
+      expect(fit.nextTarget(id)!.move, NextMove.hold);
+      expect(fit.nextTarget(id)!.weightKg, 60);
+      expect(fit.nextWhy(id), contains(t.nextHoldEffort));
+      fit.setEffortMode('rir');
+      expect(fit.nextWhy(id), contains(fit.effortLabel(9.5)));
+    });
+
     test('sin «subir el peso solo» no hay descarga', () {
       final id = bench();
       for (final d in [9, 6, 3]) {

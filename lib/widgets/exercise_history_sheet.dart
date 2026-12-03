@@ -64,11 +64,11 @@ class _ExerciseHistorySheetState extends State<ExerciseHistorySheet> {
 
   String get _unit => _relative ? '%' : fit.isRepsOnly(_id) ? t.repsCol.toLowerCase() : fit.unitsFor(_id);
 
-  String _summary(List<LoggedSet> sets) => sets
-      .map((s) => s.rpe == null
-          ? fit.loggedSetLabel(s, id: _id)
-          : '${fit.loggedSetLabel(s, id: _id)} ${fit.effortTag(s.rpe!)}')
-      .join(' · ');
+  String _summary(List<LoggedSet> sets) => sets.map((s) => [
+        fit.loggedSetLabel(s, id: _id),
+        ?fit.cardioRate(_id, s),
+        if (s.rpe != null) fit.effortTag(s.rpe!),
+      ].join(' ')).join(' · ');
 
   @override
   Widget build(BuildContext context) {

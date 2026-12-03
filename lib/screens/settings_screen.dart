@@ -847,6 +847,11 @@ class SettingsScreen extends StatelessWidget {
           ],
           ImportCard(onTap: () => _openImportApps(context)),
           const SizedBox(height: 12),
+          ListTile(
+            leading: const Icon(PhosphorIconsRegular.deviceMobile),
+            title: Text(t.moveDeviceTitle),
+            onTap: () => _moveDevice(context),
+          ),
           _linkGroup(gc, [
               (PhosphorIconsRegular.fileCsv, t.exportCsv, () => _exportCsv(context)),
               (PhosphorIconsRegular.fileText, t.reportTitle, () => showReportSheet(context)),
@@ -1358,14 +1363,43 @@ class SettingsScreen extends StatelessWidget {
     if (context.mounted) _snack(context, t.resetDone);
   }
 
-  Future<void> _exportBackup(BuildContext context) async {
-    final stamp = DateTime.now().toIso8601String().split('T').first;
-    final zip = await buildBackupZip();
-    if (!context.mounted) return;
-    await shareFile('gymmane-backup-$stamp.zip', zip, mime: 'application/zip', subject: 'GymMane backup');
+  Future<void> _moveDevice(BuildContext context) async {
+    final export = await showDialog<bool>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        title: Text(t.moveDeviceTitle),
+        content: Text(t.moveDeviceSteps),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(dialog), child: Text(t.cancel)),
+          TextButton(onPressed: () => Navigator.pop(dialog, false), child: Text(t.importBackup)),
+          FilledButton(onPressed: () => Navigator.pop(dialog, true), child: Text(t.exportBackup)),
+        ],
+      ),
+    );
+    if (!context.mounted || export == null) return;
+    if (export) {
+      await _exportBackup(context);
+    } else {
+      await _importBackup(context, review: true);
+    }
   }
 
-  Future<void> _importBackup(BuildContext context) async {
+  Future<void> _exportBackup(BuildContext context) async {
+    final stamp = DateTime.now().toIso8601String().split('T').first;
+    try {
+      final zip = await buildBackupZip();
+      if (!context.mounted) return;
+      if (!isValidBackupZip(zip)) {
+        _snack(context, t.backupFailed);
+        return;
+      }
+      await shareFile('gymmane-backup-$stamp.zip', zip, mime: 'application/zip', subject: 'GymMane backup');
+    } catch (_) {
+      if (context.mounted) _snack(context, t.backupFailed);
+    }
+  }
+
+  Future<void> _importBackup(BuildContext context, {bool review = false}) async {
     final ok = await askConfirm(
       context,
       title: t.importBackup,
@@ -1393,11 +1427,27 @@ class SettingsScreen extends StatelessWidget {
       _snack(context, t.backupFailed);
       return;
     }
-    final success = looksLikeZip(bytes)
-        ? await restoreBackupZip(bytes)
-        : fit.importJson(utf8.decode(bytes, allowMalformed: true));
+    bool success;
+    try {
+      success = looksLikeZip(bytes)
+          ? await restoreBackupZip(bytes)
+          : fit.importJson(utf8.decode(bytes));
+    } catch (_) {
+      success = false;
+    }
     if (context.mounted) {
-      _snack(context, success ? t.backupImported : t.backupFailed);
+      if (success && review) {
+        await showDialog<void>(
+          context: context,
+          builder: (dialog) => AlertDialog(
+            title: Text(t.backupImported),
+            content: Text(t.moveDeviceReview(fit.sessions.length, fit.routines.length)),
+            actions: [TextButton(onPressed: () => Navigator.pop(dialog), child: Text(t.done))],
+          ),
+        );
+      } else {
+        _snack(context, success ? t.backupImported : t.backupFailed);
+      }
     }
   }
 

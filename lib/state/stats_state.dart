@@ -1011,6 +1011,19 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
 
   bool muscleGoalCustom(String id) => muscleGoals.containsKey(id);
 
+  ({int min, int max}) muscleGoalRange(String id) {
+    final target = muscleGoalWeek(id);
+    return (min: math.max(0, target - muscleGoalMargin), max: target + muscleGoalMargin);
+  }
+
+  void setMuscleGoalMargin(int sets) {
+    final value = sets.clamp(0, 10);
+    if (muscleGoalMargin == value) return;
+    muscleGoalMargin = value;
+    _persist();
+    notifyListeners();
+  }
+
   double muscleTargetFor(int days, [String? id]) => (id == null ? muscleGoalAll : muscleGoalWeek(id)) * days / 7;
 
   void setMuscleGoalAll(int sets) {
@@ -1406,6 +1419,22 @@ mixin StatsState on FitCore, ToolsState, LibraryState, SettingsState, TimelineSt
       return s.weight > 0 ? '$w × ${durationLabel(sec)}' : durationLabel(sec);
     }
     return s.sided ? '$w×${t.sidesReps(s.left!, s.right!)}' : '$w×${s.reps}';
+  }
+
+  String? cardioRate(String id, LoggedSet set) {
+    final km = set.km;
+    final seconds = set.sec;
+    if (km == null || !km.isFinite || km <= 0 || seconds == null || seconds <= 0) return null;
+    if (const {'running', 'outdoor-run'}.contains(id)) {
+      final pace = seconds / km;
+      if (!pace.isFinite) return null;
+      final rounded = pace.round();
+      return '${rounded ~/ 60}:${(rounded % 60).toString().padLeft(2, '0')} min/km';
+    }
+    if (!const {'cycling', 'outdoor-cycling', 'assault-bike'}.contains(id)) return null;
+    final speed = km * 3600 / seconds;
+    if (!speed.isFinite) return null;
+    return '${fmt((speed * 10).round() / 10)} km/h';
   }
 
   String? strengthExerciseId;

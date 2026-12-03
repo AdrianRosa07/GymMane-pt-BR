@@ -97,6 +97,15 @@ void main() {
     expect(used.map(fit.exerciseById).any((e) => e!.equipment == 'Barbell'), false);
   });
 
+  test('beginner ABC keeps its three days and substitutes a bench press with available equipment', () {
+    fit.resetAllData();
+    fit.setActivePlace(fit.addPlace('Casa', equipment: {'Dumbbell'}));
+    expect(fit.applyTemplate(kProgramTemplates.firstWhere((x) => x.id == 'abcBeginner')), 3);
+    expect(fit.weeklyPlan.keys, unorderedEquals([1, 3, 5]));
+    expect(fit.routines.first.exerciseIds, contains('SpYC0Kp'));
+    expect(fit.routines.first.exerciseIds, isNot(contains('EIeI8Vf')));
+  });
+
   test('the workout picker only suggests what the place can do', () {
     final id = fit.addPlace('Parque', equipment: {'Bodyweight'});
     fit.setActivePlace(id);

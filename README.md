@@ -9,6 +9,12 @@ Durante um treino, abra **Trocar exercício → Exercícios equivalentes** para 
 
 Em **Progresso → Mapa muscular → Fadiga acumulada**, toque no resumo para abrir a recuperação do grupo mais exigido. O cálculo usa as séries de trabalho dos últimos oito dias, o esforço registrado e o tempo desde cada treino.
 
+Em **Hoje → Esta semana**, confira o volume dos três músculos mais treinados e toque em **Metas** para ajustar o alvo de cada um e a margem da faixa semanal. Na ficha do exercício, a sugestão de carga explica a decisão e mostra o RPE ou RIR registrado. Em **Rotinas**, o modelo **ABC para iniciantes** usa equivalentes do local quando disponíveis. O histórico mostra ritmo de corrida em min/km e velocidade de bike em km/h.
+
+Para importar um alimento pelo código de barras, use o [GymMane Scanner](https://github.com/KingMezzo/GymMane-Scanner#-how-it-works) e selecione **GymMane PT-BR** ao compartilhar. Compare a porção e os valores com a embalagem antes de salvar.
+
+Para migrar seus dados, abra **Configurações → Dados e cópia de segurança → Trocar de aparelho**. O guia orienta a exportação e a importação do ZIP e mostra a quantidade de treinos e fichas restaurados.
+
 ## Instalar no Android
 
 1. No celular, abra a página de [download do APK](https://github.com/AdrianRosa07/GymMane-pt-BR/releases/latest/download/GymMane-pt-BR.apk).

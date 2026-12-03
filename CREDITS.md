@@ -45,7 +45,7 @@ Nunito, by the Nunito Project Authors, under the SIL Open Font License
 
 ## Alimentos brasileiros
 
-A composição nutricional e as porções de referência dos novos alimentos vêm da
+A composição nutricional e as porções de referência destes seis alimentos vêm da
 Tabela Brasileira de Composição de Alimentos (TBCA, USP e FoRC). Os pratos
 combinam esses alimentos em porções editáveis. O peso de uma medida caseira
 varia conforme o utensílio e o preparo.
@@ -56,3 +56,16 @@ varia conforme o utensílio e o preparo.
 - [Cuscuz de milho cozido, BRC0409A](https://www.tbca.net.br/base-dados-en/int_food_composition.php?cod_produto=BRC0409A)
 - [Queijo minas frescal, BRC0052G](https://www.tbca.net.br/base-dados-en/int_food_composition.php?cod_produto=BRC0052G)
 - [Pão de queijo assado, BRC0123B](https://www.tbca.net.br/base-dados-en/int_food_composition.php?cod_produto=BRC0123B)
+
+Os valores por 100 g da parte comestível dos alimentos abaixo vêm da Tabela 1 da
+[TACO, 4ª edição revisada e ampliada, NEPA/Unicamp, 2011](https://nepa.unicamp.br/tabela-brasileira-de-composicao-de-alimentos-4a-edicao/).
+Os pesos das medidas caseiras vêm das fichas da TBCA indicadas abaixo.
+
+| Alimento no app | Item TACO | Medida caseira |
+| --- | --- | --- |
+| Pão francês | 53 | [1 unidade média (50 g), TBCA BRC0002A](https://www.tbca.net.br/base-dados/int_composicao_alimentos.php?n0REd3kv7e86D%2BViXWYUnQ%3D%3D=VEl0cBnPOcyN476AEIhAIA%3D%3D) |
+| Banana-prata crua | 182 | [1 unidade média sem casca (40 g), TBCA BRC0011C](https://www.tbca.net.br/base-dados/int_composicao_alimentos.php?n0REd3kv7e86D%2BViXWYUnQ%3D%3D=2TForHUFkQoNZIv4AIRJVA%3D%3D) |
+| Mandioca cozida | 129 | Em gramas |
+| Mamão formosa cru | 225 | [1 fatia média (170 g de polpa), TBCA BRC0045C](https://www.tbca.net.br/base-dados/int_composicao_alimentos.php?n0REd3kv7e86D%2BViXWYUnQ%3D%3D=N%2BgREPajSjWOCcTNi5hX7g%3D%3D) |
+| Açaí em polpa congelada | 168 | Em gramas |
+| Açaí com xarope de guaraná e glicose | 167 | Em gramas |

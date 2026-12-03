@@ -149,6 +149,7 @@ extension GymL10n on AppLocalizations {
       };
 
   String templateBlurb(String id) => switch (id) {
+        'abcBeginner' => tplAbcBeginner,
         'fullbody' => tplFullbody,
         'ppl' => tplPpl,
         'arnold' => tplArnold,

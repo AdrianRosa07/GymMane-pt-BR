@@ -56,6 +56,21 @@ void main() {
     expect(once['checkins'], ['x', 'y']);
   });
 
+  test('an edited workout stays single and retains the newer complete version', () {
+    const at = '2026-11-01T10:00:00.000';
+    Map<String, dynamic> withSet(int reps, int weight) => {
+      'sessions': [
+        {'d': at, 'ex': [
+          {'id': 'bench', 's': [{'r': reps, 'w': weight}]},
+        ]},
+      ],
+    };
+    final a = withSet(8, 40);
+    final b = withSet(10, 42);
+    expect(mergeStates(a, b, incomingNewer: true)['sessions'], b['sessions']);
+    expect(mergeStates(b, a, incomingNewer: false)['sessions'], b['sessions']);
+  });
+
   test('reads sync file names and skips its own', () {
     final at = DateTime.utc(2026, 11, 11, 9, 5, 7);
     final name = syncName('server', at);

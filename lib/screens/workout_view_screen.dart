@@ -161,6 +161,7 @@ class _ExerciseCard extends StatelessWidget {
   Widget _setRow(GymColors gc, LoggedSet x, int? number) {
     final tag = setKindTag(x.kind);
     final record = records.contains(x);
+    final rate = fit.cardioRate(exercise.id, x);
     final lead = number == null || tag.isNotEmpty ? (tag.isEmpty ? '·' : tag) : '$number';
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 5),
@@ -186,6 +187,11 @@ class _ExerciseCard extends StatelessWidget {
             RecordBadge(label: sentenceCase(t.personalRecord), size: 16),
           ],
         ]),
+        if (rate != null)
+          Padding(
+            padding: const EdgeInsetsDirectional.only(start: 30, top: 3),
+            child: Text(rate, style: AppTheme.s(12, color: gc.textSecondary)),
+          ),
         if (x.note.isNotEmpty)
           Padding(
             padding: const EdgeInsetsDirectional.only(start: 30, top: 3),

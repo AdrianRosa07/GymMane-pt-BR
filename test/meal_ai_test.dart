@@ -465,6 +465,29 @@ void main() {
   });
 
   group('alimento con IA', () {
+    test('imports a Brazilian barcode payload without scaling its per-100 ml values twice', () {
+      // Open Food Facts, EAN 7894900010015. The manufacturer lists a different serving.
+      final pick = parseFoodAi('{"gymmane":"gymmane-food","v":1,"food":{"name":"Coca-Cola Original",'
+          '"serving_name":"350 ml","grams":350,"liquid":true,"per100":{"kcal":44,'
+          '"protein":0,"carbs":10.5714285714286,"fat":0,"sodium":5.14285714285714}}}')!;
+      expect(pick.liquid, isTrue);
+      expect(pick.food.per100, isTrue);
+      expect(pick.food.grams, 350);
+      expect(pick.food.kcal! * pick.food.grams! / 100, 154);
+      expect(pick.food.sodium! * pick.food.grams! / 100, closeTo(18, 0.001));
+    });
+
+    test('retains a solid product serving in grams and its per-100 g macros', () {
+      // Open Food Facts, EAN 7891000100103. Its sodium differs from Nestlé's label.
+      final pick = parseFoodAi('{"gymmane":"gymmane-food","v":1,"food":{"name":"Leite condensado integral Moça",'
+          '"serving_name":"1 colher de sopa","grams":20,"liquid":false,'
+          '"per100":{"kcal":325,"protein":7,"carbs":55,"fat":8,"sodium":0}}}')!;
+      expect(pick.liquid, isFalse);
+      expect(pick.food.per100, isTrue);
+      expect(pick.food.kcal! * pick.food.grams! / 100, 65);
+      expect(pick.food.carbs! * pick.food.grams! / 100, 11);
+      expect(pick.food.sodium, 0);
+    });
     test('lee la respuesta con el formato pedido y los valores por 100 g', () {
       final pick = parseFoodAi('Aquí tienes:\n```json\n{"gymmane": "gymmane-food", "v": 1, "food": {"name": "Yogur griego Hacendado", "serving_name": "1 tarrina", "grams": 125, "liquid": false, "per100": {"kcal": 97, "protein": 6.5, "carbs": 3.4, "fat": 6.4, "sugar": 3.4, "saturated": 4.2, "sodium": 40}}}\n```');
       expect(pick, isNotNull);

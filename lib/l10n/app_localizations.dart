@@ -134,6 +134,84 @@ abstract class AppLocalizations {
     Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hant'),
   ];
 
+  /// No description provided for @weekSeriesGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {target} sets this week'**
+  String weekSeriesGoal(String done, String target);
+
+  /// No description provided for @weekSeriesRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Target range {low}–{high} sets'**
+  String weekSeriesRange(int low, int high);
+
+  /// No description provided for @weekSeriesMargin.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly range around each target'**
+  String get weekSeriesMargin;
+
+  /// No description provided for @nextHoldEffort.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the load because the last workout was close to failure'**
+  String get nextHoldEffort;
+
+  /// No description provided for @nextLoadGoalHit.
+  ///
+  /// In en, this message translates to:
+  /// **'Increase the load because you hit the rep goal'**
+  String get nextLoadGoalHit;
+
+  /// No description provided for @nextLoggedEffort.
+  ///
+  /// In en, this message translates to:
+  /// **'Peak effort last workout: {effort}'**
+  String nextLoggedEffort(String effort);
+
+  /// No description provided for @abcBeginner.
+  ///
+  /// In en, this message translates to:
+  /// **'Beginner ABC'**
+  String get abcBeginner;
+
+  /// No description provided for @abcDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Workout {day}'**
+  String abcDay(String day);
+
+  /// No description provided for @tplAbcBeginner.
+  ///
+  /// In en, this message translates to:
+  /// **'Three days with two sets per exercise. Uses available movement equivalents when possible.'**
+  String get tplAbcBeginner;
+
+  /// No description provided for @reviewSharedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare the portion, units and nutrition values with the package label before saving.'**
+  String get reviewSharedLabel;
+
+  /// No description provided for @moveDeviceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to another device'**
+  String get moveDeviceTitle;
+
+  /// No description provided for @moveDeviceSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'On your old device, export a ZIP backup and copy it to your new device. Open this menu on the new device and import the ZIP. Keep a copy until you’ve checked your data.'**
+  String get moveDeviceSteps;
+
+  /// No description provided for @moveDeviceReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Restored {workouts} workouts and {routines} routines. Check your last workout and food diary on this device.'**
+  String moveDeviceReview(int workouts, int routines);
+
   /// No description provided for @equivalentMovements.
   ///
   /// In en, this message translates to:

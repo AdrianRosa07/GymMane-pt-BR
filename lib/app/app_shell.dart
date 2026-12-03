@@ -205,9 +205,9 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver, Single
         fit.setNutritionBeta(true);
         if (fit.route != 'nutrition') fit.goNutrition();
         if (isQuickFood(text)) {
-          showQuickAddSheet(context, fit.openMeal, pick: food);
+          showQuickAddSheet(context, fit.openMeal, pick: food, sharedLabel: true);
         } else {
-          showFoodEditor(context, pick: food);
+          showFoodEditor(context, pick: food, sharedLabel: true);
         }
         return;
       }

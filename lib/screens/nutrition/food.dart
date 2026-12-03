@@ -1527,6 +1527,7 @@ class _NumberField extends StatelessWidget {
 double _read(TextEditingController c) => double.tryParse(c.text.trim().replaceAll(',', '.')) ?? 0;
 
 String _seed(double v) => v <= 0 ? '' : fmt((v * 10).round() / 10);
+String _labelSeed(double v) => v <= 0 ? '' : fmt((v * 1000).round() / 1000);
 
 class _MacroInputs extends StatelessWidget {
   const _MacroInputs({required this.kcal, required this.protein, required this.carbs, required this.fat});
@@ -1628,8 +1629,8 @@ Macros _macrosOf(
   );
 }
 
-Future<void> showQuickAddSheet(BuildContext context, Meal meal, {AiFoodPick? pick}) =>
-    _sheet<void>(context, (_) => _QuickAddSheet(meal: meal, pick: pick));
+Future<void> showQuickAddSheet(BuildContext context, Meal meal, {AiFoodPick? pick, bool sharedLabel = false}) =>
+    _sheet<void>(context, (_) => _QuickAddSheet(meal: meal, pick: pick, sharedLabel: sharedLabel));
 
 Future<void> showScannerInfo(BuildContext context) => _sheet<void>(context, (sheet) {
       final gc = sheet.gc;
@@ -1681,10 +1682,11 @@ Future<void> showScannerInfo(BuildContext context) => _sheet<void>(context, (she
     });
 
 class _QuickAddSheet extends StatefulWidget {
-  const _QuickAddSheet({required this.meal, this.pick});
+  const _QuickAddSheet({required this.meal, this.pick, required this.sharedLabel});
 
   final Meal meal;
   final AiFoodPick? pick;
+  final bool sharedLabel;
 
   @override
   State<_QuickAddSheet> createState() => _QuickAddSheetState();
@@ -1697,28 +1699,38 @@ class _QuickAddSheetState extends State<_QuickAddSheet> {
   final _c = TextEditingController();
   final _f = TextEditingController();
   final _amount = TextEditingController();
+  final _sodium = TextEditingController();
   late Meal _meal = widget.meal;
   bool _per100 = false;
+  bool get _liquid => widget.pick?.liquid ?? false;
+  double get _unitFactor => fit.isLb ? _ozOf(_liquid) : 1;
+  Macros _importedExtras = Macros.zero;
 
   @override
   void initState() {
     super.initState();
     final f = widget.pick?.food;
     if (f == null) return;
-    String v(double? x) => _seed(x ?? 0);
+    String v(double? x) => _labelSeed(x ?? 0);
     _name.text = f.name;
     final g = f.grams;
     _per100 = f.per100 || g == null;
-    _kcal.text = f.kcal == null ? '' : _seed(fit.energyOf(f.kcal!).toDouble());
+    _kcal.text = v((f.kcal ?? 0) * (fit.useKj ? 4.184 : 1));
     _p.text = v(f.protein);
     _c.text = v(f.carbs);
     _f.text = v(f.fat);
-    if (_per100 && g != null && g > 0) _amount.text = _seed(g / (fit.isLb ? _ozOf(false) : 1));
+    _sodium.text = v(f.sodium);
+    if (g != null && g > 0) _amount.text = v(g / _unitFactor);
+    _importedExtras = Macros(
+      fiber: f.fiber ?? 0, sugar: f.sugar ?? 0,
+      chol: f.chol ?? 0, sat: f.sat ?? 0, trans: f.trans ?? 0,
+      mono: f.mono ?? 0, poly: f.poly ?? 0, iron: f.iron ?? 0, potassium: f.potassium ?? 0,
+    );
   }
 
   @override
   void dispose() {
-    for (final c in [_name, _kcal, _p, _c, _f, _amount]) {
+    for (final c in [_name, _kcal, _p, _c, _f, _amount, _sodium]) {
       c.dispose();
     }
     super.dispose();
@@ -1727,28 +1739,38 @@ class _QuickAddSheetState extends State<_QuickAddSheet> {
   void _setPer100(bool on) {
     if (on == _per100) return;
     HapticFeedback.selectionClick();
+    final grams = _read(_amount) * _unitFactor;
+    if (grams > 0) {
+      final factor = on ? 100 / grams : grams / 100;
+      for (final controller in [_kcal, _p, _c, _f, _sodium]) {
+        controller.text = _labelSeed(_read(controller) * factor);
+      }
+      _importedExtras = _importedExtras * factor;
+    }
     setState(() => _per100 = on);
   }
 
   @override
   Widget build(BuildContext context) {
     return _sheetFrame(context, [
-      SheetTitle(t.quickAdd, subtitle: t.quickAddHint),
+      SheetTitle(t.quickAdd, subtitle: widget.sharedLabel ? t.reviewSharedLabel : t.quickAddHint),
       const SizedBox(height: 18),
       _TextInput(controller: _name, hint: t.quickAddName),
       const SizedBox(height: 14),
       Row(children: [
         Expanded(
-          child: Text(_per100 ? t.per100(_unitOf(false)).toUpperCase() : t.perServing,
+          child: Text(_per100 ? t.per100(_unitOf(_liquid)).toUpperCase() : t.perServing,
               style: AppTheme.f(10.5, weight: FontWeight.w700, color: context.gc.textTertiary, letterSpacing: 1.4)),
         ),
         SegToggle([
           SegOption(t.perServingShort, !_per100, () => _setPer100(false)),
-          SegOption('100 ${_unitOf(false)}', _per100, () => _setPer100(true)),
+          SegOption('100 ${_unitOf(_liquid)}', _per100, () => _setPer100(true)),
         ], hPad: 11, vPad: 5, fontSize: 11.5),
       ]),
       const SizedBox(height: 8),
       _MacroInputs(kcal: _kcal, protein: _p, carbs: _c, fat: _f),
+      if (widget.sharedLabel)
+        _NumberField(label: t.sodiumLabel, controller: _sodium, color: context.gc.textSecondary, suffix: 'mg'),
       AnimatedSize(
         duration: const Duration(milliseconds: 220),
         curve: Curves.easeOutCubic,
@@ -1760,7 +1782,7 @@ class _QuickAddSheetState extends State<_QuickAddSheet> {
                     label: t.quickAddAmount.toUpperCase(),
                     controller: _amount,
                     color: context.gc.textTertiary,
-                    suffix: _amtUnit(false)),
+                    suffix: _amtUnit(_liquid)),
               )
             : const SizedBox(width: double.infinity),
       ),
@@ -1770,12 +1792,12 @@ class _QuickAddSheetState extends State<_QuickAddSheet> {
       PrimaryButton(
         label: t.logFood,
         onTap: () {
-          var macros = _macrosOf(_kcal, _p, _c, _f);
+          var macros = _macrosOf(_kcal, _p, _c, _f) + _importedExtras + Macros(sodium: _read(_sodium));
+          final grams = _read(_amount) * _unitFactor;
           if (_per100) {
-            final grams = _read(_amount) * (fit.isLb ? _ozOf(false) : 1);
             macros = grams > 0 ? macros * (grams / 100) : Macros.zero;
           }
-          final e = fit.logQuick(_name.text, macros, meal: _meal);
+          final e = fit.logQuick(_name.text, macros, meal: _meal, grams: widget.pick == null ? 0 : grams, liquid: _liquid);
           if (e == null) {
             HapticFeedback.heavyImpact();
             return;
@@ -1830,9 +1852,10 @@ Future<FoodItem?> showFoodEditor(
   bool asShake = false,
   String name = '',
   AiFoodPick? pick,
+  bool sharedLabel = false,
 }) =>
     _sheet<FoodItem?>(
-        context, (_) => _FoodEditor(food: food, from: from, meal: meal, asShake: asShake, name: name, pick: pick));
+        context, (_) => _FoodEditor(food: food, from: from, meal: meal, asShake: asShake, name: name, pick: pick, sharedLabel: sharedLabel));
 
 class _PhotoChoice extends StatelessWidget {
   const _PhotoChoice({
@@ -1883,7 +1906,7 @@ class _PhotoChoice extends StatelessWidget {
 }
 
 class _FoodEditor extends StatefulWidget {
-  const _FoodEditor({this.food, this.from, this.meal, this.asShake = false, this.name = '', this.pick});
+  const _FoodEditor({this.food, this.from, this.meal, this.asShake = false, this.name = '', this.pick, this.sharedLabel = false});
 
   final FoodItem? food;
   final FoodItem? from;
@@ -1891,6 +1914,7 @@ class _FoodEditor extends StatefulWidget {
   final bool asShake;
   final String name;
   final AiFoodPick? pick;
+  final bool sharedLabel;
 
   @override
   State<_FoodEditor> createState() => _FoodEditorState();
@@ -2135,14 +2159,14 @@ class _FoodEditorState extends State<_FoodEditor> with _StickerDrafts {
 
   void _take(AiFoodPick pick) {
     final f = pick.food;
-    String v(double? x) => _seed(x ?? 0);
+    String v(double? x) => _labelSeed(x ?? 0);
     _liquid = pick.liquid;
     if (f.name.isNotEmpty) _name.text = f.name;
     if (pick.serving.isNotEmpty) _serving.text = pick.serving;
     final g = f.grams;
-    _grams.text = g == null || g <= 0 ? '' : _seed(g / _k);
+    _grams.text = g == null || g <= 0 ? '' : v(g / _k);
     _per100 = f.per100 || g == null;
-    _kcal.text = f.kcal == null ? '' : _seed(fit.energyOf(f.kcal!).toDouble());
+    _kcal.text = v((f.kcal ?? 0) * (fit.useKj ? 4.184 : 1));
     _p.text = v(f.protein);
     _c.text = v(f.carbs);
     _f.text = v(f.fat);
@@ -2326,7 +2350,7 @@ class _FoodEditorState extends State<_FoodEditor> with _StickerDrafts {
           : widget.from != null
               ? t.editValues
               : t.newFood,
-          subtitle: widget.from != null ? t.editLibraryHint : null),
+          subtitle: widget.sharedLabel ? t.reviewSharedLabel : (widget.from != null ? t.editLibraryHint : null)),
       const SizedBox(height: 16),
       if (widget.food == null && widget.from == null) ...[
         _FoodRow(

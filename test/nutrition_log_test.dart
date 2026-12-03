@@ -1,13 +1,50 @@
 import 'dart:convert';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gymmane/l10n/l10n.dart';
 import 'package:gymmane/models/nutrition.dart';
+import 'package:gymmane/screens/nutrition_screen.dart';
 import 'package:gymmane/services/local_store.dart';
+import 'package:gymmane/services/meal_ai.dart';
 import 'package:gymmane/state/fit_state.dart';
+import 'package:gymmane/theme/app_theme.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  testWidgets('shared Brazilian drink uses ml, permits checking sodium and logs one portion', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(420, 900));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    SharedPreferences.setMockInitialValues({});
+    await Store.instance.init();
+    fit.resetAllData();
+    fit.setLanguage('pt');
+    fit.setUnits('kg');
+    final pick = parseFoodAi('{"gymmane":"gymmane-food","mode":"quick","v":1,"food":{'
+        '"name":"Coca-Cola Original","grams":350,"liquid":true,'
+        '"per100":{"kcal":44,"protein":0,"carbs":10.5714285714286,"fat":0,"sodium":5.14285714285714}}}')!;
+    late BuildContext context;
+    await tester.pumpWidget(MaterialApp(theme: AppTheme.light, home: Builder(builder: (ctx) {
+      context = ctx;
+      return const Scaffold();
+    })));
+    showQuickAddSheet(context, Meal.lunch, pick: pick, sharedLabel: true);
+    await tester.pumpAndSettle();
+    expect(find.text(t.reviewSharedLabel), findsOneWidget);
+    expect(find.text(t.sodiumLabel), findsOneWidget);
+    expect(find.text('100 ml'), findsOneWidget);
+    await tester.ensureVisible(find.text(t.logFood));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(t.logFood));
+    await tester.pump(const Duration(seconds: 3));
+    final total = fit.totalOn(fit.nutritionDay);
+    expect(total.kcal, 154);
+    expect(total.carbs, closeTo(37, 0.01));
+    expect(total.sodium, closeTo(18, 0.01));
+    expect(fit.foodLog.single.shownGrams, 350);
+    expect(fit.foodLog.single.liquid, isTrue);
+  });
 
   group('widgets de nutrición', () {
     setUp(() async {

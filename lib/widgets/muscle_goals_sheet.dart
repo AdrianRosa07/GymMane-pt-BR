@@ -78,6 +78,15 @@ class _MuscleGoalsSheetState extends State<_MuscleGoalsSheet> {
                     padding: const EdgeInsets.only(bottom: 84),
                     child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                       _allCard(gc),
+                      if (!_month)
+                        Row(children: [
+                          Expanded(child: Text(t.weekSeriesMargin, style: AppTheme.s(13, color: gc.text))),
+                          StepperControl(
+                            value: '±${fit.muscleGoalMargin}',
+                            onDec: () => fit.setMuscleGoalMargin(fit.muscleGoalMargin - 1),
+                            onInc: () => fit.setMuscleGoalMargin(fit.muscleGoalMargin + 1),
+                          ),
+                        ]),
                       const SizedBox(height: 18),
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 14),

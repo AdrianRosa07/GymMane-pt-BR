@@ -483,6 +483,7 @@ class RoutinesScreen extends StatelessWidget {
 
   Widget _templateCard(
       BuildContext context, GymColors gc, BuildContext sheet, ProgramTemplate template) {
+    final title = template.id == 'abcBeginner' ? t.abcBeginner : template.name;
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: () {
@@ -490,7 +491,7 @@ class RoutinesScreen extends StatelessWidget {
         Navigator.pop(sheet);
         if (made == 0 || !context.mounted) return;
         showNotchToast(context, t.templateAdded(made),
-            subtitle: template.name, icon: PhosphorIconsFill.stack, accent: context.gc.sage);
+            subtitle: title, icon: PhosphorIconsFill.stack, accent: context.gc.sage);
       },
       child: Container(
         margin: const EdgeInsets.only(bottom: 10),
@@ -512,7 +513,7 @@ class RoutinesScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(template.name,
+                  Text(title,
                       style: AppTheme.f(15, weight: FontWeight.w700, color: gc.text, letterSpacing: 0.5)),
                   const SizedBox(height: 2),
                   Text(t.templateBlurb(template.id),

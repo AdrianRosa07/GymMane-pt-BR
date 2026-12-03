@@ -319,6 +319,9 @@ void main() {
         ('feijao carioca', 'a:br-carioca-beans-cooked', PortionKind.ladle, 80, '1 concha rasa'),
         ('queijo minas', 'a:br-minas-cheese', PortionKind.slice, 30, '1 fatia'),
         ('cuscuz de milho', 'a:br-corn-couscous-cooked', PortionKind.slice, 70, '1 fatia'),
+        ('pao de sal', 'a:br-french-roll', PortionKind.unit, 50, '1 unidade'),
+        ('banana prata', 'a:br-prata-banana', PortionKind.unit, 40, '1 unidade'),
+        ('mamao formosa', 'a:br-formosa-papaya', PortionKind.slice, 170, '1 fatia'),
       ];
       for (final (query, id, kind, grams, label) in measures) {
         final food = FoodLibrary.search(query, appLanguage).firstWhere((f) => f.id == id).item(appLanguage);
@@ -330,6 +333,20 @@ void main() {
         expect(portionName(kind), label);
       }
       expect(portionName(PortionKind.ladle, 2), '2 conchas rasas');
+    });
+
+    test('Brazilian foods keep edible weights and preparation-specific nutrition', () {
+      final roll = FoodLibrary.byId('a:br-french-roll')!;
+      expect(roll.per100.kcal * roll.portionGrams / 100, 150);
+      expect(roll.per100.sodium, 648);
+
+      final cassava = FoodLibrary.search('macaxeira', 'pt').single;
+      expect(cassava.id, 'a:br-cassava-boiled');
+      expect(cassava.per100.kcal, 125);
+      expect(cassava.portion, isNull);
+
+      final acai = FoodLibrary.search('acai', 'pt').where((f) => f.id.startsWith('a:br-')).toList();
+      expect(acai.map((f) => f.per100.kcal), unorderedEquals([58, 110]));
     });
 
     test('Brazilian ready dishes resolve their ingredients and log the selected amount', () {

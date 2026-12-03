@@ -10,6 +10,23 @@ import 'package:shared_preferences/shared_preferences.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
+  test('weekly range follows the per-muscle target and survives a backup', () {
+    final local = FitState();
+    local.applyBackup({'muscleGoal': 12, 'muscleGoals': {'chest': 10}, 'muscleGoalMargin': 3});
+    expect(local.muscleGoalRange('chest'), (min: 7, max: 13));
+    final restored = FitState()..applyBackup(local.toJson());
+    expect(restored.muscleGoalRange('chest'), (min: 7, max: 13));
+    expect(restored.muscleGoalRange('biceps'), (min: 9, max: 15));
+  });
+
+  test('cardio history calculates running pace and cycling speed from logged distance and time', () {
+    final set = LoggedSet(0, 0, km: 5, sec: 1500);
+    expect(fit.cardioRate('outdoor-run', set), '5:00 min/km');
+    expect(fit.cardioRate('outdoor-cycling', set), '12 km/h');
+    expect(fit.cardioRate('EIeI8Vf', set), isNull);
+    expect(fit.cardioRate('running', LoggedSet(0, 0, km: 0, sec: 60)), isNull);
+  });
+
   group('#167 músculos secundarios', () {
     setUp(() async {
       SharedPreferences.setMockInitialValues({});

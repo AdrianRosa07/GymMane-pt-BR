@@ -9,6 +9,58 @@ class AppLocalizationsEs extends AppLocalizations {
   AppLocalizationsEs([String locale = 'es']) : super(locale);
 
   @override
+  String weekSeriesGoal(String done, String target) {
+    return '$done de $target series esta semana';
+  }
+
+  @override
+  String weekSeriesRange(int low, int high) {
+    return 'Rango de $low a $high series';
+  }
+
+  @override
+  String get weekSeriesMargin => 'Margen semanal alrededor de cada meta';
+
+  @override
+  String get nextHoldEffort => 'Mantén la carga porque el último entrenamiento estuvo cerca del fallo';
+
+  @override
+  String get nextLoadGoalHit => 'Sube la carga porque alcanzaste la meta de repeticiones';
+
+  @override
+  String nextLoggedEffort(String effort) {
+    return 'Mayor esfuerzo de la última sesión: $effort';
+  }
+
+  @override
+  String get abcBeginner => 'ABC para principiantes';
+
+  @override
+  String abcDay(String day) {
+    return 'Entrenamiento $day';
+  }
+
+  @override
+  String get tplAbcBeginner =>
+      'Tres días con dos series por ejercicio. Usa movimientos equivalentes según el equipo disponible.';
+
+  @override
+  String get reviewSharedLabel =>
+      'Compara la porción, las unidades y los valores nutricionales con la etiqueta antes de guardar.';
+
+  @override
+  String get moveDeviceTitle => 'Cambiar de dispositivo';
+
+  @override
+  String get moveDeviceSteps =>
+      'Exporta una copia ZIP desde el dispositivo anterior y cópiala al nuevo. Abre este menú en el nuevo dispositivo e importa el ZIP. Guarda la copia hasta comprobar tus datos.';
+
+  @override
+  String moveDeviceReview(int workouts, int routines) {
+    return 'Se restauraron $workouts entrenamientos y $routines rutinas. Comprueba el último entrenamiento y el diario de comidas.';
+  }
+
+  @override
   String get equivalentMovements => 'Ejercicios equivalentes';
 
   @override

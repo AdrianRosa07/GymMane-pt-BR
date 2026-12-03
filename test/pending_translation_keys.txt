@@ -5,3 +5,16 @@ accumulatedFatigue
 fatigueNoData
 fatigueLow
 fatigueEstimate
+weekSeriesGoal
+weekSeriesRange
+weekSeriesMargin
+nextHoldEffort
+nextLoadGoalHit
+nextLoggedEffort
+abcBeginner
+abcDay
+tplAbcBeginner
+reviewSharedLabel
+moveDeviceTitle
+moveDeviceSteps
+moveDeviceReview
