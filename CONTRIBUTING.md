@@ -34,8 +34,9 @@ Adrian Rosa maintains this edition of Repforja. Thanks for giving him time to re
 ## Two rules that never bend
 
 1. **No accounts, no logins, no remote user data.** Ever.
-2. **No network.** The app has no `INTERNET` permission and no analytics, and it
-   works offline. Online barcode lookup is optional and requires consent.
+2. **Offline by default.** Workout and nutrition logging work in airplane mode.
+   The optional barcode lookup uses the Android `INTERNET` permission after the
+   user confirms the request. Repforja has no analytics.
 
 Anything that keeps working on a phone in flight mode is fair game.
 

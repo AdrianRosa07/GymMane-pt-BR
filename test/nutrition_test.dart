@@ -349,6 +349,21 @@ void main() {
       expect(acai.map((f) => f.per100.kcal), unorderedEquals([58, 110]));
     });
 
+    test('new Brazilian foods use the reference preparation and portion', () {
+      final chicken = FoodLibrary.byId('a:br-grilled-chicken-breast')!;
+      final farofa = FoodLibrary.byId('a:br-seasoned-farofa')!;
+      final whey = FoodLibrary.byId('a:br-vanilla-whey-integralmedica')!;
+      expect(chicken.per100.protein, 32);
+      expect(chicken.item(appLanguage).canCook, isFalse);
+      expect(farofa.per100.sodium, 575);
+      expect((farofa.portion, farofa.portionGrams), (PortionKind.tbsp, 15));
+      expect(whey.per100.protein * (2 * whey.portionGrams / 100), closeTo(21, 0.01));
+
+      final roll = fit.searchDishes('pao frances com manteiga').single;
+      expect(roll.items.map((entry) => entry.shownGrams), [50, 5]);
+      expect(fit.searchDishes('frango grelhado arroz feijao'), hasLength(1));
+    });
+
     test('Brazilian ready dishes resolve their ingredients and log the selected amount', () {
       final riceAndBeans = fit.searchDishes('arroz com feijao').single;
       expect(riceAndBeans.name, 'Arroz com feijão');

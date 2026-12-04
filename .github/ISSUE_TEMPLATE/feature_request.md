@@ -12,6 +12,5 @@ If another app already does it, name it or drop a screenshot. If it's your
 own idea, just describe it well. Write freely.
 
 Repforja's core features work offline. The barcode lookup uses the network only after consent.
-In general,
-anything needing a server, an account or cloud sync is out of scope.
+New features should keep workout and nutrition logging available in airplane mode.
 -->

@@ -29,3 +29,6 @@ ham-cheese-toastie	Ham and cheese toastie	Sándwich mixto	Misto-quente	white-bre
 br-rice-and-beans	Brazilian rice and carioca beans	Arroz con frijoles carioca	Arroz com feijão	br-rice-cooked:80 br-carioca-beans-cooked:80
 br-tapioca-with-minas	Tapioca crepe with Minas cheese	Tapioca con queso minas	Tapioca com queijo minas	br-tapioca-plain:60 br-minas-cheese:30
 br-couscous-with-butter	Brazilian corn couscous with butter	Cuscús brasileño de maíz con mantequilla	Cuscuz de milho com manteiga	br-corn-couscous-cooked:70 butter:5
+br-french-roll-with-butter	Brazilian French roll with butter	Pan francés brasileño con mantequilla	Pão francês com manteiga	br-french-roll:50 butter:5
+br-rice-beans-grilled-chicken	Rice, beans and grilled chicken plate	Plato de arroz, frijoles y pollo a la plancha	Prato de frango grelhado, arroz e feijão	br-grilled-chicken-breast:120 br-rice-cooked:80 br-carioca-beans-cooked:80
+br-ground-beef-with-farofa	Ground beef, rice and farofa plate	Plato de carne picada, arroz y farofa	Prato de carne moída com arroz e farofa	br-cooked-ground-beef:100 br-rice-cooked:80 br-seasoned-farofa:15

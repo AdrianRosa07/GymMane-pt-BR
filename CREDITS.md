@@ -90,3 +90,25 @@ de análise de uso do ML Kit e mantém a leitura disponível sem internet.
 | stream_transform | BSD-3-Clause |
 | zxing_lib, charset | Apache-2.0 |
 | AndroidX CameraX (Android) | Apache-2.0 |
+
+## Alimentos brasileiros adicionais
+
+Valores por 100 g da parte comestível da [TACO, 4ª edição revisada e ampliada,
+NEPA/Unicamp, 2011, Tabela 1](https://nepa.unicamp.br/tabela-brasileira-de-composicao-de-alimentos-4a-edicao/).
+A publicação autoriza a reprodução quando a fonte é citada. Os pesos das
+medidas caseiras de referência, quando indicados, são estimativas editáveis.
+
+| Alimento | Item da TACO | Porção de referência |
+| --- | --- | --- |
+| Peito de frango grelhado sem pele | 410 | Em gramas |
+| Ovo cozido | 488 | 1 unidade sem casca (50 g) |
+| Farofa de mandioca temperada | 131 | 1 colher de sopa (15 g) |
+| Carne moída de acém, cozida | 326 | Em gramas |
+| Mandioca frita | 132 | Em gramas |
+| Iogurte natural | 448 | 1 colher de sopa (15 g) |
+
+O whey concentrado usa a [ficha técnica do Whey 100% Pure baunilha, Integralmédica](https://loca.integralmedica.com.br/WebTrade/Produtos/FichaTecnica/77212.pdf#page=2).
+A porção do rótulo tem 30 g (dois dosadores). O catálogo converte os valores
+para 100 g e oferece a medida de 15 g por dosador. Os pratos usam os valores
+e os ingredientes já creditados neste arquivo. O pão francês com manteiga
+combina uma unidade de 50 g com 5 g de manteiga.
