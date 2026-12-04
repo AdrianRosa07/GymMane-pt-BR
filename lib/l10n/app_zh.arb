@@ -1262,8 +1262,6 @@
   "nutritionAboutSub": "它是什么，以及它永远不会是什么。",
   "nutritionAboutWhatTitle": "训练的一部分",
   "nutritionAboutWhat": "一种在训练旁边记录饮食、饮水、蛋白质和补剂的简单方式。Repforja 首先是一款健身房应用：饮食功能是为了让你把一切放在一个地方，而不是取代专门的饮食应用。",
-  "nutritionAboutScanTitle": "没有扫码，永远不会有",
-  "nutritionAboutScan": "扫一下条形码就自动填好所有信息会很方便。但这需要联网和一个庞大的在线食物数据库，你吃的东西会进入别人的服务器。这些数据会显示你什么时候吃、吃什么、如何照顾自己的身体，可能被用于广告或落入大公司手中。所以没有扫码功能，以后也不会有。",
   "nutritionAboutLocalTitle": "一切都在你的手机上",
   "nutritionAboutLocal": "应用内置 500 多种带图片的食物。你可以添加自己的食物、更换图片、编辑数值。和 Repforja 的其他部分一样，一切都留在你的手机上。",
   "nutritionAboutBetaTitle": "仍是测试版",
@@ -2600,5 +2598,16 @@
   "dayTapHint": "点按动作或时间即可修改。",
   "forgotEndTitle": "忘记结束了？",
   "forgotEndBody": "你的最后一组在 {time}。如果你在那时就停了，请在那个时间结束训练，这样时长才正确。",
-  "forgotEndAction": "在 {time} 结束"
+  "forgotEndAction": "在 {time} 结束",
+  "nutritionAboutScan": "确认查询后，Repforja 仅将条形码和应用名称发送给 Open Food Facts。图像和饮食记录保留在设备上。",
+  "scanCameraHint": "将摄像头对准包装上的条形码。",
+  "scanCameraUnavailable": "无法使用相机。你可以输入条形码。",
+  "scanTypeBarcode": "输入条形码",
+  "scanBarcodeLabel": "条形码",
+  "scanSearchOnline": "在线查询",
+  "scanLookingUp": "正在查找商品…",
+  "scanManualFallback": "商品信息不可用。请手动输入标签上的数据。",
+  "scanInvalid": "请输入 8、12、13 或 14 位条形码。",
+  "nutritionAboutScanTitle": "Open Food Facts",
+  "scanRowHint": "Open Food Facts"
 }

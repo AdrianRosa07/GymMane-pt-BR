@@ -4843,13 +4843,6 @@ class AppLocalizationsUr extends AppLocalizations {
       'اپنی ورزشوں کے ساتھ ہی کھانے، پانی، پروٹین اور سپلیمنٹس درج کرنے کا ایک آسان طریقہ۔ Repforja سب سے پہلے جم ایپ ہے: غذائیت یہاں اس لیے ہے کہ تم سب کچھ ایک جگہ رکھ سکو، کسی مخصوص ڈائٹ ایپ کی جگہ لینے کے لیے نہیں۔';
 
   @override
-  String get nutritionAboutScanTitle => 'اسکیننگ کبھی نہیں';
-
-  @override
-  String get nutritionAboutScan =>
-      'بارکوڈ اسکین کرنا اور ہر تفصیل خود بخود بھر جانا آسان ہوتا۔ لیکن اس کے لیے انٹرنیٹ اور غذاؤں کا ایک بہت بڑا آن لائن ڈیٹا بیس چاہیے، اور جو کچھ کھایا جائے وہ کسی اور کے سرورز پر پہنچ جاتا ہے۔ وہ ڈیٹا دکھاتا ہے کہ کب اور کیا کھایا جاتا ہے اور جسم کا کیسے خیال رکھا جاتا ہے، اور اسے اشتہارات کے لیے استعمال کیا جا سکتا ہے یا بڑی کمپنیوں کو دیا جا سکتا ہے۔ اسی لیے کوئی اسکینر نہیں، اور نہ ہوگا۔';
-
-  @override
   String get nutritionAboutLocalTitle => 'سب کچھ تمہارے فون پر';
 
   @override
@@ -9141,20 +9134,36 @@ class AppLocalizationsUr extends AppLocalizations {
   String get scanRow => 'Scan a barcode';
 
   @override
-  String get scanRowHint => 'With GymMane Scanner';
+  String get nutritionAboutScan =>
+      'تصدیق پر Repforja صرف بارکوڈ اور ایپ کا نام Open Food Facts کو بھیجتا ہے۔ تصاویر اور خوراک کا ریکارڈ آپ کے آلے پر رہتے ہیں۔';
 
   @override
-  String get scannerTitle => 'GymMane Scanner';
+  String get scanCameraHint => 'کیمرہ پیکٹ پر موجود بارکوڈ کی طرف کریں۔';
 
   @override
-  String get scannerKicker => 'Community app · not part of GymMane';
+  String get scanCameraUnavailable => 'کیمرہ دستیاب نہیں۔ بارکوڈ لکھ سکتے ہیں۔';
 
   @override
-  String get scannerBody => 'Scan a barcode and it sends you the food, ready to check.';
+  String get scanTypeBarcode => 'بارکوڈ لکھیں';
 
   @override
-  String get scannerBody2 => 'It looks products up online, so it lives in its own app.';
+  String get scanBarcodeLabel => 'بارکوڈ';
 
   @override
-  String get scannerGet => 'Get GymMane Scanner';
+  String get scanSearchOnline => 'آن لائن تلاش کریں';
+
+  @override
+  String get scanLookingUp => 'مصنوعات کی تلاش جاری ہے…';
+
+  @override
+  String get scanManualFallback => 'مصنوعات دستیاب نہیں۔ لیبل کی قدریں درج کریں۔';
+
+  @override
+  String get scanInvalid => '8، 12، 13 یا 14 ہندسوں کا بارکوڈ درج کریں۔';
+
+  @override
+  String get nutritionAboutScanTitle => 'Open Food Facts';
+
+  @override
+  String get scanRowHint => 'Open Food Facts';
 }

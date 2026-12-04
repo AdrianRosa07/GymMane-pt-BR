@@ -1632,55 +1632,6 @@ Macros _macrosOf(
 Future<void> showQuickAddSheet(BuildContext context, Meal meal, {AiFoodPick? pick, bool sharedLabel = false}) =>
     _sheet<void>(context, (_) => _QuickAddSheet(meal: meal, pick: pick, sharedLabel: sharedLabel));
 
-Future<void> showScannerInfo(BuildContext context) => _sheet<void>(context, (sheet) {
-      final gc = sheet.gc;
-      return _sheetFrame(sheet, [
-        Center(
-          child: Container(
-            width: 64,
-            height: 64,
-            decoration: BoxDecoration(color: gc.bgRaised2, shape: BoxShape.circle),
-            child: Icon(PhosphorIconsRegular.barcode, size: 30, color: gc.text),
-          ),
-        ),
-        const SizedBox(height: 14),
-        SheetTitle(t.scannerTitle, subtitle: t.scannerKicker),
-        const SizedBox(height: 16),
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
-          decoration: BoxDecoration(color: gc.bgRaised2, borderRadius: BorderRadius.circular(18)),
-          child: Column(children: [
-            for (final (i, (icon, text)) in [
-              (PhosphorIconsRegular.barcode, t.scannerBody),
-              (PhosphorIconsRegular.globeSimple, t.scannerBody2),
-            ].indexed) ...[
-              if (i > 0) Divider(height: 1, thickness: 1, color: gc.border.withValues(alpha: 0.6)),
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 12),
-                child: Row(children: [
-                  Icon(icon, size: 18, color: gc.textSecondary),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Text(text, style: AppTheme.f(13.5, weight: FontWeight.w600, color: gc.text, height: 1.35)),
-                  ),
-                ]),
-              ),
-            ],
-          ]),
-        ),
-        const SizedBox(height: 22),
-        PrimaryButton(
-          label: t.scannerGet,
-          onTap: () async {
-            Navigator.of(sheet).pop();
-            await launchUrl(Uri.parse(CommunityApps.scannerPage), mode: LaunchMode.externalApplication);
-          },
-        ),
-        const SizedBox(height: 10),
-        GhostButton(label: t.todayNotNow, icon: PhosphorIconsRegular.x, onTap: () => Navigator.of(sheet).pop()),
-      ]);
-    });
-
 class _QuickAddSheet extends StatefulWidget {
   const _QuickAddSheet({required this.meal, this.pick, required this.sharedLabel});
 
@@ -1811,11 +1762,12 @@ class _QuickAddSheetState extends State<_QuickAddSheet> {
 }
 
 class _TextInput extends StatelessWidget {
-  const _TextInput({required this.controller, required this.hint, this.label});
+  const _TextInput({required this.controller, required this.hint, this.label, this.numeric = false});
 
   final TextEditingController controller;
   final String hint;
   final String? label;
+  final bool numeric;
 
   @override
   Widget build(BuildContext context) {
@@ -1828,7 +1780,9 @@ class _TextInput extends StatelessWidget {
           Text(label!, style: AppTheme.f(9.5, weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 0.9)),
         TextField(
           controller: controller,
-          textCapitalization: TextCapitalization.sentences,
+          textCapitalization: numeric ? TextCapitalization.none : TextCapitalization.sentences,
+          keyboardType: numeric ? TextInputType.number : null,
+          inputFormatters: numeric ? [FilteringTextInputFormatter.digitsOnly] : null,
           style: AppTheme.f(15.5, weight: FontWeight.w700, color: gc.text),
           cursorColor: gc.accent,
           decoration: InputDecoration(
@@ -2038,7 +1992,12 @@ mixin _StickerDrafts<T extends StatefulWidget> on State<T> {
 }
 
 class _FoodEditorState extends State<_FoodEditor> with _StickerDrafts {
-  late final FoodItem? _base = widget.food ?? widget.from;
+  FoodItem? _cachedFood;
+  FoodItem? get _base => _cachedFood ?? widget.food ?? widget.from;
+  late final _barcode = TextEditingController(text: _base?.barcode ?? '');
+  late bool _openFoodFacts = _base?.openFoodFacts ?? false;
+  bool _showBarcode = false;
+  bool _scanning = false;
   late final _name = TextEditingController(text: _base?.name ?? widget.name.trim());
   late final _serving = TextEditingController(text: _base?.serving ?? '');
   late final _grams = TextEditingController(text: _seed((_base?.grams ?? 0) / _k));
@@ -2077,7 +2036,7 @@ class _FoodEditorState extends State<_FoodEditor> with _StickerDrafts {
 
   @override
   bool _owned(String? photo) =>
-      photo != null && photo.isNotEmpty && !isAssetPhoto(photo) && photo != widget.food?.photo;
+      photo != null && photo.isNotEmpty && !isAssetPhoto(photo) && photo != (_cachedFood ?? widget.food)?.photo;
 
   @override
   void initState() {
@@ -2088,7 +2047,7 @@ class _FoodEditorState extends State<_FoodEditor> with _StickerDrafts {
 
   @override
   void dispose() {
-    for (final c in [_name, _serving, _grams, _kcal, _p, _c, _f, _fi, _su, _na, _chol, _sat, _trans, _mono, _poly, _fe, _ka]) {
+    for (final c in [_barcode, _name, _serving, _grams, _kcal, _p, _c, _f, _fi, _su, _na, _chol, _sat, _trans, _mono, _poly, _fe, _ka]) {
       c.dispose();
     }
     _dropDrafts();
@@ -2096,6 +2055,7 @@ class _FoodEditorState extends State<_FoodEditor> with _StickerDrafts {
   }
 
   void _save() {
+    if (_scanning) return;
     final name = _name.text.trim();
     if (name.isEmpty) {
       HapticFeedback.heavyImpact();
@@ -2114,8 +2074,14 @@ class _FoodEditorState extends State<_FoodEditor> with _StickerDrafts {
         poly: _poly,
         iron: _fe,
         potassium: _ka);
+    final rawBarcode = _barcode.text.trim();
+    final barcode = normalizeFoodBarcode(rawBarcode);
+    if (rawBarcode.isNotEmpty && barcode == null) {
+      showNotchToast(context, t.scanInvalid);
+      return;
+    }
     final saved = fit.saveFood(
-      id: widget.food?.id,
+      id: (_cachedFood ?? widget.food)?.id,
       name: name,
       photo: _photo,
       serving: _serving.text,
@@ -2126,12 +2092,14 @@ class _FoodEditorState extends State<_FoodEditor> with _StickerDrafts {
       cat: _cat,
       water: _water,
       group: _group,
+      barcode: barcode ?? '',
+      openFoodFacts: _openFoodFacts,
     );
     fit.setShakeTag(saved.id, _shake);
     if (widget.asShake) fit.setShakeFood(saved.id);
     _dropDrafts(keep: _photo);
-    _photo = widget.food?.photo ?? '';
-    final created = widget.food == null;
+    _photo = (_cachedFood ?? widget.food)?.photo ?? '';
+    final created = widget.food == null && _cachedFood == null;
     Navigator.of(context).pop(saved);
     if (created) HapticFeedback.lightImpact();
     final meal = widget.meal;
@@ -2139,14 +2107,89 @@ class _FoodEditorState extends State<_FoodEditor> with _StickerDrafts {
   }
 
   Future<void> _scan() async {
+    if (_scanning || _working) return;
     HapticFeedback.selectionClick();
-    final nav = Navigator.of(context);
-    final outer = nav.context;
-    if (await CommunityApps.openScanner()) {
-      if (mounted) nav.pop();
-      return;
+    setState(() => _scanning = true);
+    try {
+      final raw = await Navigator.of(context).push<String>(
+        MaterialPageRoute(builder: (_) => const FoodBarcodeCamera()),
+      );
+      if (!mounted || raw == null) return;
+      if (raw.isEmpty) {
+        setState(() => _showBarcode = true);
+        return;
+      }
+      final barcode = normalizeFoodBarcode(raw);
+      if (barcode == null) return;
+      final result = await FoodBarcodeLookup().lookup(
+        barcode,
+        saved: fit.foodByBarcode(barcode),
+        active: () {
+          final lifecycle = WidgetsBinding.instance.lifecycleState;
+          return mounted && (lifecycle == null || lifecycle == AppLifecycleState.resumed) &&
+              ModalRoute.of(context)?.isCurrent == true;
+        },
+        confirmOnline: () => askConfirm(
+          context,
+          title: t.nutritionAboutScanTitle,
+          body: t.nutritionAboutScan,
+          confirmLabel: t.scanSearchOnline,
+        ),
+      );
+      if (!mounted) return;
+      setState(() {
+        _showBarcode = true;
+        _barcode.text = barcode;
+        final food = result.saved;
+        if (food != null) {
+          _dropDrafts();
+          _cachedFood = food;
+          _photo = food.photo;
+          _water = food.water;
+          _cat = food.cat;
+          _group = food.group;
+          _animalShare = _shareOf(food.macros);
+          _shake = widget.asShake || fit.isShakeFood(food.id);
+          _openFoodFacts = food.openFoodFacts;
+          final m = food.macros;
+          _take(AiFoodPick(
+            AiFood(
+              name: food.name,
+              grams: food.grams,
+              kcal: m.kcal,
+              protein: m.protein,
+              carbs: m.carbs,
+              fat: m.fat,
+              fiber: m.fiber,
+              sugar: m.sugar,
+              sodium: m.sodium,
+              chol: m.chol,
+              sat: m.sat,
+              trans: m.trans,
+              mono: m.mono,
+              poly: m.poly,
+              iron: m.iron,
+              potassium: m.potassium,
+            ),
+            serving: food.serving,
+            liquid: food.liquid,
+          ));
+          _serving.text = food.serving;
+        } else if (result.pick case final product?) {
+          _openFoodFacts = true;
+          _take(product);
+          _serving.text = product.serving;
+        }
+      });
+      final message = switch (result.status) {
+        FoodBarcodeStatus.cached || FoodBarcodeStatus.found => t.reviewSharedLabel,
+        FoodBarcodeStatus.notFound || FoodBarcodeStatus.unavailable => t.scanManualFallback,
+        FoodBarcodeStatus.manual => null,
+      };
+      if (message != null) showNotchToast(context, message);
+    } finally {
+      if (mounted) setState(() => _scanning = false);
     }
-    if (outer.mounted) showScannerInfo(outer);
   }
 
   Future<void> _fromAi() async {
@@ -2365,7 +2408,7 @@ class _FoodEditorState extends State<_FoodEditor> with _StickerDrafts {
           badge: BetaTag(t.sectionBeta, small: true),
           onTap: _fromAi,
         ),
-        if (CommunityApps.canScan) ...[
+        if (foodBarcodeCameraSupported && !_showBarcode) ...[
           const SizedBox(height: 8),
           _FoodRow(
             leading: Container(
@@ -2375,7 +2418,7 @@ class _FoodEditorState extends State<_FoodEditor> with _StickerDrafts {
               child: Icon(PhosphorIconsRegular.barcode, size: 18, color: gc.text),
             ),
             title: t.scanRow,
-            detail: t.scanRowHint,
+            detail: _scanning ? t.scanLookingUp : t.scanRowHint,
             onTap: _scan,
           ),
         ],
@@ -2421,6 +2464,18 @@ class _FoodEditorState extends State<_FoodEditor> with _StickerDrafts {
         Text(t.foodPhotoHint, textAlign: TextAlign.center, style: AppTheme.s(12, color: gc.textTertiary)),
       const SizedBox(height: 16),
       _TextInput(controller: _name, hint: t.foodNameHint, label: t.nameLabel),
+      if (_showBarcode || _barcode.text.isNotEmpty) ...[
+        const SizedBox(height: 8),
+        _TextInput(controller: _barcode, hint: t.scanTypeBarcode, label: t.scanBarcodeLabel, numeric: true),
+        if (_openFoodFacts)
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TextButton(
+              onPressed: () => launchUrl(Uri.parse(openFoodFactsUrl), mode: LaunchMode.externalApplication),
+              child: const Text(openFoodFactsName),
+            ),
+          ),
+      ],
       const SizedBox(height: 8),
       Row(children: [
         Expanded(flex: 3, child: _TextInput(controller: _serving, hint: t.servingHint, label: t.servingLabel)),

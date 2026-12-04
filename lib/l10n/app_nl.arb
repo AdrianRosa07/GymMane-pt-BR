@@ -1262,8 +1262,6 @@
   "nutritionAboutSub": "Wat het is, en wat het nooit wordt.",
   "nutritionAboutWhatTitle": "Onderdeel van je training",
   "nutritionAboutWhat": "Een eenvoudige manier om maaltijden, water, eiwit en supplementen bij te houden, direct naast je workouts. Repforja is in de eerste plaats een gym-app: voeding is er zodat je alles op één plek hebt, niet om een echte dieet-app te vervangen.",
-  "nutritionAboutScanTitle": "Geen scanner, nooit",
-  "nutritionAboutScan": "Een barcode scannen en alles vanzelf ingevuld krijgen zou handig zijn. Maar daarvoor zijn internet en een enorme online voedingsdatabase nodig, en wat je eet komt op de servers van iemand anders terecht. Die gegevens laten zien wanneer je eet, wat je eet en hoe je voor je lichaam zorgt, en ze kunnen voor reclame worden gebruikt of bij grote bedrijven belanden. Daarom is er geen scanner, en die komt er ook niet.",
   "nutritionAboutLocalTitle": "Alles op je telefoon",
   "nutritionAboutLocal": "De app bevat meer dan 500 voedingsmiddelen met foto. Je kunt je eigen toevoegen, hun foto’s veranderen en hun waarden aanpassen. Alles blijft op je telefoon, net als de rest van Repforja.",
   "nutritionAboutBetaTitle": "Nog in bèta",
@@ -2600,5 +2598,16 @@
   "dayTapHint": "Tik op een oefening of de tijd om ze te corrigeren.",
   "forgotEndTitle": "Vergeten te stoppen?",
   "forgotEndBody": "Je laatste set was om {time}. Als je daar stopte, sluit de training dan op dat tijdstip af zodat de duur klopt.",
-  "forgotEndAction": "Afsluiten om {time}"
+  "forgotEndAction": "Afsluiten om {time}",
+  "nutritionAboutScan": "Als je bevestigt, stuurt Repforja alleen de barcode en appnaam naar Open Food Facts. De beelden en je voedingsdagboek blijven op je apparaat.",
+  "scanCameraHint": "Richt de camera op de barcode van de verpakking.",
+  "scanCameraUnavailable": "Camera niet beschikbaar. Je kunt de barcode invoeren.",
+  "scanTypeBarcode": "Barcode invoeren",
+  "scanBarcodeLabel": "Barcode",
+  "scanSearchOnline": "Online zoeken",
+  "scanLookingUp": "Product wordt gezocht…",
+  "scanManualFallback": "Product niet beschikbaar. Vul de waarden van het etiket in.",
+  "scanInvalid": "Voer een barcode met 8, 12, 13 of 14 cijfers in.",
+  "nutritionAboutScanTitle": "Open Food Facts",
+  "scanRowHint": "Open Food Facts"
 }

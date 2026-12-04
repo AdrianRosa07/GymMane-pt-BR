@@ -4882,13 +4882,6 @@ class AppLocalizationsTr extends AppLocalizations {
       'Öğünlerini, suyunu, proteinini ve takviyelerini antrenmanlarının hemen yanında kaydetmenin basit bir yolu. Repforja her şeyden önce bir spor salonu uygulaması: Beslenme her şeyi tek bir yerde tutman için var, bir diyet uygulamasının yerini almak için değil.';
 
   @override
-  String get nutritionAboutScanTitle => 'Tarayıcı yok, asla';
-
-  @override
-  String get nutritionAboutScan =>
-      'Bir barkodu tarayıp her şeyin kendiliğinden dolması kullanışlı olurdu. Ama bunun için internet ve devasa bir çevrimiçi gıda veritabanı gerekir ve yediklerin başkalarının sunucularına gider. Bu veriler ne zaman yediğini, ne yediğini ve vücuduna nasıl baktığını gösterir; reklam için kullanılabilir ya da büyük şirketlerin eline geçebilir. Bu yüzden tarayıcı yok ve olmayacak.';
-
-  @override
   String get nutritionAboutLocalTitle => 'Her şey telefonunda';
 
   @override
@@ -9213,20 +9206,36 @@ class AppLocalizationsTr extends AppLocalizations {
   String get scanRow => 'Scan a barcode';
 
   @override
-  String get scanRowHint => 'With GymMane Scanner';
+  String get nutritionAboutScan =>
+      'Onaylarsan Repforja Open Food Facts’e yalnızca barkodu ve uygulama adını gönderir. Görüntüler ve beslenme günlüğün cihazında kalır.';
 
   @override
-  String get scannerTitle => 'GymMane Scanner';
+  String get scanCameraHint => 'Kamerayı ambalajdaki barkoda tut.';
 
   @override
-  String get scannerKicker => 'Community app · not part of GymMane';
+  String get scanCameraUnavailable => 'Kamera kullanılamıyor. Barkodu yazabilirsin.';
 
   @override
-  String get scannerBody => 'Scan a barcode and it sends you the food, ready to check.';
+  String get scanTypeBarcode => 'Barkodu yaz';
 
   @override
-  String get scannerBody2 => 'It looks products up online, so it lives in its own app.';
+  String get scanBarcodeLabel => 'Barkod';
 
   @override
-  String get scannerGet => 'Get GymMane Scanner';
+  String get scanSearchOnline => 'Çevrimiçi ara';
+
+  @override
+  String get scanLookingUp => 'Ürün aranıyor…';
+
+  @override
+  String get scanManualFallback => 'Ürün yok. Etiket değerlerini gir.';
+
+  @override
+  String get scanInvalid => '8, 12, 13 veya 14 haneli barkod gir.';
+
+  @override
+  String get nutritionAboutScanTitle => 'Open Food Facts';
+
+  @override
+  String get scanRowHint => 'Open Food Facts';
 }

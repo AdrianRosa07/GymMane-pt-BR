@@ -35,7 +35,7 @@ Adrian Rosa maintains this edition of Repforja. Thanks for giving him time to re
 
 1. **No accounts, no logins, no remote user data.** Ever.
 2. **No network.** The app has no `INTERNET` permission and no analytics, and it
-   stays that way. A feature that needs a server is a feature Repforja won't have.
+   works offline. Online barcode lookup is optional and requires consent.
 
 Anything that keeps working on a phone in flight mode is fair game.
 

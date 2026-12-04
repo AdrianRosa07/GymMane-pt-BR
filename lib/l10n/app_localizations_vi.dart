@@ -4783,13 +4783,6 @@ class AppLocalizationsVi extends AppLocalizations {
       'Cách đơn giản để ghi bữa ăn, nước, đạm và thực phẩm bổ sung ngay cạnh các buổi tập. Repforja trước hết là ứng dụng tập gym: Dinh dưỡng có mặt để bạn giữ mọi thứ ở một chỗ, không phải để thay thế một ứng dụng ăn kiêng chuyên dụng.';
 
   @override
-  String get nutritionAboutScanTitle => 'Không bao giờ quét mã';
-
-  @override
-  String get nutritionAboutScan =>
-      'Quét mã vạch và được điền sẵn mọi thông tin thì rất tiện. Nhưng việc đó cần internet và một cơ sở dữ liệu thực phẩm trực tuyến khổng lồ, và những gì bạn ăn sẽ nằm trên máy chủ của người khác. Dữ liệu đó cho thấy bạn ăn khi nào, ăn gì và chăm sóc cơ thể ra sao, và có thể bị dùng cho quảng cáo hoặc chuyển cho các công ty lớn. Vì vậy không có trình quét, và sẽ không bao giờ có.';
-
-  @override
   String get nutritionAboutLocalTitle => 'Mọi thứ trên điện thoại của bạn';
 
   @override
@@ -9070,20 +9063,36 @@ class AppLocalizationsVi extends AppLocalizations {
   String get scanRow => 'Scan a barcode';
 
   @override
-  String get scanRowHint => 'With GymMane Scanner';
+  String get nutritionAboutScan =>
+      'Nếu bạn xác nhận, Repforja chỉ gửi mã vạch và tên ứng dụng đến Open Food Facts. Hình ảnh và nhật ký ăn uống vẫn ở trên thiết bị.';
 
   @override
-  String get scannerTitle => 'GymMane Scanner';
+  String get scanCameraHint => 'Hướng camera vào mã vạch trên bao bì.';
 
   @override
-  String get scannerKicker => 'Community app · not part of GymMane';
+  String get scanCameraUnavailable => 'Không dùng được camera. Bạn có thể nhập mã vạch.';
 
   @override
-  String get scannerBody => 'Scan a barcode and it sends you the food, ready to check.';
+  String get scanTypeBarcode => 'Nhập mã vạch';
 
   @override
-  String get scannerBody2 => 'It looks products up online, so it lives in its own app.';
+  String get scanBarcodeLabel => 'Mã vạch';
 
   @override
-  String get scannerGet => 'Get GymMane Scanner';
+  String get scanSearchOnline => 'Tra cứu trực tuyến';
+
+  @override
+  String get scanLookingUp => 'Đang tìm sản phẩm…';
+
+  @override
+  String get scanManualFallback => 'Không có dữ liệu. Hãy nhập giá trị trên nhãn.';
+
+  @override
+  String get scanInvalid => 'Nhập mã vạch có 8, 12, 13 hoặc 14 chữ số.';
+
+  @override
+  String get nutritionAboutScanTitle => 'Open Food Facts';
+
+  @override
+  String get scanRowHint => 'Open Food Facts';
 }

@@ -4691,13 +4691,6 @@ class AppLocalizationsZh extends AppLocalizations {
       '一种在训练旁边记录饮食、饮水、蛋白质和补剂的简单方式。Repforja 首先是一款健身房应用：饮食功能是为了让你把一切放在一个地方，而不是取代专门的饮食应用。';
 
   @override
-  String get nutritionAboutScanTitle => '没有扫码，永远不会有';
-
-  @override
-  String get nutritionAboutScan =>
-      '扫一下条形码就自动填好所有信息会很方便。但这需要联网和一个庞大的在线食物数据库，你吃的东西会进入别人的服务器。这些数据会显示你什么时候吃、吃什么、如何照顾自己的身体，可能被用于广告或落入大公司手中。所以没有扫码功能，以后也不会有。';
-
-  @override
   String get nutritionAboutLocalTitle => '一切都在你的手机上';
 
   @override
@@ -8870,22 +8863,37 @@ class AppLocalizationsZh extends AppLocalizations {
   String get scanRow => 'Scan a barcode';
 
   @override
-  String get scanRowHint => 'With GymMane Scanner';
+  String get nutritionAboutScan => '确认查询后，Repforja 仅将条形码和应用名称发送给 Open Food Facts。图像和饮食记录保留在设备上。';
 
   @override
-  String get scannerTitle => 'GymMane Scanner';
+  String get scanCameraHint => '将摄像头对准包装上的条形码。';
 
   @override
-  String get scannerKicker => 'Community app · not part of GymMane';
+  String get scanCameraUnavailable => '无法使用相机。你可以输入条形码。';
 
   @override
-  String get scannerBody => 'Scan a barcode and it sends you the food, ready to check.';
+  String get scanTypeBarcode => '输入条形码';
 
   @override
-  String get scannerBody2 => 'It looks products up online, so it lives in its own app.';
+  String get scanBarcodeLabel => '条形码';
 
   @override
-  String get scannerGet => 'Get GymMane Scanner';
+  String get scanSearchOnline => '在线查询';
+
+  @override
+  String get scanLookingUp => '正在查找商品…';
+
+  @override
+  String get scanManualFallback => '商品信息不可用。请手动输入标签上的数据。';
+
+  @override
+  String get scanInvalid => '请输入 8、12、13 或 14 位条形码。';
+
+  @override
+  String get nutritionAboutScanTitle => 'Open Food Facts';
+
+  @override
+  String get scanRowHint => 'Open Food Facts';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -13507,13 +13515,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
       '一種在訓練旁邊記錄飲食、飲水、蛋白質和補充品的簡單方式。Repforja 首先是一款健身房 App：飲食功能是為了讓你把一切放在同一個地方，而不是取代專門的飲食 App。';
 
   @override
-  String get nutritionAboutScanTitle => '沒有掃描，永遠不會有';
-
-  @override
-  String get nutritionAboutScan =>
-      '掃一下條碼就自動填好所有資訊會很方便。但這需要連網和一個龐大的線上食物資料庫，你吃的東西會進到別人的伺服器。這些資料會顯示你什麼時候吃、吃什麼、如何照顧自己的身體，可能被用於廣告或落入大公司手中。所以沒有掃描功能，以後也不會有。';
-
-  @override
   String get nutritionAboutLocalTitle => '一切都在你的手機上';
 
   @override
@@ -17473,4 +17474,37 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String forgotEndAction(String time) {
     return '在 $time 結束';
   }
+
+  @override
+  String get nutritionAboutScan => '確認查詢後，Repforja 僅將條碼和應用程式名稱傳送給 Open Food Facts。圖片和飲食紀錄保留在裝置上。';
+
+  @override
+  String get scanCameraHint => '將相機對準包裝上的條碼。';
+
+  @override
+  String get scanCameraUnavailable => '相機無法使用。你可以輸入條碼。';
+
+  @override
+  String get scanTypeBarcode => '輸入條碼';
+
+  @override
+  String get scanBarcodeLabel => '條碼';
+
+  @override
+  String get scanSearchOnline => '線上查詢';
+
+  @override
+  String get scanLookingUp => '正在搜尋商品…';
+
+  @override
+  String get scanManualFallback => '無法取得商品資料。請手動輸入標示上的資料。';
+
+  @override
+  String get scanInvalid => '請輸入 8、12、13 或 14 位條碼。';
+
+  @override
+  String get nutritionAboutScanTitle => 'Open Food Facts';
+
+  @override
+  String get scanRowHint => 'Open Food Facts';
 }

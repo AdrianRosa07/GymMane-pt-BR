@@ -371,7 +371,6 @@ Future<void> showNutritionAbout(BuildContext context) => _sheet<void>(context, (
         point(PhosphorIconsRegular.barbell, gc.accent, t.nutritionAboutWhatTitle, t.nutritionAboutWhat),
         point(PhosphorIconsRegular.shieldCheck, gc.sage, t.nutritionAboutScanTitle, t.nutritionAboutScan),
         point(PhosphorIconsRegular.deviceMobile, gc.protein, t.nutritionAboutLocalTitle, t.nutritionAboutLocal),
-        point(PhosphorIconsRegular.flask, gc.warn, t.nutritionAboutBetaTitle, t.nutritionAboutBeta),
         const SizedBox(height: 24),
         PrimaryButton(label: t.nutritionAboutOk, onTap: () => Navigator.of(sheet).pop()),
         const SizedBox(height: 10),

@@ -4923,13 +4923,6 @@ class AppLocalizationsUk extends AppLocalizations {
       'Простий спосіб записувати їжу, воду, білок і добавки поруч із тренуваннями. Repforja, передусім застосунок для залу: харчування тут, щоб усе було в одному місці, а не щоб замінити застосунок для дієти.';
 
   @override
-  String get nutritionAboutScanTitle => 'Без сканера, ніколи';
-
-  @override
-  String get nutritionAboutScan =>
-      'Відсканувати штрихкод і отримати все заповненим було б зручно. Але для цього потрібні інтернет і величезна онлайн-база продуктів, а те, що ти їси, опиняється на чужих серверах. Ці дані показують, коли ти їси, що ти їси і як дбаєш про своє тіло, і їх можуть використати для реклами або передати великим компаніям. Тому сканера немає і не буде.';
-
-  @override
   String get nutritionAboutLocalTitle => 'Усе на твоєму телефоні';
 
   @override
@@ -9426,20 +9419,36 @@ class AppLocalizationsUk extends AppLocalizations {
   String get scanRow => 'Scan a barcode';
 
   @override
-  String get scanRowHint => 'With GymMane Scanner';
+  String get nutritionAboutScan =>
+      'Після підтвердження Repforja надсилає до Open Food Facts тільки штрихкод і назву застосунку. Знімки та щоденник харчування залишаються на пристрої.';
 
   @override
-  String get scannerTitle => 'GymMane Scanner';
+  String get scanCameraHint => 'Наведіть камеру на штрихкод упаковки.';
 
   @override
-  String get scannerKicker => 'Community app · not part of GymMane';
+  String get scanCameraUnavailable => 'Камера недоступна. Можна ввести штрихкод вручну.';
 
   @override
-  String get scannerBody => 'Scan a barcode and it sends you the food, ready to check.';
+  String get scanTypeBarcode => 'Ввести штрихкод';
 
   @override
-  String get scannerBody2 => 'It looks products up online, so it lives in its own app.';
+  String get scanBarcodeLabel => 'Штрихкод';
 
   @override
-  String get scannerGet => 'Get GymMane Scanner';
+  String get scanSearchOnline => 'Шукати в інтернеті';
+
+  @override
+  String get scanLookingUp => 'Пошук продукту…';
+
+  @override
+  String get scanManualFallback => 'Продукт недоступний. Введіть дані з етикетки.';
+
+  @override
+  String get scanInvalid => 'Введіть штрихкод із 8, 12, 13 або 14 цифр.';
+
+  @override
+  String get nutritionAboutScanTitle => 'Open Food Facts';
+
+  @override
+  String get scanRowHint => 'Open Food Facts';
 }

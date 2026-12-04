@@ -14,7 +14,9 @@ Em **Progresso → Mapa muscular → Fadiga acumulada**, toque no resumo para ab
 
 Em **Hoje → Esta semana → Metas**, confira o volume dos três músculos mais treinados e ajuste o alvo de cada um e a margem da faixa semanal. Na ficha do exercício, a sugestão de carga explica a decisão e mostra o RPE ou RIR registrado. Em **Rotinas**, o modelo **ABC para iniciantes** usa equivalentes do local quando disponíveis. O histórico mostra ritmo de corrida em min/km e velocidade de bike em km/h.
 
-Para importar um alimento pelo código de barras, use o [GymMane Scanner](https://github.com/KingMezzo/GymMane-Scanner#-how-it-works) e selecione **Repforja** ao compartilhar. Compare a porção e os valores com a embalagem antes de salvar.
+Em **Nutrição → Novo alimento → Escanear código de barras**, a câmera do Android ou iOS lê o código no aparelho. O app pede permissão de câmera ao abrir o leitor. Se o código estiver salvo, o formulário usa o alimento local. Para consultar um código novo, confirme o envio apenas do código e da identificação do aplicativo à [Open Food Facts](https://br.openfoodfacts.org/). Compare a porção e os valores com a embalagem antes de salvar. Sem internet, sem resultado ou se você recusar a consulta, preencha o formulário manualmente. O código salvo fica disponível offline na próxima leitura.
+
+As funções de treino e nutrição continuam funcionando offline e sem conta, anúncios ou analytics. O Android declara `INTERNET` para a consulta voluntária, que só ocorre com sua confirmação e não executa em segundo plano. Os dados nutricionais consultados vêm da Open Food Facts, sob [ODbL](https://opendatacommons.org/licenses/odbl/1-0/). Consulte os [créditos](CREDITS.md#consulta-de-código-de-barras) para detalhes.
 
 Para migrar seus dados, abra **Configurações → Dados e cópia de segurança → Trocar de aparelho**. O guia orienta a exportação e a importação do ZIP e mostra a quantidade de treinos e fichas restaurados.
 

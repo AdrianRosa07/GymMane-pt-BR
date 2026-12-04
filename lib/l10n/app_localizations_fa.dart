@@ -4845,13 +4845,6 @@ class AppLocalizationsFa extends AppLocalizations {
       'راهی ساده برای ثبت وعده‌ها، آب، پروتئین و مکمل‌ها کنار تمرین‌هایت. Repforja پیش از هر چیز یک اپ باشگاه است: تغذیه اینجاست تا همه‌چیز در یک جا باشد، نه اینکه جای یک اپ رژیم را بگیرد.';
 
   @override
-  String get nutritionAboutScanTitle => 'بدون اسکنر، هرگز';
-
-  @override
-  String get nutritionAboutScan =>
-      'اسکن بارکد و پر شدن خودکار همه جزئیات راحت بود. اما این کار به اینترنت و یک پایگاه داده آنلاین عظیم از غذاها نیاز دارد و آنچه می‌خوری روی سرورهای دیگران می‌رود. این داده‌ها نشان می‌دهند کی غذا می‌خوری، چه می‌خوری و چطور از بدنت مراقبت می‌کنی، و می‌توانند برای تبلیغات استفاده شوند یا به دست شرکت‌های بزرگ برسند. برای همین اسکنر وجود ندارد و نخواهد داشت.';
-
-  @override
   String get nutritionAboutLocalTitle => 'همه‌چیز روی گوشی تو';
 
   @override
@@ -9119,20 +9112,36 @@ class AppLocalizationsFa extends AppLocalizations {
   String get scanRow => 'Scan a barcode';
 
   @override
-  String get scanRowHint => 'With GymMane Scanner';
+  String get nutritionAboutScan =>
+      'پس از تأیید، Repforja فقط بارکد و نام برنامه را به Open Food Facts می‌فرستد. تصاویر و دفتر تغذیه روی دستگاه می‌مانند.';
 
   @override
-  String get scannerTitle => 'GymMane Scanner';
+  String get scanCameraHint => 'دوربین را به سمت بارکد روی بسته بگیرید.';
 
   @override
-  String get scannerKicker => 'Community app · not part of GymMane';
+  String get scanCameraUnavailable => 'دوربین در دسترس نیست. می‌توانید بارکد را وارد کنید.';
 
   @override
-  String get scannerBody => 'Scan a barcode and it sends you the food, ready to check.';
+  String get scanTypeBarcode => 'وارد کردن بارکد';
 
   @override
-  String get scannerBody2 => 'It looks products up online, so it lives in its own app.';
+  String get scanBarcodeLabel => 'بارکد';
 
   @override
-  String get scannerGet => 'Get GymMane Scanner';
+  String get scanSearchOnline => 'جست‌وجوی آنلاین';
+
+  @override
+  String get scanLookingUp => 'در حال جست‌وجوی محصول…';
+
+  @override
+  String get scanManualFallback => 'محصول در دسترس نیست. مقادیر برچسب را وارد کنید.';
+
+  @override
+  String get scanInvalid => 'بارکدی با ۸، ۱۲، ۱۳ یا ۱۴ رقم وارد کنید.';
+
+  @override
+  String get nutritionAboutScanTitle => 'Open Food Facts';
+
+  @override
+  String get scanRowHint => 'Open Food Facts';
 }

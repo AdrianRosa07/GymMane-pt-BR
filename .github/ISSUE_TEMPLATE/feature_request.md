@@ -11,6 +11,7 @@ detail as you can — the clearer it is, the easier it is to build.
 If another app already does it, name it or drop a screenshot. If it's your
 own idea, just describe it well. Write freely.
 
-Note: GymMane is fully offline and asks for no INTERNET permission, so
+Repforja's core features work offline. The barcode lookup uses the network only after consent.
+In general,
 anything needing a server, an account or cloud sync is out of scope.
 -->

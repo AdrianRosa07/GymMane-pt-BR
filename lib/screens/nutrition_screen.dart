@@ -31,7 +31,8 @@ import '../widgets/cutout_editor.dart';
 import '../widgets/ruler_picker.dart';
 import '../widgets/ui_kit.dart';
 import '../services/file_share.dart';
-import '../services/community_apps.dart';
+import '../services/food_barcode.dart';
+import 'nutrition/food_barcode_camera.dart';
 import 'plan_import_sheet.dart' show pickTextFile;
 import 'progress_screen.dart' show showBodyweightSheet;
 

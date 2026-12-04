@@ -3443,7 +3443,7 @@ abstract class AppLocalizations {
   /// No description provided for @fullyOfflineWhy.
   ///
   /// In en, this message translates to:
-  /// **'No account, no servers. Your training never leaves this phone.'**
+  /// **'Log workouts and meals offline, without an account. Your data stays on this device.'**
   String get fullyOfflineWhy;
 
   /// No description provided for @yoursToTake.
@@ -3527,7 +3527,7 @@ abstract class AppLocalizations {
   /// No description provided for @welcomeBlurb.
   ///
   /// In en, this message translates to:
-  /// **'Everything stays on your phone. No account, no internet, nothing to pay.'**
+  /// **'Your data stays on this device. Log workouts offline, without an account or ads.'**
   String get welcomeBlurb;
 
   /// No description provided for @welcomeStart.
@@ -5939,7 +5939,7 @@ abstract class AppLocalizations {
   /// No description provided for @stepsInfoLocal.
   ///
   /// In en, this message translates to:
-  /// **'Your steps stay on your phone. Repforja never connects to the internet.'**
+  /// **'Your steps stay on your phone.'**
   String get stepsInfoLocal;
 
   /// No description provided for @stepsInfoOff.
@@ -8671,18 +8671,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A simple way to log meals, water, protein and supplements right next to your workouts. Repforja is a gym app first: Nutrition is here so you can keep everything in one place, not to replace a dedicated diet app.'**
   String get nutritionAboutWhat;
-
-  /// No description provided for @nutritionAboutScanTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'No scanning, ever'**
-  String get nutritionAboutScanTitle;
-
-  /// No description provided for @nutritionAboutScan.
-  ///
-  /// In en, this message translates to:
-  /// **'Scanning a barcode and having every detail filled in for you would be handy. But it needs the internet and a huge online food database, and what you eat ends up on someone else\'s servers. That data shows when you eat, what you eat and how you look after your body, and it can be used for advertising or passed on to big companies. That\'s why there\'s no scanner, and there won\'t be one.'**
-  String get nutritionAboutScan;
 
   /// No description provided for @nutritionAboutLocalTitle.
   ///
@@ -16142,41 +16130,71 @@ abstract class AppLocalizations {
   /// **'Scan a barcode'**
   String get scanRow;
 
+  /// No description provided for @nutritionAboutScan.
+  ///
+  /// In en, this message translates to:
+  /// **'If you confirm a search, Repforja sends only the barcode and app name to Open Food Facts. Camera images and your food diary stay on your device.'**
+  String get nutritionAboutScan;
+
+  /// No description provided for @scanCameraHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Point the camera at the barcode on the package.'**
+  String get scanCameraHint;
+
+  /// No description provided for @scanCameraUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera unavailable. You can type the barcode instead.'**
+  String get scanCameraUnavailable;
+
+  /// No description provided for @scanTypeBarcode.
+  ///
+  /// In en, this message translates to:
+  /// **'Type the barcode'**
+  String get scanTypeBarcode;
+
+  /// No description provided for @scanBarcodeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Barcode'**
+  String get scanBarcodeLabel;
+
+  /// No description provided for @scanSearchOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Search online'**
+  String get scanSearchOnline;
+
+  /// No description provided for @scanLookingUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking up product…'**
+  String get scanLookingUp;
+
+  /// No description provided for @scanManualFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'Product unavailable. Enter the label values manually.'**
+  String get scanManualFallback;
+
+  /// No description provided for @scanInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an 8-, 12-, 13- or 14-digit barcode.'**
+  String get scanInvalid;
+
+  /// No description provided for @nutritionAboutScanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Food Facts'**
+  String get nutritionAboutScanTitle;
+
   /// No description provided for @scanRowHint.
   ///
   /// In en, this message translates to:
-  /// **'With GymMane Scanner'**
+  /// **'Open Food Facts'**
   String get scanRowHint;
-
-  /// No description provided for @scannerTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'GymMane Scanner'**
-  String get scannerTitle;
-
-  /// No description provided for @scannerKicker.
-  ///
-  /// In en, this message translates to:
-  /// **'Community app · not part of GymMane'**
-  String get scannerKicker;
-
-  /// No description provided for @scannerBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Scan a barcode and it sends you the food, ready to check.'**
-  String get scannerBody;
-
-  /// No description provided for @scannerBody2.
-  ///
-  /// In en, this message translates to:
-  /// **'It looks products up online, so it lives in its own app.'**
-  String get scannerBody2;
-
-  /// No description provided for @scannerGet.
-  ///
-  /// In en, this message translates to:
-  /// **'Get GymMane Scanner'**
-  String get scannerGet;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

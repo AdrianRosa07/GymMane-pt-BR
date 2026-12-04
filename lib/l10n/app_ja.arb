@@ -1262,8 +1262,6 @@
   "nutritionAboutSub": "これが何なのか、そして決してならないもの。",
   "nutritionAboutWhatTitle": "トレーニングの一部",
   "nutritionAboutWhat": "食事、水、プロテイン、サプリをトレーニングのすぐ隣で記録できるシンプルな機能です。Repforja はまずジムのアプリです。食事はすべてを一か所にまとめるためのもので、本格的なダイエットアプリの代わりではありません。",
-  "nutritionAboutScanTitle": "スキャンは今後もなし",
-  "nutritionAboutScan": "バーコードを読み取るだけで全部入力されたら便利です。でもそのためにはインターネットと巨大なオンライン食品データベースが必要で、あなたが食べたものは他人のサーバーに送られます。そのデータはいつ何を食べ、どう体を管理しているかを示し、広告に使われたり大企業の手に渡ったりすることがあります。だからスキャナーはありませんし、これからも付けません。",
   "nutritionAboutLocalTitle": "すべてスマホの中に",
   "nutritionAboutLocal": "アプリには写真付きの食品が500以上入っています。自分の食品を追加したり、写真を変えたり、数値を編集したりできます。Repforja の他の部分と同じく、すべてあなたのスマホに残ります。",
   "nutritionAboutBetaTitle": "まだベータ版",
@@ -2600,5 +2598,16 @@
   "dayTapHint": "種目か時間をタップして修正できます。",
   "forgotEndTitle": "終了し忘れましたか？",
   "forgotEndBody": "最後のセットは{time}でした。そこでやめたなら、その時刻でワークアウトを終えると時間が正しくなります。",
-  "forgotEndAction": "{time}に終了"
+  "forgotEndAction": "{time}に終了",
+  "nutritionAboutScan": "確認すると、Repforja はバーコードとアプリ名だけを Open Food Facts に送信します。画像と食事記録は端末に残ります。",
+  "scanCameraHint": "商品のバーコードにカメラを向けてください。",
+  "scanCameraUnavailable": "カメラを使用できません。バーコードを入力できます。",
+  "scanTypeBarcode": "バーコードを入力",
+  "scanBarcodeLabel": "バーコード",
+  "scanSearchOnline": "オンラインで検索",
+  "scanLookingUp": "商品を検索中…",
+  "scanManualFallback": "商品を取得できません。ラベルの数値を入力してください。",
+  "scanInvalid": "8、12、13、14 桁のバーコードを入力してください。",
+  "nutritionAboutScanTitle": "Open Food Facts",
+  "scanRowHint": "Open Food Facts"
 }

@@ -4895,13 +4895,6 @@ class AppLocalizationsNl extends AppLocalizations {
       'Een eenvoudige manier om maaltijden, water, eiwit en supplementen bij te houden, direct naast je workouts. Repforja is in de eerste plaats een gym-app: voeding is er zodat je alles op één plek hebt, niet om een echte dieet-app te vervangen.';
 
   @override
-  String get nutritionAboutScanTitle => 'Geen scanner, nooit';
-
-  @override
-  String get nutritionAboutScan =>
-      'Een barcode scannen en alles vanzelf ingevuld krijgen zou handig zijn. Maar daarvoor zijn internet en een enorme online voedingsdatabase nodig, en wat je eet komt op de servers van iemand anders terecht. Die gegevens laten zien wanneer je eet, wat je eet en hoe je voor je lichaam zorgt, en ze kunnen voor reclame worden gebruikt of bij grote bedrijven belanden. Daarom is er geen scanner, en die komt er ook niet.';
-
-  @override
   String get nutritionAboutLocalTitle => 'Alles op je telefoon';
 
   @override
@@ -9252,20 +9245,36 @@ class AppLocalizationsNl extends AppLocalizations {
   String get scanRow => 'Scan a barcode';
 
   @override
-  String get scanRowHint => 'With GymMane Scanner';
+  String get nutritionAboutScan =>
+      'Als je bevestigt, stuurt Repforja alleen de barcode en appnaam naar Open Food Facts. De beelden en je voedingsdagboek blijven op je apparaat.';
 
   @override
-  String get scannerTitle => 'GymMane Scanner';
+  String get scanCameraHint => 'Richt de camera op de barcode van de verpakking.';
 
   @override
-  String get scannerKicker => 'Community app · not part of GymMane';
+  String get scanCameraUnavailable => 'Camera niet beschikbaar. Je kunt de barcode invoeren.';
 
   @override
-  String get scannerBody => 'Scan a barcode and it sends you the food, ready to check.';
+  String get scanTypeBarcode => 'Barcode invoeren';
 
   @override
-  String get scannerBody2 => 'It looks products up online, so it lives in its own app.';
+  String get scanBarcodeLabel => 'Barcode';
 
   @override
-  String get scannerGet => 'Get GymMane Scanner';
+  String get scanSearchOnline => 'Online zoeken';
+
+  @override
+  String get scanLookingUp => 'Product wordt gezocht…';
+
+  @override
+  String get scanManualFallback => 'Product niet beschikbaar. Vul de waarden van het etiket in.';
+
+  @override
+  String get scanInvalid => 'Voer een barcode met 8, 12, 13 of 14 cijfers in.';
+
+  @override
+  String get nutritionAboutScanTitle => 'Open Food Facts';
+
+  @override
+  String get scanRowHint => 'Open Food Facts';
 }

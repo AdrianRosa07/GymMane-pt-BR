@@ -4894,13 +4894,6 @@ class AppLocalizationsIt extends AppLocalizations {
       'Un modo semplice per segnare pasti, acqua, proteine e integratori accanto ai tuoi allenamenti. Repforja è prima di tutto un’app da palestra: la nutrizione c’è per avere tutto in un unico posto, non per sostituire un’app di diete.';
 
   @override
-  String get nutritionAboutScanTitle => 'Niente scanner, mai';
-
-  @override
-  String get nutritionAboutScan =>
-      'Scansionare un codice a barre e vedere tutto compilato da solo sarebbe comodo. Ma servono Internet e un enorme database di alimenti online, e quello che mangi finisce sui server di qualcun altro. Quei dati dicono quando mangi, cosa mangi e come ti prendi cura del tuo corpo, e possono essere usati per la pubblicità o finire nelle mani di grandi aziende. Per questo non c’è uno scanner, e non ci sarà.';
-
-  @override
   String get nutritionAboutLocalTitle => 'Tutto sul tuo telefono';
 
   @override
@@ -9251,20 +9244,36 @@ class AppLocalizationsIt extends AppLocalizations {
   String get scanRow => 'Scan a barcode';
 
   @override
-  String get scanRowHint => 'With GymMane Scanner';
+  String get nutritionAboutScan =>
+      'Se confermi, Repforja invia solo il codice a barre e il nome dell’app a Open Food Facts. Le immagini e il diario restano sul dispositivo.';
 
   @override
-  String get scannerTitle => 'GymMane Scanner';
+  String get scanCameraHint => 'Inquadra il codice a barre sulla confezione.';
 
   @override
-  String get scannerKicker => 'Community app · not part of GymMane';
+  String get scanCameraUnavailable => 'Fotocamera non disponibile. Puoi digitare il codice.';
 
   @override
-  String get scannerBody => 'Scan a barcode and it sends you the food, ready to check.';
+  String get scanTypeBarcode => 'Digita il codice a barre';
 
   @override
-  String get scannerBody2 => 'It looks products up online, so it lives in its own app.';
+  String get scanBarcodeLabel => 'Codice a barre';
 
   @override
-  String get scannerGet => 'Get GymMane Scanner';
+  String get scanSearchOnline => 'Cerca online';
+
+  @override
+  String get scanLookingUp => 'Ricerca del prodotto…';
+
+  @override
+  String get scanManualFallback => 'Prodotto non disponibile. Inserisci i valori dall’etichetta.';
+
+  @override
+  String get scanInvalid => 'Inserisci un codice di 8, 12, 13 o 14 cifre.';
+
+  @override
+  String get nutritionAboutScanTitle => 'Open Food Facts';
+
+  @override
+  String get scanRowHint => 'Open Food Facts';
 }

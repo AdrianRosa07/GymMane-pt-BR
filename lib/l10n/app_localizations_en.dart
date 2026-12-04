@@ -1872,7 +1872,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fullyOffline => 'Fully offline';
 
   @override
-  String get fullyOfflineWhy => 'No account, no servers. Your training never leaves this phone.';
+  String get fullyOfflineWhy =>
+      'Log workouts and meals offline, without an account. Your data stays on this device.';
 
   @override
   String get yoursToTake => 'Your data is yours';
@@ -1921,7 +1922,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get welcomeKicker => 'WELCOME TO';
 
   @override
-  String get welcomeBlurb => 'Everything stays on your phone. No account, no internet, nothing to pay.';
+  String get welcomeBlurb =>
+      'Your data stays on this device. Log workouts offline, without an account or ads.';
 
   @override
   String get welcomeStart => 'GET STARTED';
@@ -3278,7 +3280,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'It only reads your step count. It never reads anything else or writes to Health Connect.';
 
   @override
-  String get stepsInfoLocal => 'Your steps stay on your phone. Repforja never connects to the internet.';
+  String get stepsInfoLocal => 'Your steps stay on your phone.';
 
   @override
   String get stepsInfoOff => 'Turn it off anytime in Settings or in Health Connect.';
@@ -4856,13 +4858,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get nutritionAboutWhat =>
       'A simple way to log meals, water, protein and supplements right next to your workouts. Repforja is a gym app first: Nutrition is here so you can keep everything in one place, not to replace a dedicated diet app.';
-
-  @override
-  String get nutritionAboutScanTitle => 'No scanning, ever';
-
-  @override
-  String get nutritionAboutScan =>
-      'Scanning a barcode and having every detail filled in for you would be handy. But it needs the internet and a huge online food database, and what you eat ends up on someone else\'s servers. That data shows when you eat, what you eat and how you look after your body, and it can be used for advertising or passed on to big companies. That\'s why there\'s no scanner, and there won\'t be one.';
 
   @override
   String get nutritionAboutLocalTitle => 'Everything on your phone';
@@ -9190,20 +9185,36 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scanRow => 'Scan a barcode';
 
   @override
-  String get scanRowHint => 'With GymMane Scanner';
+  String get nutritionAboutScan =>
+      'If you confirm a search, Repforja sends only the barcode and app name to Open Food Facts. Camera images and your food diary stay on your device.';
 
   @override
-  String get scannerTitle => 'GymMane Scanner';
+  String get scanCameraHint => 'Point the camera at the barcode on the package.';
 
   @override
-  String get scannerKicker => 'Community app · not part of GymMane';
+  String get scanCameraUnavailable => 'Camera unavailable. You can type the barcode instead.';
 
   @override
-  String get scannerBody => 'Scan a barcode and it sends you the food, ready to check.';
+  String get scanTypeBarcode => 'Type the barcode';
 
   @override
-  String get scannerBody2 => 'It looks products up online, so it lives in its own app.';
+  String get scanBarcodeLabel => 'Barcode';
 
   @override
-  String get scannerGet => 'Get GymMane Scanner';
+  String get scanSearchOnline => 'Search online';
+
+  @override
+  String get scanLookingUp => 'Looking up product…';
+
+  @override
+  String get scanManualFallback => 'Product unavailable. Enter the label values manually.';
+
+  @override
+  String get scanInvalid => 'Enter an 8-, 12-, 13- or 14-digit barcode.';
+
+  @override
+  String get nutritionAboutScanTitle => 'Open Food Facts';
+
+  @override
+  String get scanRowHint => 'Open Food Facts';
 }

@@ -4747,13 +4747,6 @@ class AppLocalizationsKo extends AppLocalizations {
       '식사, 물, 단백질, 보충제를 운동 바로 옆에 기록하는 간단한 방법입니다. Repforja은 무엇보다 헬스 앱입니다. 식단은 모든 것을 한곳에 모으기 위한 것이지, 다이어트 앱을 대신하려는 것이 아닙니다.';
 
   @override
-  String get nutritionAboutScanTitle => '스캐너는 앞으로도 없음';
-
-  @override
-  String get nutritionAboutScan =>
-      '바코드를 찍으면 모든 정보가 자동으로 채워진다면 편하겠죠. 하지만 그러려면 인터넷과 거대한 온라인 음식 데이터베이스가 필요하고, 당신이 먹는 것이 남의 서버로 넘어갑니다. 그 데이터는 언제, 무엇을 먹는지, 몸을 어떻게 관리하는지 보여 주며, 광고에 쓰이거나 대기업의 손에 들어갈 수 있습니다. 그래서 스캐너는 없고, 앞으로도 없을 겁니다.';
-
-  @override
   String get nutritionAboutLocalTitle => '모든 것은 휴대폰 안에';
 
   @override
@@ -8949,20 +8942,36 @@ class AppLocalizationsKo extends AppLocalizations {
   String get scanRow => 'Scan a barcode';
 
   @override
-  String get scanRowHint => 'With GymMane Scanner';
+  String get nutritionAboutScan =>
+      '검색에 동의하면 Repforja가 바코드와 앱 이름만 Open Food Facts로 보냅니다. 이미지와 식단 기록은 기기에 남습니다.';
 
   @override
-  String get scannerTitle => 'GymMane Scanner';
+  String get scanCameraHint => '포장의 바코드에 카메라를 맞추세요.';
 
   @override
-  String get scannerKicker => 'Community app · not part of GymMane';
+  String get scanCameraUnavailable => '카메라를 사용할 수 없습니다. 바코드를 입력할 수 있어요.';
 
   @override
-  String get scannerBody => 'Scan a barcode and it sends you the food, ready to check.';
+  String get scanTypeBarcode => '바코드 입력';
 
   @override
-  String get scannerBody2 => 'It looks products up online, so it lives in its own app.';
+  String get scanBarcodeLabel => '바코드';
 
   @override
-  String get scannerGet => 'Get GymMane Scanner';
+  String get scanSearchOnline => '온라인 검색';
+
+  @override
+  String get scanLookingUp => '제품 검색 중…';
+
+  @override
+  String get scanManualFallback => '제품을 찾을 수 없습니다. 라벨의 값을 입력하세요.';
+
+  @override
+  String get scanInvalid => '8, 12, 13 또는 14자리 바코드를 입력하세요.';
+
+  @override
+  String get nutritionAboutScanTitle => 'Open Food Facts';
+
+  @override
+  String get scanRowHint => 'Open Food Facts';
 }

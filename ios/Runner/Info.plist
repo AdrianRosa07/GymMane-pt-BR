@@ -90,7 +90,7 @@
 	<key>NSHealthUpdateUsageDescription</key>
 	<string>GymMane saves your finished workouts to Health.</string>
 	<key>NSCameraUsageDescription</key>
-	<string>GymMane uses the camera to take your progress photos.</string>
+	<string>O Repforja usa a câmera para ler códigos de barras e tirar fotos de progresso. As imagens ficam no aparelho.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>GymMane saves the cards you share to your photo library.</string>
 	<key>NSPhotoLibraryUsageDescription</key>

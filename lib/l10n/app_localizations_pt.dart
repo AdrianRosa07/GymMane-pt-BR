@@ -1879,7 +1879,8 @@ class AppLocalizationsPt extends AppLocalizations {
   String get fullyOffline => 'Totalmente offline';
 
   @override
-  String get fullyOfflineWhy => 'Sem conta, sem servidores. Seu treino nunca sai deste celular.';
+  String get fullyOfflineWhy =>
+      'Registre seus treinos e refeições sem conta e sem conexão. Os dados ficam no aparelho.';
 
   @override
   String get yoursToTake => 'Seus dados são seus';
@@ -1928,7 +1929,8 @@ class AppLocalizationsPt extends AppLocalizations {
   String get welcomeKicker => 'BEM-VINDO AO';
 
   @override
-  String get welcomeBlurb => 'Tudo fica no seu celular. Sem conta, sem internet, sem nada para pagar.';
+  String get welcomeBlurb =>
+      'Seus dados ficam no celular. Registre treinos sem internet, sem conta e sem anúncios.';
 
   @override
   String get welcomeStart => 'COMECE AGORA';
@@ -3285,7 +3287,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get stepsInfoRead => 'Só lê o número de passos. Nunca lê mais nada nem escreve no Health Connect.';
 
   @override
-  String get stepsInfoLocal => 'Seus passos ficam no celular. O Repforja nunca se conecta à internet.';
+  String get stepsInfoLocal => 'Seus passos ficam no celular.';
 
   @override
   String get stepsInfoOff => 'Você pode desativar o acesso nas Configurações ou no Health Connect.';
@@ -4889,13 +4891,6 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get nutritionAboutWhat =>
       'Um jeito simples de anotar refeições, água, proteína e suplementos ao lado dos seus treinos. O Repforja é antes de tudo um app de academia: a nutrição está aqui para você ter tudo num só lugar, não para substituir um app de dieta.';
-
-  @override
-  String get nutritionAboutScanTitle => 'Sem scanner, nunca';
-
-  @override
-  String get nutritionAboutScan =>
-      'Escanear um código de barras e ver tudo preenchido sozinho seria prático. Mas isso exige internet e um enorme banco de dados de alimentos online, e o que você come vai parar nos servidores de outra pessoa. Esses dados mostram quando você come, o que você come e como cuida do seu corpo, e podem ser usados para publicidade ou acabar nas mãos de grandes empresas. Por isso não há scanner, e não vai haver.';
 
   @override
   String get nutritionAboutLocalTitle => 'Tudo no seu celular';
@@ -9259,23 +9254,39 @@ class AppLocalizationsPt extends AppLocalizations {
   String get suppNotDueYet => 'Nenhuma dose prevista para agora';
 
   @override
-  String get scanRow => 'Ler um código de barras';
+  String get scanRow => 'Escanear código de barras';
 
   @override
-  String get scanRowHint => 'Com o GymMane Scanner';
+  String get nutritionAboutScan =>
+      'Ao confirmar a consulta, o Repforja envia apenas o código de barras e a identificação do app à Open Food Facts. As imagens e seu diário alimentar ficam no aparelho.';
 
   @override
-  String get scannerTitle => 'GymMane Scanner';
+  String get scanCameraHint => 'Aponte a câmera para o código de barras da embalagem.';
 
   @override
-  String get scannerKicker => 'Aplicativo independente da comunidade';
+  String get scanCameraUnavailable => 'Câmera indisponível. Você pode digitar o código de barras.';
 
   @override
-  String get scannerBody => 'Leia o código de barras para enviar o alimento ao Repforja e conferir os dados.';
+  String get scanTypeBarcode => 'Digitar código de barras';
 
   @override
-  String get scannerBody2 => 'A busca de produtos é feita pela internet em um aplicativo separado.';
+  String get scanBarcodeLabel => 'Código de barras';
 
   @override
-  String get scannerGet => 'Baixar GymMane Scanner';
+  String get scanSearchOnline => 'Consultar online';
+
+  @override
+  String get scanLookingUp => 'Consultando produto…';
+
+  @override
+  String get scanManualFallback => 'Produto indisponível. Digite os valores do rótulo.';
+
+  @override
+  String get scanInvalid => 'Digite um código de barras de 8, 12, 13 ou 14 dígitos.';
+
+  @override
+  String get nutritionAboutScanTitle => 'Open Food Facts';
+
+  @override
+  String get scanRowHint => 'Open Food Facts';
 }

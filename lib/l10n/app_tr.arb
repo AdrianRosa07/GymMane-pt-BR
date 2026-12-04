@@ -1262,8 +1262,6 @@
   "nutritionAboutSub": "Ne olduğu ve asla ne olmayacağı.",
   "nutritionAboutWhatTitle": "Antrenmanının bir parçası",
   "nutritionAboutWhat": "Öğünlerini, suyunu, proteinini ve takviyelerini antrenmanlarının hemen yanında kaydetmenin basit bir yolu. Repforja her şeyden önce bir spor salonu uygulaması: Beslenme her şeyi tek bir yerde tutman için var, bir diyet uygulamasının yerini almak için değil.",
-  "nutritionAboutScanTitle": "Tarayıcı yok, asla",
-  "nutritionAboutScan": "Bir barkodu tarayıp her şeyin kendiliğinden dolması kullanışlı olurdu. Ama bunun için internet ve devasa bir çevrimiçi gıda veritabanı gerekir ve yediklerin başkalarının sunucularına gider. Bu veriler ne zaman yediğini, ne yediğini ve vücuduna nasıl baktığını gösterir; reklam için kullanılabilir ya da büyük şirketlerin eline geçebilir. Bu yüzden tarayıcı yok ve olmayacak.",
   "nutritionAboutLocalTitle": "Her şey telefonunda",
   "nutritionAboutLocal": "Uygulamada fotoğraflı 500’den fazla yiyecek var. Kendi yiyeceklerini ekleyebilir, fotoğraflarını değiştirebilir ve değerlerini düzenleyebilirsin. Repforja’in geri kalanı gibi her şey telefonunda kalır.",
   "nutritionAboutBetaTitle": "Hâlâ beta",
@@ -2600,5 +2598,16 @@
   "dayTapHint": "Düzeltmek için bir egzersize ya da süreye dokun.",
   "forgotEndTitle": "Bitirmeyi mi unuttun?",
   "forgotEndBody": "Son setin {time} saatindeydi. Orada bıraktıysan, süre doğru olsun diye antrenmanı o saatte bitir.",
-  "forgotEndAction": "{time} saatinde bitir"
+  "forgotEndAction": "{time} saatinde bitir",
+  "nutritionAboutScan": "Onaylarsan Repforja Open Food Facts’e yalnızca barkodu ve uygulama adını gönderir. Görüntüler ve beslenme günlüğün cihazında kalır.",
+  "scanCameraHint": "Kamerayı ambalajdaki barkoda tut.",
+  "scanCameraUnavailable": "Kamera kullanılamıyor. Barkodu yazabilirsin.",
+  "scanTypeBarcode": "Barkodu yaz",
+  "scanBarcodeLabel": "Barkod",
+  "scanSearchOnline": "Çevrimiçi ara",
+  "scanLookingUp": "Ürün aranıyor…",
+  "scanManualFallback": "Ürün yok. Etiket değerlerini gir.",
+  "scanInvalid": "8, 12, 13 veya 14 haneli barkod gir.",
+  "nutritionAboutScanTitle": "Open Food Facts",
+  "scanRowHint": "Open Food Facts"
 }

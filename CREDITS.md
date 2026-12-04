@@ -69,3 +69,24 @@ Os pesos das medidas caseiras vêm das fichas da TBCA indicadas abaixo.
 | Mamão formosa cru | 225 | [1 fatia média (170 g de polpa), TBCA BRC0045C](https://www.tbca.net.br/base-dados/int_composicao_alimentos.php?n0REd3kv7e86D%2BViXWYUnQ%3D%3D=N%2BgREPajSjWOCcTNi5hX7g%3D%3D) |
 | Açaí em polpa congelada | 168 | Em gramas |
 | Açaí com xarope de guaraná e glicose | 167 | Em gramas |
+
+## Consulta de código de barras
+
+Dados de produtos fornecidos pelos colaboradores da [Open Food Facts](https://world.openfoodfacts.org/)
+sob a [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+O Repforja consulta apenas por código e só guarda o alimento após revisão e
+salvamento pelo usuário. A fonte continua identificada no formulário do alimento
+salvo. As fotos da Open Food Facts são [CC BY-SA](https://creativecommons.org/licenses/by-sa/3.0/).
+O Repforja não consulta nem importa essas fotos.
+
+O leitor usa a [câmera do Flutter](https://pub.dev/packages/camera/license)
+(BSD-3-Clause) e [zxing_lib](https://pub.dev/packages/zxing_lib/license)
+(Apache-2.0) para decodificar os quadros localmente. Essa combinação evita o SDK
+de análise de uso do ML Kit e mantém a leitura disponível sem internet.
+
+| Dependência nova | Licença |
+| --- | --- |
+| camera, camera_android_camerax, camera_avfoundation, camera_platform_interface, camera_web | BSD-3-Clause |
+| stream_transform | BSD-3-Clause |
+| zxing_lib, charset | Apache-2.0 |
+| AndroidX CameraX (Android) | Apache-2.0 |

@@ -4778,13 +4778,6 @@ class AppLocalizationsId extends AppLocalizations {
       'Cara sederhana mencatat makanan, air, protein, dan suplemen tepat di samping latihanmu. Repforja adalah aplikasi gym lebih dulu: Nutrisi ada supaya semuanya bisa di satu tempat, bukan untuk menggantikan aplikasi diet khusus.';
 
   @override
-  String get nutritionAboutScanTitle => 'Tanpa pemindaian, selamanya';
-
-  @override
-  String get nutritionAboutScan =>
-      'Memindai barcode lalu semua detail terisi otomatis memang praktis. Tapi itu butuh internet dan basis data makanan online yang sangat besar, dan apa yang kamu makan berakhir di server orang lain. Data itu menunjukkan kapan kamu makan, apa yang kamu makan, dan bagaimana kamu merawat tubuhmu, dan bisa dipakai untuk iklan atau diberikan ke perusahaan besar. Karena itu tidak ada pemindai, dan tidak akan pernah ada.';
-
-  @override
   String get nutritionAboutLocalTitle => 'Semuanya di ponselmu';
 
   @override
@@ -9066,20 +9059,36 @@ class AppLocalizationsId extends AppLocalizations {
   String get scanRow => 'Scan a barcode';
 
   @override
-  String get scanRowHint => 'With GymMane Scanner';
+  String get nutritionAboutScan =>
+      'Jika kamu mengonfirmasi, Repforja hanya mengirim kode batang dan nama aplikasi ke Open Food Facts. Gambar dan jurnal makanan tetap di perangkat.';
 
   @override
-  String get scannerTitle => 'GymMane Scanner';
+  String get scanCameraHint => 'Arahkan kamera ke kode batang pada kemasan.';
 
   @override
-  String get scannerKicker => 'Community app · not part of GymMane';
+  String get scanCameraUnavailable => 'Kamera tidak tersedia. Kamu bisa mengetik kode batang.';
 
   @override
-  String get scannerBody => 'Scan a barcode and it sends you the food, ready to check.';
+  String get scanTypeBarcode => 'Ketik kode batang';
 
   @override
-  String get scannerBody2 => 'It looks products up online, so it lives in its own app.';
+  String get scanBarcodeLabel => 'Kode batang';
 
   @override
-  String get scannerGet => 'Get GymMane Scanner';
+  String get scanSearchOnline => 'Cari daring';
+
+  @override
+  String get scanLookingUp => 'Mencari produk…';
+
+  @override
+  String get scanManualFallback => 'Produk tidak tersedia. Masukkan nilai dari label.';
+
+  @override
+  String get scanInvalid => 'Masukkan kode batang 8, 12, 13, atau 14 digit.';
+
+  @override
+  String get nutritionAboutScanTitle => 'Open Food Facts';
+
+  @override
+  String get scanRowHint => 'Open Food Facts';
 }

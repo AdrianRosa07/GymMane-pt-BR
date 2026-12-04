@@ -1262,8 +1262,6 @@
   "nutritionAboutSub": "Ce que c’est, et ce que ce ne sera jamais.",
   "nutritionAboutWhatTitle": "Une partie de ton entraînement",
   "nutritionAboutWhat": "Une façon simple de noter tes repas, ton eau, tes protéines et tes compléments juste à côté de tes séances. Repforja est d’abord une app de musculation : la nutrition est là pour que tout soit au même endroit, pas pour remplacer une vraie app de régime.",
-  "nutritionAboutScanTitle": "Pas de scanner, jamais",
-  "nutritionAboutScan": "Scanner un code-barres et voir tout se remplir tout seul serait pratique. Mais cela demande Internet et une énorme base de données d’aliments en ligne, et ce que tu manges finit sur les serveurs de quelqu’un d’autre. Ces données montrent quand tu manges, ce que tu manges et comment tu prends soin de ton corps, et elles peuvent servir à la publicité ou finir entre les mains de grandes entreprises. C’est pour ça qu’il n’y a pas de scanner, et qu’il n’y en aura pas.",
   "nutritionAboutLocalTitle": "Tout sur ton téléphone",
   "nutritionAboutLocal": "Plus de 500 aliments avec photo sont inclus dans l’app. Tu peux ajouter les tiens, changer leurs photos et modifier leurs valeurs. Tout reste sur ton téléphone, comme le reste de Repforja.",
   "nutritionAboutBetaTitle": "Encore en bêta",
@@ -2600,5 +2598,16 @@
   "dayTapHint": "Touche un exercice ou la durée pour corriger.",
   "forgotEndTitle": "Oublié de terminer ?",
   "forgotEndBody": "Ta dernière série était à {time}. Si tu t'es arrêté là, termine la séance à cette heure pour que la durée soit juste.",
-  "forgotEndAction": "Terminer à {time}"
+  "forgotEndAction": "Terminer à {time}",
+  "nutritionAboutScan": "Si tu confirmes, Repforja envoie uniquement le code-barres et le nom de l’application à Open Food Facts. Tes photos et ton journal restent sur ton appareil.",
+  "scanCameraHint": "Vise le code-barres de l’emballage.",
+  "scanCameraUnavailable": "Caméra indisponible. Tu peux saisir le code-barres.",
+  "scanTypeBarcode": "Saisir le code-barres",
+  "scanBarcodeLabel": "Code-barres",
+  "scanSearchOnline": "Rechercher en ligne",
+  "scanLookingUp": "Recherche du produit…",
+  "scanManualFallback": "Produit indisponible. Saisis les valeurs de l’étiquette.",
+  "scanInvalid": "Saisis un code de 8, 12, 13 ou 14 chiffres.",
+  "nutritionAboutScanTitle": "Open Food Facts",
+  "scanRowHint": "Open Food Facts"
 }

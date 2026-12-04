@@ -1376,6 +1376,9 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
     return out;
   }
 
+  FoodItem? foodByBarcode(String barcode) =>
+      foods.where((food) => food.barcode.isNotEmpty && food.barcode == barcode).firstOrNull;
+
   FoodItem saveFood({
     String? id,
     required String name,
@@ -1388,6 +1391,8 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
     FoodCat? cat,
     int water = 0,
     String group = '',
+    String? barcode,
+    bool? openFoodFacts,
   }) {
     final clean = name.trim();
     final groupId = foodGroupById(group) == null ? '' : group;
@@ -1405,7 +1410,9 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
           cookedYield: cookedYield,
           cat: () => cat,
           water: water.clamp(0, 5000),
-          group: groupId);
+          group: groupId,
+          barcode: barcode,
+          openFoodFacts: openFoodFacts);
       _persist();
       notifyListeners();
       return foods[i];
@@ -1422,6 +1429,8 @@ mixin NutritionState on FitCore, ToolsState, StatsState {
       cat: cat,
       water: water.clamp(0, 5000),
       group: groupId,
+      barcode: barcode ?? '',
+      openFoodFacts: openFoodFacts ?? false,
     );
     foods.add(food);
     _persist();

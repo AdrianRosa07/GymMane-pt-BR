@@ -5,6 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../catalog/exercise_catalog.dart';
 import '../l10n/l10n.dart';
+import '../services/food_barcode.dart';
 import '../state/fit_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
@@ -61,6 +62,8 @@ class AboutScreen extends StatelessWidget {
                   ? (PhosphorIconsRegular.hardDrives, t.webOwnServer, t.webOwnServerWhy)
                   : (PhosphorIconsRegular.wifiSlash, t.fullyOffline, t.fullyOfflineWhy),
               (PhosphorIconsRegular.export, t.yoursToTake, t.yoursToTakeWhy),
+              if (!kIsWeb)
+                (PhosphorIconsRegular.barcode, t.nutritionAboutScanTitle, t.nutritionAboutScan),
             ]),
             const SizedBox(height: 18),
             _sectionLabel(gc, t.whatsInside),
@@ -196,6 +199,7 @@ class AboutScreen extends StatelessWidget {
     final rows = <(IconData, String, String)>[
       (PhosphorIconsRegular.githubLogo, t.repforjaBy, _kRepoUrl),
       (PhosphorIconsFill.heart, t.repforjaBasedOn, _kUpstreamUrl),
+      (PhosphorIconsRegular.barcode, openFoodFactsName, openFoodFactsUrl),
     ];
     return Container(
       clipBehavior: Clip.antiAlias,

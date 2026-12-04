@@ -1404,8 +1404,6 @@
   "nutritionAboutSub": "Nó là gì, và những gì nó sẽ không bao giờ trở thành.",
   "nutritionAboutWhatTitle": "Một phần của việc tập luyện",
   "nutritionAboutWhat": "Cách đơn giản để ghi bữa ăn, nước, đạm và thực phẩm bổ sung ngay cạnh các buổi tập. Repforja trước hết là ứng dụng tập gym: Dinh dưỡng có mặt để bạn giữ mọi thứ ở một chỗ, không phải để thay thế một ứng dụng ăn kiêng chuyên dụng.",
-  "nutritionAboutScanTitle": "Không bao giờ quét mã",
-  "nutritionAboutScan": "Quét mã vạch và được điền sẵn mọi thông tin thì rất tiện. Nhưng việc đó cần internet và một cơ sở dữ liệu thực phẩm trực tuyến khổng lồ, và những gì bạn ăn sẽ nằm trên máy chủ của người khác. Dữ liệu đó cho thấy bạn ăn khi nào, ăn gì và chăm sóc cơ thể ra sao, và có thể bị dùng cho quảng cáo hoặc chuyển cho các công ty lớn. Vì vậy không có trình quét, và sẽ không bao giờ có.",
   "nutritionAboutLocalTitle": "Mọi thứ trên điện thoại của bạn",
   "nutritionAboutLocal": "Hơn 500 thực phẩm có ảnh đi kèm sẵn trong ứng dụng. Bạn có thể tự thêm, đổi ảnh và sửa giá trị của chúng. Tất cả đều nằm trên điện thoại của bạn, như phần còn lại của Repforja.",
   "nutritionAboutBetaTitle": "Vẫn đang beta",
@@ -2615,5 +2613,16 @@
   "dayTapHint": "Chạm vào bài tập hoặc thời gian để sửa.",
   "forgotEndTitle": "Quên kết thúc?",
   "forgotEndBody": "Hiệp cuối của bạn lúc {time}. Nếu bạn dừng ở đó, hãy kết thúc buổi tập vào giờ đó để thời lượng đúng.",
-  "forgotEndAction": "Kết thúc lúc {time}"
+  "forgotEndAction": "Kết thúc lúc {time}",
+  "nutritionAboutScan": "Nếu bạn xác nhận, Repforja chỉ gửi mã vạch và tên ứng dụng đến Open Food Facts. Hình ảnh và nhật ký ăn uống vẫn ở trên thiết bị.",
+  "scanCameraHint": "Hướng camera vào mã vạch trên bao bì.",
+  "scanCameraUnavailable": "Không dùng được camera. Bạn có thể nhập mã vạch.",
+  "scanTypeBarcode": "Nhập mã vạch",
+  "scanBarcodeLabel": "Mã vạch",
+  "scanSearchOnline": "Tra cứu trực tuyến",
+  "scanLookingUp": "Đang tìm sản phẩm…",
+  "scanManualFallback": "Không có dữ liệu. Hãy nhập giá trị trên nhãn.",
+  "scanInvalid": "Nhập mã vạch có 8, 12, 13 hoặc 14 chữ số.",
+  "nutritionAboutScanTitle": "Open Food Facts",
+  "scanRowHint": "Open Food Facts"
 }

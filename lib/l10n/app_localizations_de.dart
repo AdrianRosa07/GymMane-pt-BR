@@ -4901,13 +4901,6 @@ class AppLocalizationsDe extends AppLocalizations {
       'Eine einfache Art, Mahlzeiten, Wasser, Protein und Supplements direkt neben deinen Workouts festzuhalten. Repforja ist zuerst eine Gym-App: Ernährung ist da, damit du alles an einem Ort hast, nicht um eine richtige Diät-App zu ersetzen.';
 
   @override
-  String get nutritionAboutScanTitle => 'Kein Scanner, niemals';
-
-  @override
-  String get nutritionAboutScan =>
-      'Einen Barcode zu scannen und alles automatisch ausgefüllt zu bekommen, wäre praktisch. Aber dafür braucht es Internet und eine riesige Online-Lebensmitteldatenbank, und was du isst, landet auf fremden Servern. Diese Daten zeigen, wann du isst, was du isst und wie du auf deinen Körper achtest, und sie können für Werbung genutzt oder an große Konzerne weitergegeben werden. Deshalb gibt es keinen Scanner, und es wird auch keinen geben.';
-
-  @override
   String get nutritionAboutLocalTitle => 'Alles auf deinem Handy';
 
   @override
@@ -9274,20 +9267,36 @@ class AppLocalizationsDe extends AppLocalizations {
   String get scanRow => 'Barcode scannen';
 
   @override
-  String get scanRowHint => 'Mit GymMane Scanner';
+  String get nutritionAboutScan =>
+      'Nach deiner Bestätigung sendet Repforja nur den Barcode und den App-Namen an Open Food Facts. Bilder und Ernährungstagebuch bleiben auf deinem Gerät.';
 
   @override
-  String get scannerTitle => 'GymMane Scanner';
+  String get scanCameraHint => 'Richte die Kamera auf den Barcode der Verpackung.';
 
   @override
-  String get scannerKicker => 'Community-App · nicht Teil von GymMane';
+  String get scanCameraUnavailable => 'Kamera nicht verfügbar. Du kannst den Barcode eingeben.';
 
   @override
-  String get scannerBody => 'Scanne einen Barcode, um die Lebensmitteldaten abzurufen und zu überprüfen.';
+  String get scanTypeBarcode => 'Barcode eingeben';
 
   @override
-  String get scannerBody2 => 'Die App sucht online nach Produkten und ist deshalb eine eigenständige App.';
+  String get scanBarcodeLabel => 'Barcode';
 
   @override
-  String get scannerGet => 'GymMane Scanner herunterladen';
+  String get scanSearchOnline => 'Online suchen';
+
+  @override
+  String get scanLookingUp => 'Produkt wird gesucht…';
+
+  @override
+  String get scanManualFallback => 'Produkt nicht verfügbar. Gib die Werte vom Etikett ein.';
+
+  @override
+  String get scanInvalid => 'Gib einen Barcode mit 8, 12, 13 oder 14 Ziffern ein.';
+
+  @override
+  String get nutritionAboutScanTitle => 'Open Food Facts';
+
+  @override
+  String get scanRowHint => 'Open Food Facts';
 }

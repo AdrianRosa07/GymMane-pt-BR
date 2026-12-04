@@ -259,6 +259,8 @@ class FoodItem {
     this.cat,
     this.water = 0,
     this.group = '',
+    this.barcode = '',
+    this.openFoodFacts = false,
   });
 
   final String id;
@@ -275,6 +277,8 @@ class FoodItem {
   final bool approx;
   final FoodCat? cat;
   final String group;
+  final String barcode;
+  final bool openFoodFacts;
 
   bool get isLibrary => id.startsWith(kLibraryPrefix);
 
@@ -293,6 +297,8 @@ class FoodItem {
     FoodCat? Function()? cat,
     int? water,
     String? group,
+    String? barcode,
+    bool? openFoodFacts,
   }) =>
       FoodItem(
         id: id,
@@ -309,6 +315,8 @@ class FoodItem {
         cat: cat == null ? this.cat : cat(),
         water: water ?? this.water,
         group: group ?? this.group,
+        barcode: barcode ?? this.barcode,
+        openFoodFacts: openFoodFacts ?? this.openFoodFacts,
       );
 
   Map<String, dynamic> toJson() => {
@@ -322,6 +330,8 @@ class FoodItem {
         if (cat != null) 'c': cat!.name,
         if (water > 0) 'w': water,
         if (group.isNotEmpty) 'uc': group,
+        if (barcode.isNotEmpty) 'barcode': barcode,
+        if (openFoodFacts) 'off': true,
         'm': macros.toJson(),
       };
 
@@ -337,6 +347,8 @@ class FoodItem {
         cat: FoodCat.values.asNameMap()[j['c']],
         water: _waterMl(j['w']),
         group: j['uc'] as String? ?? '',
+        barcode: j['barcode'] as String? ?? '',
+        openFoodFacts: j['off'] == true,
       );
 }
 

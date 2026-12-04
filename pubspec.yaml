@@ -30,6 +30,8 @@ dependencies:
   sync:
     path: packages/sync
   barcode: ^2.2.9
+  camera: ^0.12.0+2
+  zxing_lib: ^1.1.4
   zxing2: ^0.2.4
   app_settings: ^8.0.3
   web: ^1.1.1

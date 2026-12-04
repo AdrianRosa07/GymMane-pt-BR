@@ -4870,13 +4870,6 @@ class AppLocalizationsAr extends AppLocalizations {
       'طريقة بسيطة لتسجيل وجباتك والماء والبروتين والمكملات بجانب تمارينك. Repforja تطبيق للصالة الرياضية أولًا: التغذية موجودة لتجمع كل شيء في مكان واحد، لا لتحل محل تطبيق حمية.';
 
   @override
-  String get nutritionAboutScanTitle => 'لا ماسح ضوئي، أبدًا';
-
-  @override
-  String get nutritionAboutScan =>
-      'مسح الباركود وتعبئة كل التفاصيل تلقائيًا سيكون مريحًا. لكن ذلك يحتاج إلى الإنترنت وقاعدة بيانات ضخمة للأطعمة على الإنترنت، وما تأكله ينتهي على خوادم غيرك. هذه البيانات تكشف متى تأكل وماذا تأكل وكيف تعتني بجسمك، ويمكن استخدامها للإعلانات أو أن تصل إلى شركات كبرى. لهذا لا يوجد ماسح ضوئي، ولن يوجد.';
-
-  @override
   String get nutritionAboutLocalTitle => 'كل شيء على هاتفك';
 
   @override
@@ -9303,20 +9296,36 @@ class AppLocalizationsAr extends AppLocalizations {
   String get scanRow => 'Scan a barcode';
 
   @override
-  String get scanRowHint => 'With GymMane Scanner';
+  String get nutritionAboutScan =>
+      'عند التأكيد، يرسل Repforja رمز المنتج واسم التطبيق فقط إلى Open Food Facts. تبقى الصور وسجلك الغذائي على جهازك.';
 
   @override
-  String get scannerTitle => 'GymMane Scanner';
+  String get scanCameraHint => 'وجّه الكاميرا نحو الرمز على العبوة.';
 
   @override
-  String get scannerKicker => 'Community app · not part of GymMane';
+  String get scanCameraUnavailable => 'الكاميرا غير متاحة. يمكنك كتابة الرمز.';
 
   @override
-  String get scannerBody => 'Scan a barcode and it sends you the food, ready to check.';
+  String get scanTypeBarcode => 'كتابة الرمز';
 
   @override
-  String get scannerBody2 => 'It looks products up online, so it lives in its own app.';
+  String get scanBarcodeLabel => 'الرمز الشريطي';
 
   @override
-  String get scannerGet => 'Get GymMane Scanner';
+  String get scanSearchOnline => 'البحث عبر الإنترنت';
+
+  @override
+  String get scanLookingUp => 'جارٍ البحث عن المنتج…';
+
+  @override
+  String get scanManualFallback => 'المنتج غير متاح. أدخل القيم من الملصق.';
+
+  @override
+  String get scanInvalid => 'أدخل رمزًا من 8 أو 12 أو 13 أو 14 رقمًا.';
+
+  @override
+  String get nutritionAboutScanTitle => 'Open Food Facts';
+
+  @override
+  String get scanRowHint => 'Open Food Facts';
 }
