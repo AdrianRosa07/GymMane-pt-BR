@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:repforja/catalog/exercise_catalog.dart';
+import 'package:repforja/catalog/exercise_movements.dart';
 import 'package:repforja/models/exercise.dart';
 import 'package:path_drawing/path_drawing.dart';
 
@@ -45,6 +46,26 @@ void main() {
         .toSet();
     expect(onDisk.difference(referenced), isEmpty);
     expect(referenced.difference(onDisk), isEmpty);
+  });
+
+  test('new hamstring exercises have distinct IDs, movement patterns and existing drawings', () {
+    const expected = {
+      'barbell-stiff-leg-deadlift': 'hip hinge',
+      'dumbbell-stiff-leg-deadlift': 'hip hinge',
+      'standing-single-leg-curl': 'knee flexion',
+      'cable-standing-leg-curl': 'knee flexion',
+      'hamstring-back-extension-45': 'hip hinge',
+      'glute-ham-raise': 'knee flexion',
+      'dumbbell-good-morning': 'hip hinge',
+      'seated-single-leg-curl': 'knee flexion',
+    };
+    for (final MapEntry(key: id, value: movement) in expected.entries) {
+      final exercise = kExercises.singleWhere((exercise) => exercise.id == id);
+      expect(exercise.primary, 'hamstrings', reason: id);
+      expect(exerciseMovements[id], movement, reason: id);
+      expect(exercise.art, isNotEmpty, reason: id);
+    }
+    expect(kExercises.where((e) => e.name == 'Cable Standing Hip Extension'), hasLength(1));
   });
 
   test('ids and names are unique', () {

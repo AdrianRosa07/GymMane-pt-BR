@@ -1,4 +1,12 @@
 const Map<String, String> kExerciseNameEs = {
+  'barbell-stiff-leg-deadlift': 'Peso muerto con piernas semirrígidas con barra',
+  'dumbbell-stiff-leg-deadlift': 'Peso muerto con piernas semirrígidas con mancuernas',
+  'standing-single-leg-curl': 'Curl femoral unilateral de pie en máquina',
+  'cable-standing-leg-curl': 'Curl femoral de pie en polea',
+  'hamstring-back-extension-45': 'Extensión a 45 grados con énfasis en isquiotibiales',
+  'glute-ham-raise': 'Curl femoral en banco GHD',
+  'dumbbell-good-morning': 'Buenos días con mancuernas',
+  'seated-single-leg-curl': 'Curl femoral unilateral sentado',
   'EIeI8Vf': 'Press de banca con barra',
   'SpYC0Kp': 'Press de banca con mancuernas',
   '3TZduzM': 'Press inclinado con barra',
@@ -473,6 +481,46 @@ const Map<String, String> kExerciseNameEs = {
 };
 
 const Map<String, List<String>> kExerciseStepsEs = {
+  'barbell-stiff-leg-deadlift': [
+    'Apoya la barra sobre bloques para alcanzarla con las rodillas ligeramente flexionadas y la espalda neutra.',
+    'Lleva la cadera hacia atrás y mantén casi constante la ligera flexión de las rodillas.',
+    'Extiende la cadera para subir y baja la barra cerca de las piernas con control.',
+  ],
+  'dumbbell-stiff-leg-deadlift': [
+    'Ponte de pie con una mancuerna en cada mano y las rodillas ligeramente flexionadas.',
+    'Lleva la cadera hacia atrás sin flexionar más las rodillas y mantén las mancuernas cerca de las piernas.',
+    'Detente antes de redondear la zona lumbar y extiende la cadera para volver a la posición inicial.',
+  ],
+  'standing-single-leg-curl': [
+    'Ajusta la máquina para alinear el eje con la rodilla y coloca el rodillo justo encima del talón.',
+    'Sujeta las asas y eleva el talón sin mover el muslo ni girar la pelvis.',
+    'Baja con control y repite con la otra pierna.',
+  ],
+  'cable-standing-leg-curl': [
+    'Coloca una tobillera en la polea baja y ponte frente a la máquina con el cable ligeramente tenso.',
+    'Sujétate de un apoyo y acerca el talón al glúteo sin mover el muslo.',
+    'Vuelve despacio sin dejar que las placas se toquen y cambia de pierna.',
+  ],
+  'hamstring-back-extension-45': [
+    'Ajusta la almohadilla justo debajo del pliegue de la cadera para poder flexionarla con los pies firmes.',
+    'Mantén las rodillas ligeramente flexionadas y baja el torso desde la cadera sin redondear la espalda.',
+    'Presiona la plataforma con los pies y sube hasta alinear el torso con las piernas sin arquear la espalda.',
+  ],
+  'glute-ham-raise': [
+    'Sujeta los pies en el banco GHD y apoya los muslos con las rodillas justo detrás del punto más alto de la almohadilla.',
+    'Empieza con el cuerpo alineado y casi horizontal y flexiona las rodillas para llevar el torso a la vertical.',
+    'Baja con control, mantén la cadera extendida y evita arquear la zona lumbar.',
+  ],
+  'dumbbell-good-morning': [
+    'Sujeta mancuernas ligeras junto a los hombros con los pies a la anchura de la cadera.',
+    'Flexiona un poco las rodillas y lleva la cadera hacia atrás hasta sentir tensión detrás de los muslos.',
+    'Mantén el abdomen firme y extiende la cadera para volver a ponerte de pie.',
+  ],
+  'seated-single-leg-curl': [
+    'Ajusta el respaldo y alinea la rodilla de la pierna que trabaja con el eje de la máquina.',
+    'Sujeta el muslo y tira del rodillo hacia abajo con una pierna sin mover la cadera.',
+    'Deja volver el rodillo despacio y repite con la otra pierna.',
+  ],
   'qaZVsGk': [
     'Túmbate boca arriba con las rodillas flexionadas y los pies apoyados en el suelo.',
     'Estira los brazos a los lados, paralelos al suelo.',

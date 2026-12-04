@@ -38,7 +38,8 @@ List<String> nameTokens(String raw) {
       .replaceAll(RegExp(r'[ìíîï]'), 'i')
       .replaceAll(RegExp(r'[òóôõö]'), 'o')
       .replaceAll(RegExp(r'[ùúûü]'), 'u')
-      .replaceAll('ñ', 'n');
+      .replaceAll('ñ', 'n')
+      .replaceAll('ç', 'c');
   final out = <String>[];
   for (final part in flat.split(RegExp(r'[^a-z0-9]+'))) {
     if (part.isEmpty || _stop.contains(part)) continue;
@@ -84,6 +85,7 @@ ExerciseFilter exerciseSearch(String query) {
   final words = [for (final w in key.split(' ')) if (w.isNotEmpty) _stem(w)];
   final folded = _fold(query);
   final muscles = {
+    if (folded.length > 2 && 'isquiotibiais'.startsWith(folded)) 'hamstrings',
     for (final m in kFilterMuscles)
       if (folded.length > 2 && (_fold(muscleLabel(m)).startsWith(folded) || _fold(m).startsWith(folded))) m,
   };
@@ -138,7 +140,7 @@ int _score(Set<String> q, Set<String> c) {
 const _muscleHints = <List<String>, String>{
   ['hyperextension', 'back extension', 'superman', 'lower back', 'erector', 'deadlift']: 'lowerback',
   ['calf', 'calves', 'soleus']: 'calves',
-  ['hamstring', 'leg curl', 'good morning', 'nordic']: 'hamstrings',
+  ['hamstring', 'leg curl', 'good morning', 'nordic', 'stiff', 'flexora', 'posterior de coxa', 'isquiotibiais']: 'hamstrings',
   ['glute', 'hip thrust', 'bridge', 'kickback']: 'glutes',
   ['quad', 'squat', 'leg press', 'leg extension', 'lunge', 'step up', 'hack']: 'quads',
   ['oblique', 'twist', 'side bend', 'wood chop', 'russian']: 'obliques',

@@ -103,6 +103,16 @@ void main() {
     }
   });
 
+  test('all primary and secondary hamstring entries are localized in Brazilian Portuguese', () {
+    setAppLanguage('pt');
+    addTearDown(() => setAppLanguage('en'));
+    expect(muscleLabel('hamstrings'), 'Posterior de coxa');
+    for (final exercise in kExercises.where((e) => e.primary == 'hamstrings' || e.secondary.contains('hamstrings'))) {
+      expect(t.catalogName(exercise.id, ''), isNotEmpty, reason: exercise.id);
+      expect(t.catalogSteps(exercise.id, const []), hasLength(exercise.steps.length), reason: exercise.id);
+    }
+  });
+
   test('every ready dish has a Brazilian Portuguese name', () {
     FoodLibrary.parseDishes(File('assets/data/dishes.tsv').readAsStringSync());
     expect(FoodLibrary.dishes, isNotEmpty);

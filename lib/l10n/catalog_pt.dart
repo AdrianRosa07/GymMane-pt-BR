@@ -1,4 +1,12 @@
 const Map<String, String> kExerciseNamePt = {
+  'barbell-stiff-leg-deadlift': 'Stiff com barra',
+  'dumbbell-stiff-leg-deadlift': 'Stiff com halteres',
+  'standing-single-leg-curl': 'Flexora em pé unilateral na máquina',
+  'cable-standing-leg-curl': 'Flexora em pé na polia',
+  'hamstring-back-extension-45': 'Hiperextensão a 45° com foco no posterior',
+  'glute-ham-raise': 'Glute-ham raise (flexora no GHD)',
+  'dumbbell-good-morning': 'Bom dia com halteres',
+  'seated-single-leg-curl': 'Cadeira flexora unilateral',
   'EIeI8Vf': 'Supino reto com barra',
   'SpYC0Kp': 'Supino reto com halteres',
   '3TZduzM': 'Supino inclinado com barra',
@@ -473,6 +481,46 @@ const Map<String, String> kExerciseNamePt = {
 };
 
 const Map<String, List<String>> kExerciseStepsPt = {
+  'barbell-stiff-leg-deadlift': [
+    'Apoie a barra em blocos de modo a alcançá-la com os joelhos destravados e a coluna neutra.',
+    'Leve o quadril para trás e mantenha quase constante a pequena flexão dos joelhos.',
+    'Estenda o quadril para subir e desça a barra junto às pernas, com controle.',
+  ],
+  'dumbbell-stiff-leg-deadlift': [
+    'Fique em pé com um halter em cada mão e os joelhos levemente flexionados.',
+    'Leve o quadril para trás sem dobrar mais os joelhos e mantenha os halteres junto às pernas.',
+    'Pare antes de arredondar a lombar e estenda o quadril para voltar à posição em pé.',
+  ],
+  'standing-single-leg-curl': [
+    'Ajuste a máquina para alinhar o eixo com o joelho e deixe o rolo logo acima do calcanhar.',
+    'Segure as alças e eleve o calcanhar sem mover a coxa nem girar o quadril.',
+    'Desça com controle e repita do outro lado.',
+  ],
+  'cable-standing-leg-curl': [
+    'Prenda a tornozeleira à polia baixa e fique de frente para a máquina com o cabo sob leve tensão.',
+    'Segure um apoio e leve o calcanhar em direção ao glúteo sem mover a coxa.',
+    'Volte devagar sem deixar as placas encostarem e troque de perna.',
+  ],
+  'hamstring-back-extension-45': [
+    'Ajuste o apoio logo abaixo da dobra do quadril para conseguir dobrá-lo com os pés firmes.',
+    'Mantenha os joelhos destravados e abaixe o tronco pelo quadril sem arredondar as costas.',
+    'Pressione os pés contra o apoio e suba até alinhar o tronco às pernas, sem arquear a lombar.',
+  ],
+  'glute-ham-raise': [
+    'Prenda os pés no banco GHD e apoie as coxas com os joelhos logo atrás do ponto mais alto da almofada.',
+    'Comece com o corpo alinhado e quase na horizontal e flexione os joelhos para trazer o tronco à vertical.',
+    'Desça com controle, mantenha o quadril estendido e evite arquear a lombar.',
+  ],
+  'dumbbell-good-morning': [
+    'Segure halteres leves junto aos ombros e deixe os pés na largura do quadril.',
+    'Destrave os joelhos e leve o quadril para trás até sentir tensão no posterior da coxa.',
+    'Mantenha o abdômen firme e estenda o quadril para voltar à posição em pé.',
+  ],
+  'seated-single-leg-curl': [
+    'Ajuste o encosto e alinhe o joelho da perna que vai trabalhar ao eixo da máquina.',
+    'Prenda a coxa e puxe o rolo para baixo com uma perna, sem deslocar o quadril.',
+    'Deixe o rolo voltar devagar e repita do outro lado.',
+  ],
   'EIeI8Vf': [
     'Deite-se no banco reto com os pés firmes no chão e as escápulas levemente aproximadas.',
     'Segure a barra com as palmas voltadas para a frente e as mãos um pouco além da largura dos ombros.',

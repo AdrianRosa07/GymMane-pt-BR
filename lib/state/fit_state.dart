@@ -1106,7 +1106,13 @@ class FitState extends FitCore
         final found = matchExerciseByName(name);
         if (found == null) continue;
         final ex = fitsHere(found) ? found : template.id == 'abcBeginner'
-            ? (equivalentExercises(found, exclude: ids.keys.toSet(), limit: 1).firstOrNull ?? found)
+            ? (equivalentExercises(
+                  found,
+                  exclude: ids.keys.toSet(),
+                  limit: 1,
+                  preferredDifficulty: found.primary == 'hamstrings' ? 'Beginner' : null,
+                ).firstOrNull ??
+                found)
             : (alternativesHere(found, 1).firstOrNull ?? found);
         if (ids.containsKey(ex.id)) continue;
         ids[ex.id] = sets;

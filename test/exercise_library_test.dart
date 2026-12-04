@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:repforja/app/repforja_app.dart';
 import 'package:repforja/catalog/exercise_catalog.dart';
+import 'package:repforja/catalog/program_templates.dart';
 import 'package:repforja/l10n/l10n.dart';
 import 'package:repforja/models/workout.dart';
 import 'package:repforja/services/exercise_match.dart';
@@ -30,6 +31,46 @@ void main() {
             fit.exercisesFiltered.every((e) => e.primary == m || e.secondary.contains(m)), isTrue);
         fit.setMuscleFilter(m);
       }
+    });
+  });
+
+  group('posterior de coxa em PT-BR', () {
+    setUp(() async {
+      SharedPreferences.setMockInitialValues({});
+      await Store.instance.init();
+      fit.resetAllData();
+      fit.setLanguage('pt');
+    });
+
+    test('busca na biblioteca por músculo, apelidos e nomes de academia', () {
+      final lead = {
+        'posterior': 'C5jncD2',
+        'isquio': 'standing-single-leg-curl',
+        'isquiotibiais': 'wQ2c4XD',
+        'flexora': 'cable-standing-leg-curl',
+        'stiff': 'dumbbell-stiff-leg-deadlift',
+      };
+      for (final MapEntry(key: query, value: id) in lead.entries) {
+        final hits = kExercises.where(exerciseSearch(query)).map((exercise) => exercise.id);
+        expect(hits, contains(id), reason: query);
+      }
+      expect(fit.matchExerciseByName('Stiff com barra')?.id, 'barbell-stiff-leg-deadlift');
+      expect(fit.matchExerciseByName('Extensão de quadril na polia')?.id, 'Kpajagk');
+    });
+
+    test('ABC para iniciantes usa a flexora na polia quando não há máquina', () {
+      final place = fit.addPlace('Academia com polia', equipment: {'Dumbbell', 'Cable'});
+      fit.setActivePlace(place);
+      final template = kProgramTemplates.singleWhere((p) => p.id == 'abcBeginner');
+      final curl = fit.exerciseById('C5jncD2')!;
+      final rdl = fit.exerciseById('wQ2c4XD')!;
+      expect(fit.equivalentExercises(curl).map((e) => e.id), contains('cable-standing-leg-curl'));
+      expect(fit.equivalentExercises(rdl).map((e) => e.id), contains('dumbbell-stiff-leg-deadlift'));
+
+      expect(fit.applyTemplate(template), 3);
+      final legDay = fit.routines.singleWhere((r) => r.id == fit.weeklyPlan[5]);
+      expect(legDay.hasExercise('cable-standing-leg-curl'), isTrue);
+      expect(legDay.hasExercise('C5jncD2'), isFalse);
     });
   });
 

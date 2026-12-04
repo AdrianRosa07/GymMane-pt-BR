@@ -1793,7 +1793,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get muscleQuads => 'Quadríceps';
 
   @override
-  String get muscleHamstrings => 'Isquiotibiais';
+  String get muscleHamstrings => 'Posterior de coxa';
 
   @override
   String get muscleGlutes => 'Glúteos';

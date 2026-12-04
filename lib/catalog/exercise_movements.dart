@@ -136,13 +136,25 @@ const exerciseMovements = <String, String>{
   'KgI0tqW': 'sumo deadlift', // Barbell Sumo Deadlift
   'dumbbell-sumo-deadlift': 'sumo deadlift', // Dumbbell Sumo Deadlift
   'kettlebell-sumo-deadlift': 'sumo deadlift', // Kettlebell Sumo Deadlift
-  'wQ2c4XD': 'romanian deadlift', // Barbell Romanian Deadlift
-  'UfePqpx': 'romanian deadlift', // Smith Romanian Deadlift
-  'nUwVh7b': 'romanian deadlift', // Dumbbell Romanian Deadlift
-  'kettlebell-romanian-deadlift': 'romanian deadlift', // Kettlebell Romanian Deadlift
-  'single-leg-romanian-deadlift': 'romanian deadlift', // Single-Leg Romanian Deadlift
-  'landmine-romanian-deadlift': 'romanian deadlift', // Landmine Romanian Deadlift
-  'bodyweight-romanian-deadlift': 'romanian deadlift', // Bodyweight Romanian Deadlift
+  'wQ2c4XD': 'hip hinge', // Barbell Romanian Deadlift
+  'UfePqpx': 'hip hinge', // Smith Romanian Deadlift
+  'nUwVh7b': 'hip hinge', // Dumbbell Romanian Deadlift
+  'kettlebell-romanian-deadlift': 'hip hinge', // Kettlebell Romanian Deadlift
+  'single-leg-romanian-deadlift': 'hip hinge', // Single-Leg Romanian Deadlift
+  'landmine-romanian-deadlift': 'hip hinge', // Landmine Romanian Deadlift
+  'bodyweight-romanian-deadlift': 'hip hinge', // Bodyweight Romanian Deadlift
+  'barbell-stiff-leg-deadlift': 'hip hinge', // Barbell Stiff-Leg Deadlift
+  'dumbbell-stiff-leg-deadlift': 'hip hinge', // Dumbbell Stiff-Leg Deadlift
+  'standing-single-leg-curl': 'knee flexion', // Machine Standing Single-Leg Curl
+  'cable-standing-leg-curl': 'knee flexion', // Cable Standing Leg Curl
+  'hamstring-back-extension-45': 'hip hinge', // 45-Degree Hamstring Back Extension
+  'glute-ham-raise': 'knee flexion', // Glute-Ham Raise
+  'dumbbell-good-morning': 'hip hinge', // Dumbbell Good Morning
+  'seated-single-leg-curl': 'knee flexion', // Seated Single-Leg Curl
+  'XlZ4lAC': 'hip hinge', // Barbell Good Morning
+  '1bQkKZK': 'hip hinge', // Smith Good Morning
+  'nordic-curl': 'knee flexion', // Nordic Curl
+  'banded-nordic-curl': 'knee flexion', // Banded Nordic Curl
   'FkBIE6a': 'knee flexion', // Dumbbell Lying Leg Curl
   'C5jncD2': 'knee flexion', // Lying Leg Curl
   'seated-leg-curl': 'knee flexion', // Seated Leg Curl
