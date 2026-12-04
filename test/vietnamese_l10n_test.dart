@@ -2,10 +2,10 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gymmane/catalog/exercise_catalog.dart';
-import 'package:gymmane/l10n/app_localizations_vi.dart';
-import 'package:gymmane/l10n/catalog_vi.dart';
-import 'package:gymmane/l10n/l10n.dart';
+import 'package:repforja/catalog/exercise_catalog.dart';
+import 'package:repforja/l10n/app_localizations_vi.dart';
+import 'package:repforja/l10n/catalog_vi.dart';
+import 'package:repforja/l10n/l10n.dart';
 
 void main() {
   final vi = AppLocalizationsVi();
@@ -20,14 +20,10 @@ void main() {
     expect(vi.set, 'Đặt');
   });
 
-  test('the support note asks for coffee before a star', () {
-    final body = vi.supportThanksBody;
+  test('the support note uses the current brand without a donation prompt', () {
     expect(vi.supportThanksTitle, contains('🤍'));
-    expect(body.split('\n\n').length, 2);
-    final coffee = body.indexOf('☕');
-    final star = body.indexOf('⭐');
-    expect(coffee, greaterThan(0));
-    expect(star, greaterThan(coffee));
+    expect(vi.supportThanksBody, contains('Repforja'));
+    expect(vi.supportThanksBody, isNot(contains('☕')));
   });
 
   test('Vietnamese plurals use the single other form', () {

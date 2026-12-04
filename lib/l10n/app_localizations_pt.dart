@@ -9,6 +9,12 @@ class AppLocalizationsPt extends AppLocalizations {
   AppLocalizationsPt([String locale = 'pt']) : super(locale);
 
   @override
+  String get repforjaBy => 'Repforja por Adrian Rosa';
+
+  @override
+  String get repforjaBasedOn => 'Baseado no GymMane de InlitX';
+
+  @override
   String weekSeriesGoal(String done, String target) {
     return '$done de $target séries na semana';
   }
@@ -6858,7 +6864,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get supportThanksBody =>
-      'O Repforja é grátis e sempre será, sem anúncios e nada escondido.\n\nSe ele te ajuda a treinar, me pagar um café alegra o meu dia ☕\nE se não der, tudo bem: uma estrela no GitHub também ⭐';
+      'O Repforja é gratuito e sem anúncios. Se o app ajuda você a treinar, deixe uma estrela no GitHub.';
 
   @override
   String get perfSetting => 'Desempenho';

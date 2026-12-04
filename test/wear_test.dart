@@ -3,15 +3,15 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gymmane/catalog/program_templates.dart';
-import 'package:gymmane/l10n/l10n.dart';
-import 'package:gymmane/services/local_store.dart';
-import 'package:gymmane/services/watch_link.dart';
-import 'package:gymmane/state/fit_state.dart';
-import 'package:gymmane/wear/wear_app.dart';
-import 'package:gymmane/wear/wear_shell.dart';
-import 'package:gymmane/wear/wear_sync.dart';
-import 'package:gymmane/widgets/ui_kit.dart' show sentenceCase;
+import 'package:repforja/catalog/program_templates.dart';
+import 'package:repforja/l10n/l10n.dart';
+import 'package:repforja/services/local_store.dart';
+import 'package:repforja/services/watch_link.dart';
+import 'package:repforja/state/fit_state.dart';
+import 'package:repforja/wear/wear_app.dart';
+import 'package:repforja/wear/wear_shell.dart';
+import 'package:repforja/wear/wear_sync.dart';
+import 'package:repforja/widgets/ui_kit.dart' show sentenceCase;
 import 'package:sync/sync.dart';
 
 void _reset() {
@@ -80,7 +80,9 @@ void main() {
     expect(fit.route, 'routines');
     expect(find.text(t.templates), findsOneWidget);
 
-    await tester.tap(find.text('Push Pull Legs'));
+    final template = find.text('Push Pull Legs');
+    await _reveal(tester, template);
+    await tester.tap(template, warnIfMissed: true);
     await _settle(tester);
     expect(fit.routines, isNotEmpty);
     expect(find.text(t.templates), findsNothing);

@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gymmane/models/workout.dart';
-import 'package:gymmane/services/local_store.dart';
-import 'package:gymmane/services/workout_import.dart';
-import 'package:gymmane/state/fit_state.dart';
+import 'package:repforja/models/workout.dart';
+import 'package:repforja/services/local_store.dart';
+import 'package:repforja/services/workout_import.dart';
+import 'package:repforja/state/fit_state.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {

@@ -3,16 +3,16 @@ import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gymmane/catalog/exercise_catalog.dart';
-import 'package:gymmane/models/circuit.dart';
-import 'package:gymmane/models/note.dart';
-import 'package:gymmane/models/workout.dart';
-import 'package:gymmane/services/backup_zip.dart';
-import 'package:gymmane/services/local_store.dart';
-import 'package:gymmane/services/media_store.dart';
-import 'package:gymmane/services/progress_reminder.dart';
-import 'package:gymmane/services/train_reminder.dart';
-import 'package:gymmane/state/fit_state.dart';
+import 'package:repforja/catalog/exercise_catalog.dart';
+import 'package:repforja/models/circuit.dart';
+import 'package:repforja/models/note.dart';
+import 'package:repforja/models/workout.dart';
+import 'package:repforja/services/backup_zip.dart';
+import 'package:repforja/services/local_store.dart';
+import 'package:repforja/services/media_store.dart';
+import 'package:repforja/services/progress_reminder.dart';
+import 'package:repforja/services/train_reminder.dart';
+import 'package:repforja/state/fit_state.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {

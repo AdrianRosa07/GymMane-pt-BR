@@ -1,8 +1,8 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gymmane/catalog/exercise_catalog.dart';
-import 'package:gymmane/models/exercise.dart';
+import 'package:repforja/catalog/exercise_catalog.dart';
+import 'package:repforja/models/exercise.dart';
 import 'package:path_drawing/path_drawing.dart';
 
 void main() {

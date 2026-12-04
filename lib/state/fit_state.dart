@@ -124,7 +124,8 @@ class FitState extends FitCore
     _applyLanguage(data['language'] as String? ?? kDefaultAppLanguage);
     if (data.isNotEmpty) {
       profile = Profile.fromJson((data['profile'] as Map?)?.cast<String, dynamic>() ?? {});
-      if (const {'Athlete', 'Atleta', 'Name'}.contains(profile.name)) {
+      if (const {'Athlete', 'Name'}.contains(profile.name) ||
+          (profile.name == 'InlitX' && profile.handle.isEmpty)) {
         profile.name = kDefaultName;
       }
 
@@ -1173,7 +1174,7 @@ class FitState extends FitCore
     final recent = sessions.where((s) => s.date.isAfter(month)).length;
     final records = personalRecords.take(5).toList();
     final lines = <String>[
-      'GymMane · ${activePlace?.name ?? t.placeAll}',
+      'Repforja · ${activePlace?.name ?? t.placeAll}',
       t.planAboutMe,
       '- ${t.planBody(profile.sex == 'female' ? t.female : t.male, profile.age, heightLabel(profile.heightCm), weightLabel(profile.weightKg))}',
       '- ${t.planDays(weeklyTarget)}',

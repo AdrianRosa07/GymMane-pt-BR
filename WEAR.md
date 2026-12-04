@@ -1,6 +1,6 @@
-# GymMane on Wear OS
+# Repforja on Wear OS
 
-GymMane has a watch app, in beta. It's the same app as on the phone, with its own layout for the
+Repforja includes the code for the GymMane watch companion, in beta. It's the same app as on the phone, with its own layout for the
 wrist: today's routine, sets you log with the crown, the rest timer, a tile and a complication. It
 works on its own, without the phone nearby, and syncs with the phone over Bluetooth.
 
@@ -9,7 +9,7 @@ OnePlus Watch and others. It isn't on the Play Store, so you install it from a c
 five minutes and you only do it once.
 
 Found a bug, or something that doesn't work on your watch? Please
-[open an issue](https://github.com/InlitX/GymMane/issues/new/choose) with your watch model. That's
+[open an issue](https://github.com/AdrianRosa07/Repforja/issues/new/choose) with your watch model. That's
 how the watch app gets better.
 
 ## 1. Get the watch ready
@@ -20,7 +20,9 @@ how the watch app gets better.
    debugging** (on older watches it's called **Debug over Wi-Fi**).
 3. Make sure the watch and your computer are on the same Wi-Fi.
 
-## 2. Install GymMane
+## 2. Install the watch build
+
+These installers download the upstream GymMane watch build. To install the Repforja edition on a watch, build the APK from this repository using the steps in the README and install it with ADB.
 
 Download the installer and run it. It sets up adb if you don't have it, connects to the watch, picks
 the right version for it and installs it.
@@ -45,7 +47,7 @@ It asks for two things shown on the watch, in **Developer options › Wireless d
 
 If the watch asks to allow debugging, tap **Allow**. When it's done, turn Wireless debugging off.
 
-To update GymMane later, run the installer again. Your data stays.
+To update the watch build later, run the installer again. Your data stays.
 
 <details>
 <summary>Installing by hand</summary>
@@ -71,8 +73,8 @@ no Google services.
 
 1. **On the phone:** Settings › Data & backup › **Wear OS watch**, turn on **Sync with the watch** and allow
    Bluetooth.
-2. **On the watch:** open GymMane, go to Settings and tap **Allow Bluetooth**.
-3. **Open GymMane on both.** They sync on their own whenever both are open at the same time. You can
+2. **On the watch:** open the watch app, go to Settings and tap **Allow Bluetooth**.
+3. **Open the apps on both devices.** They sync on their own whenever both are open at the same time. You can
    also tap **Sync now** on either one.
 
 The watch gets your routines, weekly plan, settings and history. Notes, photos and nutrition stay on

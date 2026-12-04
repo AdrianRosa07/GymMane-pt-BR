@@ -1,5 +1,5 @@
-name: gymmane
-description: "GymMane — an offline, ad-free gym log for Android and iOS."
+name: repforja
+description: "Diário offline de treinos e nutrição, sem anúncios, para Android e iOS."
 publish_to: 'none'
 version: 2.5.6+23
 
@@ -44,9 +44,9 @@ flutter_launcher_icons:
   android: true
   ios: true
   remove_alpha_ios: true
-  image_path: "assets/icon/ic_1024.png"
+  image_path: "assets/img/repforja-icon.png"
   adaptive_icon_background: "#0C0B0A"
-  adaptive_icon_foreground: "assets/icon/ic_fg_1024.png"
+  adaptive_icon_foreground: "android/app/src/main/res/drawable-xxxhdpi/ic_launcher_foreground.png"
   min_sdk_android: 21
 
 flutter:

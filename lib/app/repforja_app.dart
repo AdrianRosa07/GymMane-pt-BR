@@ -11,16 +11,16 @@ import '../widgets/keyboard_guard.dart';
 import 'app_shell.dart';
 import 'desktop.dart';
 
-class GymManeApp extends StatefulWidget {
-  const GymManeApp({super.key});
+class RepforjaApp extends StatefulWidget {
+  const RepforjaApp({super.key});
 
   static const maxTextScale = 1.15;
 
   @override
-  State<GymManeApp> createState() => _GymManeAppState();
+  State<RepforjaApp> createState() => _RepforjaAppState();
 }
 
-class _GymManeAppState extends State<GymManeApp> {
+class _RepforjaAppState extends State<RepforjaApp> {
   var _look = (fit.themeMode, fit.locale, fit.themePref == 'amoled', fit.textSize, fit.calmMotion);
 
   @override
@@ -59,7 +59,7 @@ class _GymManeAppState extends State<GymManeApp> {
         ],
         builder: (context, child) {
           final media = MediaQuery.of(context);
-          final system = media.textScaler.clamp(maxScaleFactor: GymManeApp.maxTextScale).scale(100) / 100;
+          final system = media.textScaler.clamp(maxScaleFactor: RepforjaApp.maxTextScale).scale(100) / 100;
           return MediaQuery(
             data: media.copyWith(
               textScaler: TextScaler.linear(system * fit.textFactor),

@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gymmane/catalog/exercise_aliases.dart';
-import 'package:gymmane/catalog/exercise_catalog.dart';
-import 'package:gymmane/models/exercise.dart';
-import 'package:gymmane/services/exercise_match.dart';
+import 'package:repforja/catalog/exercise_aliases.dart';
+import 'package:repforja/catalog/exercise_catalog.dart';
+import 'package:repforja/models/exercise.dart';
+import 'package:repforja/services/exercise_match.dart';
 
 const _hevyNames = {
   'Bench Press (Barbell)': 'Barbell Bench Press',

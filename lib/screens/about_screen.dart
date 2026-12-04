@@ -12,10 +12,8 @@ import '../widgets/entrance.dart';
 import '../widgets/ui_kit.dart';
 
 const kAppVersion = '2.5.6';
-const _kAuthor = 'InlitX';
-const _kAuthorUrl = 'https://github.com/InlitX';
-const _kRepoUrl = 'https://github.com/InlitX/GymMane';
-const _kKofiUrl = 'https://ko-fi.com/inlitx';
+const _kRepoUrl = 'https://github.com/AdrianRosa07/Repforja';
+const _kUpstreamUrl = 'https://github.com/InlitX/GymMane';
 
 class AboutScreen extends StatelessWidget {
   const AboutScreen({super.key, this.embedded = false});
@@ -195,13 +193,9 @@ class AboutScreen extends StatelessWidget {
   }
 
   Widget _credits(GymColors gc) {
-    final attribution = appLanguage == 'pt'
-        ? 'Baseado no GymMane de'
-        : 'Based on GymMane by';
-    final rows = <(IconData, String, String, String, Color?)>[
-      (PhosphorIconsFill.heart, attribution, _kAuthor, _kAuthorUrl, gc.accent),
-      (PhosphorIconsRegular.githubLogo, t.sourceCode, 'InlitX/GymMane', _kRepoUrl, null),
-      (PhosphorIconsRegular.coffee, t.buyCoffee, 'ko-fi.com/inlitx', _kKofiUrl, null),
+    final rows = <(IconData, String, String)>[
+      (PhosphorIconsRegular.githubLogo, t.repforjaBy, _kRepoUrl),
+      (PhosphorIconsFill.heart, t.repforjaBasedOn, _kUpstreamUrl),
     ];
     return Container(
       clipBehavior: Clip.antiAlias,
@@ -217,7 +211,7 @@ class AboutScreen extends StatelessWidget {
               link: true,
               child: GestureDetector(
                 behavior: HitTestBehavior.opaque,
-                onTap: () => _open(rows[i].$4),
+                onTap: () => _open(rows[i].$3),
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                   decoration: BoxDecoration(
@@ -231,21 +225,12 @@ class AboutScreen extends StatelessWidget {
                         padding: const EdgeInsetsDirectional.only(end: 14),
                         child: SizedBox(
                           width: 22,
-                          child: Icon(rows[i].$1, size: 19, color: rows[i].$5 ?? gc.textSecondary),
+                          child: Icon(rows[i].$1, size: 19, color: gc.textSecondary),
                         ),
                       ),
                       Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(rows[i].$2.toUpperCase(),
-                                style: AppTheme.f(10,
-                                    weight: FontWeight.w700, color: gc.textTertiary, letterSpacing: 1.3)),
-                            const SizedBox(height: 4),
-                            Text(rows[i].$3,
-                                style: AppTheme.f(15.5, weight: FontWeight.w700, color: gc.text)),
-                          ],
-                        ),
+                        child: Text(rows[i].$2,
+                            style: AppTheme.f(15.5, weight: FontWeight.w700, color: gc.text)),
                       ),
                       Icon(PhosphorIconsRegular.arrowUpRight, size: 15, color: gc.textTertiary),
                     ],

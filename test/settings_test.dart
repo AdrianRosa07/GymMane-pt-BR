@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gymmane/l10n/l10n.dart';
-import 'package:gymmane/screens/help_topics.dart';
-import 'package:gymmane/screens/settings_screen.dart';
-import 'package:gymmane/services/local_store.dart';
-import 'package:gymmane/services/rest_alarm.dart';
-import 'package:gymmane/state/fit_state.dart';
+import 'package:repforja/l10n/l10n.dart';
+import 'package:repforja/screens/help_topics.dart';
+import 'package:repforja/screens/settings_screen.dart';
+import 'package:repforja/services/local_store.dart';
+import 'package:repforja/services/rest_alarm.dart';
+import 'package:repforja/state/fit_state.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -175,15 +175,13 @@ void main() {
     });
   });
 
-  test('el texto de Apoyo pide primero el café y luego la estrella, en todos los idiomas', () {
+  test('support copy identifies Repforja without soliciting donations', () {
     for (final locale in AppLocalizations.supportedLocales) {
       final t = lookupAppLocalizations(locale);
       final body = t.supportThanksBody;
       expect(t.supportThanksTitle, contains('🤍'), reason: '$locale');
-      expect(body.split('\n\n').length, 2, reason: '$locale: dos párrafos');
-      final coffee = body.indexOf('☕'), star = body.indexOf('⭐');
-      expect(coffee, greaterThan(0), reason: '$locale');
-      expect(star, greaterThan(coffee), reason: '$locale: la estrella va después del café');
+      expect(body, contains('Repforja'), reason: '$locale');
+      expect(body, isNot(contains('☕')), reason: '$locale');
     }
   });
 

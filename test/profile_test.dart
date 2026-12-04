@@ -1,9 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gymmane/models/nutrition.dart';
-import 'package:gymmane/models/workout.dart';
-import 'package:gymmane/screens/recap_screen.dart';
-import 'package:gymmane/services/local_store.dart';
-import 'package:gymmane/state/fit_state.dart';
+import 'package:repforja/models/nutrition.dart';
+import 'package:repforja/models/profile.dart';
+import 'package:repforja/models/workout.dart';
+import 'package:repforja/screens/recap_screen.dart';
+import 'package:repforja/services/local_store.dart';
+import 'package:repforja/state/fit_state.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -18,6 +19,12 @@ void main() {
     fit.profile.badge = '';
     fit.profile.handle = '';
     fit.profile.since = null;
+  });
+
+  test('new and incomplete profiles have a neutral default', () {
+    expect(Profile().name, 'Atleta');
+    expect(Profile.fromJson({}).name, 'Atleta');
+    expect(kDefaultHandle, 'atleta');
   });
 
   test('the handle falls back to the name until you set your own', () {

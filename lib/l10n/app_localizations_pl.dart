@@ -9,6 +9,12 @@ class AppLocalizationsPl extends AppLocalizations {
   AppLocalizationsPl([String locale = 'pl']) : super(locale);
 
   @override
+  String get repforjaBy => 'Repforja autorstwa Adriana Rosy';
+
+  @override
+  String get repforjaBasedOn => 'Na podstawie GymMane autorstwa InlitX';
+
+  @override
   String weekSeriesGoal(String done, String target) {
     return '$done of $target sets this week';
   }
@@ -1540,7 +1546,7 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get aboutGymmane => 'O GymMane';
+  String get aboutGymmane => 'O Repforja';
 
   @override
   String get yourProfile => 'TWÓJ PROFIL';
@@ -2144,7 +2150,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get planNothing => 'Żadne ćwiczenie z tego pliku nie pasuje do twojej biblioteki';
 
   @override
-  String get planFailed => 'Ten plik nie jest planem, który GymMane potrafi odczytać';
+  String get planFailed => 'Ten plik nie jest planem, który Repforja potrafi odczytać';
 
   @override
   String get routineGroup => 'Grupa';
@@ -2308,7 +2314,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get aiIntro =>
-      'GymMane nigdy nie łączy się bezpośrednio z AI. Eksportujesz listę ćwiczeń, wklejasz ją do używanego asystenta, a potem importujesz jego odpowiedź. Nic samo nie opuszcza telefonu.';
+      'Repforja nigdy nie łączy się bezpośrednio z AI. Eksportujesz listę ćwiczeń, wklejasz ją do używanego asystenta, a potem importujesz jego odpowiedź. Nic samo nie opuszcza telefonu.';
 
   @override
   String aiMissing(int n) {
@@ -2334,7 +2340,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get awardFirstStepName => 'Pierwszy krok';
 
   @override
-  String get awardFirstStepLine => 'Witaj w GymMane. Ten dostajesz w prezencie.';
+  String get awardFirstStepLine => 'Witaj w Repforja. Ten dostajesz w prezencie.';
 
   @override
   String get awardFirstWorkoutName => 'Pierwszy trening';
@@ -2933,14 +2939,14 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String shareMessage(String name) {
-    return '$name: otwórz plik w GymMane, aby go dodać.';
+    return '$name: otwórz plik w Repforja, aby go dodać.';
   }
 
   @override
   String get importRoutines => 'Importuj rutyny';
 
   @override
-  String get importPasteHint => 'Wklej tu rutynę: udostępnioną z GymMane, odpowiedź AI, JSON lub CSV.';
+  String get importPasteHint => 'Wklej tu rutynę: udostępnioną z Repforja, odpowiedź AI, JSON lub CSV.';
 
   @override
   String get pasteAction => 'Wklej';
@@ -2982,7 +2988,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get nothingToImport => 'Nic tu nie da się zaimportować';
 
   @override
-  String get aiStepCopy => 'Skopiuj prośbę. Zawiera listę twoich ćwiczeń i format, który czyta GymMane.';
+  String get aiStepCopy => 'Skopiuj prośbę. Zawiera listę twoich ćwiczeń i format, który czyta Repforja.';
 
   @override
   String get aiStepAsk =>
@@ -3132,7 +3138,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get shareIntroBody =>
-      'Wyślij ją partnerowi, znajomemu lub rodzinie. Dostaną mały plik, który otwiera się w GymMane i dodaje rutynę jednym dotknięciem, z seriami i ciężarami.';
+      'Wyślij ją partnerowi, znajomemu lub rodzinie. Dostaną mały plik, który otwiera się w Repforja i dodaje rutynę jednym dotknięciem, z seriami i ciężarami.';
 
   @override
   String get removedFromRoutine => 'Usunięto z rutyny';
@@ -3282,7 +3288,7 @@ class AppLocalizationsPl extends AppLocalizations {
       'Odczytuje tylko liczbę kroków. Nie czyta nic innego i nigdy nie zapisuje w Health Connect.';
 
   @override
-  String get stepsInfoLocal => 'Twoje kroki zostają w telefonie. GymMane nigdy nie łączy się z internetem.';
+  String get stepsInfoLocal => 'Twoje kroki zostają w telefonie. Repforja nigdy nie łączy się z internetem.';
 
   @override
   String get stepsInfoOff => 'Możesz to wyłączyć w każdej chwili w Ustawieniach lub w Health Connect.';
@@ -3650,7 +3656,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get appIcon => 'Ikona aplikacji';
 
   @override
-  String get appIconHint => 'Jak GymMane wygląda na ekranie głównym';
+  String get appIconHint => 'Jak Repforja wygląda na ekranie głównym';
 
   @override
   String get appIconColors => 'Kolory';
@@ -4919,7 +4925,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get nutritionAboutWhat =>
-      'Prosty sposób na zapisywanie posiłków, wody, białka i suplementów tuż obok treningów. GymMane to przede wszystkim aplikacja na siłownię: odżywianie jest po to, żebyś miał wszystko w jednym miejscu, a nie żeby zastąpić aplikację dietetyczną.';
+      'Prosty sposób na zapisywanie posiłków, wody, białka i suplementów tuż obok treningów. Repforja to przede wszystkim aplikacja na siłownię: odżywianie jest po to, żebyś miał wszystko w jednym miejscu, a nie żeby zastąpić aplikację dietetyczną.';
 
   @override
   String get nutritionAboutScanTitle => 'Bez skanera, nigdy';
@@ -4933,7 +4939,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get nutritionAboutLocal =>
-      'Aplikacja zawiera ponad 500 produktów ze zdjęciami. Możesz dodawać własne, zmieniać ich zdjęcia i edytować wartości. Wszystko zostaje w twoim telefonie, jak cała reszta GymMane.';
+      'Aplikacja zawiera ponad 500 produktów ze zdjęciami. Możesz dodawać własne, zmieniać ich zdjęcia i edytować wartości. Wszystko zostaje w twoim telefonie, jak cała reszta Repforja.';
 
   @override
   String get nutritionAboutBetaTitle => 'Wciąż w becie';
@@ -5001,7 +5007,7 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get notifSuppTap => 'Odhacz to w GymMane, gdy już przyjmiesz.';
+  String get notifSuppTap => 'Odhacz to w Repforja, gdy już przyjmiesz.';
 
   @override
   String get suppNoneToday => 'Dziś nic do przyjęcia.';
@@ -5934,7 +5940,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get ladderHint =>
-      'Ułóż kroki od najłatwiejszego do najtrudniejszego. Gdy zrobisz 3 serie po 8 dwa treningi z rzędu (5 w wolnych), GymMane zaproponuje następny.';
+      'Ułóż kroki od najłatwiejszego do najtrudniejszego. Gdy zrobisz 3 serie po 8 dwa treningi z rzędu (5 w wolnych), Repforja zaproponuje następny.';
 
   @override
   String get ladderBuiltIn =>
@@ -6947,14 +6953,13 @@ class AppLocalizationsPl extends AppLocalizations {
   String get supportThanksTitle => 'Dzięki, że tu jesteś 🤍';
 
   @override
-  String get supportThanksBody =>
-      'GymMane jest darmowy i zawsze będzie, bez reklam i bez haczyków.\n\nJeśli pomaga ci trenować, postawienie mi kawy poprawi mi dzień ☕\nA jeśli nie możesz, nic nie szkodzi: gwiazdka na GitHubie też ⭐';
+  String get supportThanksBody => 'Repforja jest darmowy i zawsze będzie, bez reklam i bez haczyków.';
 
   @override
   String get perfSetting => 'Wydajność';
 
   @override
-  String get perfSheetHint => 'Ile z twojego telefonu używa GymMane. Każdą część możesz zmienić poniżej.';
+  String get perfSheetHint => 'Ile z twojego telefonu używa Repforja. Każdą część możesz zmienić poniżej.';
 
   @override
   String get perfLite => 'Oszczędny';
@@ -7527,7 +7532,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get autoProgressHint =>
-      'Gdy zaczynasz trening, GymMane wpisuje następny krok dla każdego ćwiczenia. Z Dodawaj powtórzenia dodajesz jedno powtórzenie na serię aż do 12, potem rośnie ciężar i wracasz do 8. Każde ćwiczenie nadal możesz dostroić na jego stronie.';
+      'Gdy zaczynasz trening, Repforja wpisuje następny krok dla każdego ćwiczenia. Z Dodawaj powtórzenia dodajesz jedno powtórzenie na serię aż do 12, potem rośnie ciężar i wracasz do 8. Każde ćwiczenie nadal możesz dostroić na jego stronie.';
 
   @override
   String get noteFolders => 'Foldery';
@@ -8080,7 +8085,7 @@ class AppLocalizationsPl extends AppLocalizations {
       'Dla telefonów, na których litery wyglądają na zepsute. Rozmycie zostaje, kilka efektów się upraszcza';
 
   @override
-  String get gfxRestartTitle => 'Uruchomić GymMane ponownie?';
+  String get gfxRestartTitle => 'Uruchomić Repforja ponownie?';
 
   @override
   String get gfxRestartBody =>
@@ -8178,7 +8183,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get wearSyncNow => 'Synchronizuj teraz';
 
   @override
-  String get wearSyncHow => 'Na telefonie włącz Ustawienia › Zegarek Wear OS i otwórz GymMane na obu.';
+  String get wearSyncHow => 'Na telefonie włącz Ustawienia › Zegarek Wear OS i otwórz Repforja na obu.';
 
   @override
   String get routinesOrder => 'Zmień kolejność planów';
@@ -8561,14 +8566,14 @@ class AppLocalizationsPl extends AppLocalizations {
   String get watchSubtitle => 'Plany na nadgarstku, treningi z powrotem w telefonie';
 
   @override
-  String get watchPoint1 => 'Zainstaluj GymMane na zegarku';
+  String get watchPoint1 => 'Zainstaluj Repforja na zegarku';
 
   @override
   String get watchPoint1Body =>
       'To ta sama aplikacja co w telefonie. Dotknij, aby zobaczyć instrukcję instalacji.';
 
   @override
-  String get watchPoint2 => 'Otwórz GymMane na obu';
+  String get watchPoint2 => 'Otwórz Repforja na obu';
 
   @override
   String get watchPoint2Body =>
@@ -8596,13 +8601,13 @@ class AppLocalizationsPl extends AppLocalizations {
   String get watchSearching => 'Szukam zegarka…';
 
   @override
-  String get watchSearchingHint => 'Otwórz GymMane na zegarku, jeśli jeszcze nie jest otwarte.';
+  String get watchSearchingHint => 'Otwórz Repforja na zegarku, jeśli jeszcze nie jest otwarte.';
 
   @override
   String get watchBluetoothOff => 'Bluetooth jest wyłączony.';
 
   @override
-  String get watchNotFound => 'Nie znaleziono zegarka. Otwórz na nim GymMane i spróbuj ponownie.';
+  String get watchNotFound => 'Nie znaleziono zegarka. Otwórz na nim Repforja i spróbuj ponownie.';
 
   @override
   String get watchNever => 'Jeszcze nie zsynchronizowano.';
@@ -8678,7 +8683,8 @@ class AppLocalizationsPl extends AppLocalizations {
   String get qsAdded => 'Dodano';
 
   @override
-  String get qsManual => 'Rozwiń szybkie ustawienia, dotknij ołówka i przeciągnij kafelek GymMane do swoich.';
+  String get qsManual =>
+      'Rozwiń szybkie ustawienia, dotknij ołówka i przeciągnij kafelek Repforja do swoich.';
 
   @override
   String get qsPassUse => 'Otwieraj z szybkich ustawień';

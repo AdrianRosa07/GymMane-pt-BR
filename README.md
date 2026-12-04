@@ -6,7 +6,7 @@ Diário de treinos e nutrição em português do Brasil, com registro offline.
 Inclui pratos como arroz com feijão, tapioca com queijo minas e cuscuz de milho,
 com registro em medidas caseiras.
 
-A edição brasileira é mantida por [AdrianRosa07](https://github.com/AdrianRosa07).
+Repforja por [Adrian Rosa](https://github.com/AdrianRosa07).
 
 Durante um treino, abra **Trocar exercício → Exercícios equivalentes** para ver opções com o mesmo movimento e músculo principal, de acordo com o equipamento do local. As séries já concluídas continuam no histórico. A ficha de cada exercício também mostra equivalentes quando há opções.
 
@@ -20,7 +20,7 @@ Para migrar seus dados, abra **Configurações → Dados e cópia de segurança 
 
 ## Instalar no Android
 
-1. No celular, abra a página de [download do APK](https://github.com/AdrianRosa07/Repforja/releases/latest/download/GymMane-pt-BR.apk).
+1. No celular, abra a [última versão](https://github.com/AdrianRosa07/Repforja/releases/latest) e baixe **Repforja.apk**. Na versão 2.5.6, o arquivo se chama **GymMane-pt-BR.apk**.
 2. Abra o arquivo baixado. Se o Android pedir, autorize a instalação pelo app que abriu o arquivo.
 3. Abra o Repforja. O app requer Android 7.0 ou superior.
 
@@ -45,6 +45,10 @@ Nas próximas versões desta edição, abra o APK mais recente e toque em **Atua
 
 ## Licença
 
+Copyright (C) 2026 InlitX
+
+Copyright (C) 2026 Adrian Rosa (modificações)
+
 Baseado no [GymMane de InlitX](https://github.com/InlitX/GymMane), modificado em 29 de novembro de 2026 na edição brasileira que passou a se chamar Repforja.
 O código está disponível sob a [GPL-3.0](LICENSE) e os [termos adicionais de atribuição](ADDITIONAL_TERMS.md).
 As fontes dos dados nutricionais estão nos [créditos](CREDITS.md).
@@ -53,7 +57,7 @@ As fontes dos dados nutricionais estão nos [créditos](CREDITS.md).
 
 Use Flutter 3.41.9 e o SDK do Android. Para desenvolvimento, execute `flutter pub get` e `flutter build apk --debug`.
 
-Para gerar a versão de distribuição, configure `GYMMANE_SIGNING_PROPERTIES` com o caminho do arquivo privado de assinatura ou use `android/key.properties`. Ele contém `storeFile` (caminho absoluto do keystore), `storePassword`, `keyAlias` e `keyPassword`. Mantenha uma cópia de recuperação dos arquivos em armazenamento seguro fora do computador. O projeto verifica o certificado de produção para o pacote `io.github.adrianrosa07.gymmane.ptbr`. Aumente o número após o `+` em `pubspec.yaml` a cada atualização.
+Para gerar a versão de distribuição, configure `GYMMANE_SIGNING_PROPERTIES` com o caminho do arquivo privado de assinatura ou use `android/key.properties`. Ele contém `storeFile` (caminho absoluto do keystore), `storePassword`, `keyAlias` e `keyPassword`. Mantenha uma cópia de recuperação dos arquivos em armazenamento seguro fora do computador. O Repforja mantém o identificador Android e a assinatura de produção desta edição para instalar atualizações por cima do APK existente e preservar o histórico. O projeto verifica o certificado de produção para o pacote `io.github.adrianrosa07.gymmane.ptbr`. Aumente o número após o `+` em `pubspec.yaml` a cada atualização.
 
 ```sh
 flutter pub get
@@ -64,7 +68,7 @@ O APK gerado fica em `build/app/outputs/flutter-apk/app-release.apk`.
 
 ### Publicar uma atualização Android
 
-Envie para `main` uma nova versão de `pubspec.yaml`, por exemplo, de `2.5.1+18` para `2.5.2+19`. O GitHub Actions compara a versão com a última publicação, roda os testes e compila o APK. Ele confere o identificador, o código de versão e a assinatura antes de disponibilizar o arquivo `GymMane-pt-BR.apk` em **Releases**. O link de download e a fonte cadastrada no Obtainium continuam os mesmos.
+Envie para `main` uma nova versão de `pubspec.yaml`, por exemplo, de `2.5.1+18` para `2.5.2+19`. O GitHub Actions compara a versão com a última publicação, roda os testes e compila o APK. Ele confere o identificador, o código de versão e a assinatura antes de disponibilizar o arquivo `Repforja.apk` em **Releases**. A página da última versão e a fonte cadastrada no Obtainium continuam as mesmas.
 
 A assinatura no GitHub usa o ambiente `android-production` e os segredos `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS` e `KEY_PASSWORD`. Uma publicação que falhar pode ser executada novamente na aba **Actions**.
 
@@ -97,7 +101,6 @@ Tap the muscles you want to train, log your sets and watch your numbers go up.
 <p>
   <a href="https://trendshift.io/repositories/107197?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-107197" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/107197" alt="InlitX%2FGymMane | Trendshift" width="250" height="55"/></a>
   <br/>
-  <a href="https://ko-fi.com/inlitx"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support me on Ko-fi" height="34" /></a>
 </p>
 
 <a href="https://f-droid.org/packages/com.gymmane.app/"><img alt="Get it on F-Droid" src="docs/badges/get-it-on-fdroid.png" height="60" /></a>
@@ -279,7 +282,6 @@ report helps a lot. If you want to buy me a coffee:
 
 <div align="center">
 
-<a href="https://ko-fi.com/inlitx"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support me on Ko-fi" height="38" /></a>
 
 <table align="center">
   <tr>

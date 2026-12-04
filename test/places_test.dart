@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gymmane/app/gymmane_app.dart';
-import 'package:gymmane/catalog/program_templates.dart';
-import 'package:gymmane/l10n/l10n.dart';
-import 'package:gymmane/screens/places_screen.dart';
-import 'package:gymmane/services/local_store.dart';
-import 'package:gymmane/state/fit_state.dart';
-import 'package:gymmane/theme/app_theme.dart';
+import 'package:repforja/app/repforja_app.dart';
+import 'package:repforja/catalog/program_templates.dart';
+import 'package:repforja/l10n/l10n.dart';
+import 'package:repforja/screens/places_screen.dart';
+import 'package:repforja/services/local_store.dart';
+import 'package:repforja/state/fit_state.dart';
+import 'package:repforja/theme/app_theme.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 Widget _host(Widget Function() screen) => MaterialApp(
@@ -217,7 +217,7 @@ void main() {
   testWidgets('the library screen carries the place chips', (tester) async {
     fit.addPlace('Casa', equipment: {'Dumbbell'});
     fit.route = 'exercises';
-    await tester.pumpWidget(const GymManeApp());
+    await tester.pumpWidget(const RepforjaApp());
     await tester.pumpAndSettle();
 
     await tester.tap(find.text(t.filters));

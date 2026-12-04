@@ -1,11 +1,14 @@
 <div align="center">
 
-# GymMane on your own server
+# Repforja on your own server
+
+The prebuilt server downloads and installers below are from upstream GymMane.
+To run the Repforja source, clone https://github.com/AdrianRosa07/Repforja and follow the build instructions below.
 
 The whole app in any browser at home, laid out for a big screen.<br/>
 Your data stays in one folder on your machine. No account, no cloud.
 
-<img src="docs/screenshots/devices.png" alt="GymMane on a computer, a phone and a watch" width="820">
+<img src="docs/screenshots/devices.png" alt="Repforja on a computer, a phone and a watch" width="820">
 
 </div>
 
@@ -13,7 +16,7 @@ Your data stays in one folder on your machine. No account, no cloud.
 
 1. **Install it** on a machine that stays on: a NAS, a home server, a Raspberry Pi or your PC.
 2. **Open the address** it gives you, like `http://192.168.1.20:8080`, from any browser at home.
-3. **Optional:** share data with the GymMane phone app through Syncthing ([how](#phone-app)).
+3. **Optional:** share data with the Repforja phone app through Syncthing ([how](#phone-app)).
 
 The phone app stays exactly as it is, with no internet permission at all.
 
@@ -38,7 +41,7 @@ curl -fsSL https://raw.githubusercontent.com/InlitX/GymMane/main/selfhost/instal
 
 It asks a few questions, each with a default, so you can press Enter all the way: Docker or not,
 the port, a password, who will use it and, with Docker, Syncthing for the phone. Then it prints the
-address and the password. GymMane starts again by itself after a reboot.
+address and the password. Repforja starts again by itself after a reboot.
 
 **Update or remove:** run the same command again.
 
@@ -74,7 +77,7 @@ In the shell of your node (Datacenter › your node › Shell):
 curl -fsSL https://raw.githubusercontent.com/InlitX/GymMane/main/selfhost/proxmox.sh | sh
 ```
 
-It creates a small Debian container called `gymmane` (1 core, 512 MB, 2 GB), installs GymMane in it
+It creates a small Debian container called `gymmane` (1 core, 512 MB, 2 GB), installs Repforja in it
 and prints the address and the password. The container starts with Proxmox, and its backups include
 your data.
 
@@ -106,7 +109,7 @@ curl -fsSL https://raw.githubusercontent.com/InlitX/GymMane/main/selfhost/proxmo
 1. Docker tab › **Add Container** › Template: paste
    `https://raw.githubusercontent.com/InlitX/GymMane/main/selfhost/unraid/gymmane.xml` and press Enter.
 2. Set a password (8 or more characters) and, if you like, the names of the people who will use it.
-3. **Apply**, then open it from the GymMane icon › WebUI.
+3. **Apply**, then open it from the Repforja icon › WebUI.
 
 Your data goes to `/mnt/user/appdata/gymmane`. **Update:** from the Docker tab, like any other app.
 
@@ -165,7 +168,7 @@ Images for `amd64` and `arm64`.
 <details>
 <summary>User ID and running without Docker</summary>
 
-- GymMane runs as user `1000`. If yours is another (`id -u`), add `PUID=<id>` and `PGID=<group id>`
+- Repforja runs as user `1000`. If yours is another (`id -u`), add `PUID=<id>` and `PGID=<group id>`
   to `.env`, and create `gymmane-data` before the first start so it belongs to you.
 - **Without Docker or scripts:** download the archive for your system from the
   [latest release](https://github.com/InlitX/GymMane/releases/latest), unpack it and run
@@ -219,7 +222,7 @@ what the other leaves there.
    `/var/syncthing/GymMane`.
 2. **Phone:** install [Syncthing-Fork](https://f-droid.org/packages/com.github.catfriend1.syncthingandroid/),
    add the server as a device (on the server, Actions › Show ID) and accept the shared folder.
-3. **GymMane on the phone:** Settings › Data & backup › Auto backup, and pick that folder.
+3. **Repforja on the phone:** Settings › Data & backup › Auto backup, and pick that folder.
 
 The server merges each phone backup within 15 seconds; what you log in the browser reaches the phone
 when the app opens, or right away with Auto backup › Sync now.
@@ -257,7 +260,7 @@ An update never touches your data.
 
 | Variable | Default | What it does |
 |---|---|---|
-| `GYMMANE_PASSWORD` | none | Password to open GymMane |
+| `GYMMANE_PASSWORD` | none | Password to open Repforja |
 | `GYMMANE_PEOPLE` | none | Several people, each with their own data |
 | `GYMMANE_PORT` | `8080` | Port |
 | `GYMMANE_KEEP_DAYS` | `30` | Daily copies kept in `<data>/history` |
@@ -268,14 +271,14 @@ An update never touches your data.
 | Installed with | Where | Then |
 |---|---|---|
 | Script, Linux or macOS | `~/gymmane/.env` (`/opt/gymmane/.env` as root) | Run the script and pick Update |
-| Script, Windows | `%LOCALAPPDATA%\GymMane\gymmane.env` | Run the script and pick Update |
+| Script, Windows | `%LOCALAPPDATA%\Repforja\gymmane.env` | Run the script and pick Update |
 | Proxmox | `/opt/gymmane/.env` in the container (`pct enter <id>`) | `systemctl restart gymmane` |
 | Unraid, NAS | The container variables or the compose file | Save and redeploy |
 | Docker Compose | `.env` next to `compose.yaml` | `docker compose up -d` |
 
 ### Password and access from outside
 
-With a password, GymMane asks once per browser and remembers it for a year (Settings › Data &
+With a password, Repforja asks once per browser and remembers it for a year (Settings › Data &
 backup › Sign out forgets it). At home the password travels unencrypted, so to use it from outside,
 go through a VPN like Tailscale or WireGuard, or a reverse proxy with HTTPS (Caddy, Traefik, Nginx
 Proxy Manager). Never open the port to the internet as it is.
@@ -284,7 +287,9 @@ Proxy Manager). Never open the port to the internet as it is.
 <summary>Building it yourself</summary>
 
 ```sh
-docker build -t gymmane .
+git clone https://github.com/AdrianRosa07/Repforja.git
+cd Repforja
+docker build -t repforja .
 ```
 
 Or `flutter build web --wasm --release --no-web-resources-cdn` for the app and

@@ -70,10 +70,9 @@ import '../services/server/server_link.dart';
 import '../widgets/server_card.dart';
 import 'about_screen.dart';
 
-const _kRepoUrl = 'https://github.com/InlitX/GymMane';
+const _kRepoUrl = 'https://github.com/AdrianRosa07/Repforja';
 const _kBugUrl = '$_kRepoUrl/issues/new?labels=bug';
 const _kFeatureUrl = '$_kRepoUrl/issues/new?labels=enhancement';
-const _kKofiUrl = 'https://ko-fi.com/inlitx';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key, this.section});
@@ -871,8 +870,7 @@ class SettingsScreen extends StatelessWidget {
               (PhosphorIconsRegular.bug, t.reportBug, () => _open(context, _kBugUrl)),
               (PhosphorIconsRegular.lightbulb, t.requestFeature, () => _open(context, _kFeatureUrl)),
               (PhosphorIconsRegular.githubLogo, t.starOnGithub, () => _open(context, _kRepoUrl)),
-              (PhosphorIconsRegular.coffee, t.buyCoffee, () => _open(context, _kKofiUrl)),
-          ], hints: [t.supportHintBug, t.supportHintFeature, t.supportHintStar, t.supportHintCoffee]),
+          ], hints: [t.supportHintBug, t.supportHintFeature, t.supportHintStar]),
           const SizedBox(height: 28),
           Center(
             child: ExcludeSemantics(
@@ -1017,7 +1015,6 @@ class SettingsScreen extends StatelessWidget {
         (t.reportBug, PhosphorIconsRegular.bug),
         (t.requestFeature, PhosphorIconsRegular.lightbulb),
         (t.starOnGithub, PhosphorIconsRegular.githubLogo),
-        (t.buyCoffee, PhosphorIconsRegular.coffee),
       ]),
       _Category('about', PhosphorIconsRegular.info, t.aboutGymmane, [(t.aboutGymmane, r)]),
     ];
@@ -1332,7 +1329,7 @@ class SettingsScreen extends StatelessWidget {
     }
     final stamp = DateTime.now().toIso8601String().split('T').first;
     await shareFile('gymmane-workouts-$stamp.csv', utf8Bytes(fit.exportCsv()),
-        mime: 'text/csv', subject: 'GymMane workouts');
+        mime: 'text/csv', subject: 'Repforja workouts');
   }
 
   Future<void> _clearWorkouts(BuildContext context) async {
@@ -1393,7 +1390,7 @@ class SettingsScreen extends StatelessWidget {
         _snack(context, t.backupFailed);
         return;
       }
-      await shareFile('gymmane-backup-$stamp.zip', zip, mime: 'application/zip', subject: 'GymMane backup');
+      await shareFile('gymmane-backup-$stamp.zip', zip, mime: 'application/zip', subject: 'Repforja backup');
     } catch (_) {
       if (context.mounted) _snack(context, t.backupFailed);
     }

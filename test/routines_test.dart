@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gymmane/catalog/program_templates.dart';
-import 'package:gymmane/l10n/l10n.dart';
-import 'package:gymmane/models/workout.dart';
-import 'package:gymmane/services/local_store.dart';
-import 'package:gymmane/services/plan_share.dart';
-import 'package:gymmane/state/fit_state.dart';
+import 'package:repforja/catalog/program_templates.dart';
+import 'package:repforja/l10n/l10n.dart';
+import 'package:repforja/models/workout.dart';
+import 'package:repforja/services/local_store.dart';
+import 'package:repforja/services/plan_share.dart';
+import 'package:repforja/state/fit_state.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {

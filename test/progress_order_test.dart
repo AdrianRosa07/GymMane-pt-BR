@@ -1,13 +1,13 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gymmane/app/gymmane_app.dart';
-import 'package:gymmane/catalog/exercise_catalog.dart';
-import 'package:gymmane/l10n/l10n.dart';
-import 'package:gymmane/models/workout.dart';
-import 'package:gymmane/services/local_store.dart';
-import 'package:gymmane/services/progress_reminder.dart';
-import 'package:gymmane/services/train_reminder.dart';
-import 'package:gymmane/state/fit_state.dart';
+import 'package:repforja/app/repforja_app.dart';
+import 'package:repforja/catalog/exercise_catalog.dart';
+import 'package:repforja/l10n/l10n.dart';
+import 'package:repforja/models/workout.dart';
+import 'package:repforja/services/local_store.dart';
+import 'package:repforja/services/progress_reminder.dart';
+import 'package:repforja/services/train_reminder.dart';
+import 'package:repforja/state/fit_state.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -41,7 +41,7 @@ void main() {
     tester.view.physicalSize = const Size(1170, 12000);
     tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.reset);
-    await tester.pumpWidget(const GymManeApp());
+    await tester.pumpWidget(const RepforjaApp());
   }
 
   Future<double> yOf(WidgetTester tester, String text) async {

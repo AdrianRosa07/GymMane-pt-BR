@@ -1,5 +1,7 @@
 {
   "@@locale": "pt",
+  "repforjaBy": "Repforja por Adrian Rosa",
+  "repforjaBasedOn": "Baseado no GymMane de InlitX",
   "weekSeriesGoal": "{done} de {target} séries na semana",
   "weekSeriesRange": "Faixa de {low} a {high} séries",
   "weekSeriesMargin": "Margem semanal em torno de cada meta",
@@ -1761,7 +1763,7 @@
   "reportShareCsvBoth": "Exportar CSV (treinos e nutrição)",
   "newExerciseHint": "Só o nome é obrigatório. O resto ajuda, mas você pode adicionar depois.",
   "supportThanksTitle": "Obrigado por estar aqui 🤍",
-  "supportThanksBody": "O Repforja é grátis e sempre será, sem anúncios e nada escondido.\n\nSe ele te ajuda a treinar, me pagar um café alegra o meu dia ☕\nE se não der, tudo bem: uma estrela no GitHub também ⭐",
+  "supportThanksBody": "O Repforja é gratuito e sem anúncios. Se o app ajuda você a treinar, deixe uma estrela no GitHub.",
   "recapPull": "Continue puxando para ver seu {month}",
   "recapRelease": "Solte",
   "recapHi": "Olá, {name}",

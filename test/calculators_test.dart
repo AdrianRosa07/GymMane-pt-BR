@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gymmane/catalog/exercise_catalog.dart';
-import 'package:gymmane/state/fit_state.dart';
+import 'package:repforja/catalog/exercise_catalog.dart';
+import 'package:repforja/state/fit_state.dart';
 
 void main() {
   test('every tool in the menu has a screen behind it', () {

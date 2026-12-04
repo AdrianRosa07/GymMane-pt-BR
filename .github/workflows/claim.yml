@@ -8,7 +8,7 @@
 # Nobody is assigned until a maintainer approves the issue. `/approve` works too.
 # Only the event payload and the API are read; no code from the repo is run.
 
-name: Issue commands
+name: Repforja issue commands
 
 on:
   issue_comment:

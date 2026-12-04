@@ -7,14 +7,14 @@ import 'package:archive/archive.dart';
 import 'package:barcode/barcode.dart';
 import 'package:flutter/painting.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gymmane/models/gym_pass.dart';
-import 'package:gymmane/services/backup_zip.dart';
-import 'package:gymmane/services/local_store.dart';
-import 'package:gymmane/services/media_store.dart';
-import 'package:gymmane/services/pass_scan.dart';
-import 'package:gymmane/state/fit_state.dart';
-import 'package:gymmane/widgets/gym_pass_card.dart';
-import 'package:gymmane/widgets/photo_crop.dart';
+import 'package:repforja/models/gym_pass.dart';
+import 'package:repforja/services/backup_zip.dart';
+import 'package:repforja/services/local_store.dart';
+import 'package:repforja/services/media_store.dart';
+import 'package:repforja/services/pass_scan.dart';
+import 'package:repforja/state/fit_state.dart';
+import 'package:repforja/widgets/gym_pass_card.dart';
+import 'package:repforja/widgets/photo_crop.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 Uint8List _qrPixels(String data, int side) {

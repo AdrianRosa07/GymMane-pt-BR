@@ -3,15 +3,15 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gymmane/l10n/l10n.dart';
-import 'package:gymmane/models/nutrition.dart';
-import 'package:gymmane/models/workout.dart';
-import 'package:gymmane/services/local_store.dart';
-import 'package:gymmane/services/plan_pdf.dart';
-import 'package:gymmane/state/fit_state.dart';
-import 'package:gymmane/theme/app_theme.dart';
-import 'package:gymmane/widgets/report_sheet.dart';
-import 'package:gymmane/widgets/ui_kit.dart';
+import 'package:repforja/l10n/l10n.dart';
+import 'package:repforja/models/nutrition.dart';
+import 'package:repforja/models/workout.dart';
+import 'package:repforja/services/local_store.dart';
+import 'package:repforja/services/plan_pdf.dart';
+import 'package:repforja/state/fit_state.dart';
+import 'package:repforja/theme/app_theme.dart';
+import 'package:repforja/widgets/report_sheet.dart';
+import 'package:repforja/widgets/ui_kit.dart';
 // ignore: depend_on_referenced_packages
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
 // ignore: depend_on_referenced_packages

@@ -132,8 +132,8 @@ jobs:
         run: |
           set -euo pipefail
           umask 077
-          printf %s "${KEYSTORE_BASE64:?}" | base64 -d > "$RUNNER_TEMP/gymmane.p12"
-          printf '%s\n' "storeFile=$RUNNER_TEMP/gymmane.p12" "storePassword=${KEYSTORE_PASSWORD:?}" \
+          printf %s "${KEYSTORE_BASE64:?}" | base64 -d > "$RUNNER_TEMP/repforja.p12"
+          printf '%s\n' "storeFile=$RUNNER_TEMP/repforja.p12" "storePassword=${KEYSTORE_PASSWORD:?}" \
             "keyAlias=${KEY_ALIAS:?}" "keyPassword=${KEY_PASSWORD:?}" > "$RUNNER_TEMP/signing.properties"
           echo "GYMMANE_SIGNING_PROPERTIES=$RUNNER_TEMP/signing.properties" >> "$GITHUB_ENV"
 
@@ -143,11 +143,11 @@ jobs:
         run: |
           set -euo pipefail
           flutter build apk --release --no-pub
-          cp build/app/outputs/flutter-apk/app-release.apk "$RUNNER_TEMP/GymMane-pt-BR.apk"
+          cp build/app/outputs/flutter-apk/app-release.apk "$RUNNER_TEMP/Repforja.apk"
           bt=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)
-          "$bt" verify --print-certs "$RUNNER_TEMP/GymMane-pt-BR.apk" > "$RUNNER_TEMP/certificate.txt"
+          "$bt" verify --print-certs "$RUNNER_TEMP/Repforja.apk" > "$RUNNER_TEMP/certificate.txt"
           grep -Fx 'Signer #1 certificate SHA-256 digest: ce0c92dc5cc8b125d62fb127b99222351f3204503bdc90e07a09e195e305b28f' "$RUNNER_TEMP/certificate.txt"
-          "$(dirname "$bt")/aapt" dump badging "$RUNNER_TEMP/GymMane-pt-BR.apk" > "$RUNNER_TEMP/badging.txt"
+          "$(dirname "$bt")/aapt" dump badging "$RUNNER_TEMP/Repforja.apk" > "$RUNNER_TEMP/badging.txt"
           grep -F "package: name='io.github.adrianrosa07.gymmane.ptbr' versionCode='$VERSION_CODE'" "$RUNNER_TEMP/badging.txt"
 
       - name: Publish verified APK on GitHub
@@ -162,5 +162,5 @@ jobs:
           else
             gh release create "$TAG" --draft --target "$GITHUB_SHA" --title "Repforja $VERSION" --generate-notes
           fi
-          gh release upload "$TAG" "$RUNNER_TEMP/GymMane-pt-BR.apk" --clobber
+          gh release upload "$TAG" "$RUNNER_TEMP/Repforja.apk" --clobber
           gh release edit "$TAG" --draft=false --latest

@@ -75,7 +75,7 @@ tasks.matching { it.name == "preReleaseBuild" }.configureEach {
         val fingerprint = MessageDigest.getInstance("SHA-256").digest(certificate.encoded)
             .joinToString("") { "%02x".format(it) }
         check(fingerprint == "ce0c92dc5cc8b125d62fb127b99222351f3204503bdc90e07a09e195e305b28f") {
-            "Release builds must use the GymMane PT-BR production certificate."
+            "Release builds must use the Repforja production certificate."
         }
     }
 }
