@@ -1,15 +1,19 @@
 import 'dart:convert';
 import 'dart:io';
-import 'dart:typed_data';
 
 import 'package:barcode/barcode.dart';
-
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:repforja/l10n/l10n.dart';
 import 'package:repforja/models/nutrition.dart';
 import 'package:repforja/screens/nutrition/food_barcode_camera.dart';
+import 'package:repforja/screens/nutrition_screen.dart';
 import 'package:repforja/services/food_barcode.dart';
 import 'package:repforja/services/local_store.dart';
 import 'package:repforja/state/fit_state.dart';
+import 'package:repforja/theme/app_theme.dart';
+import 'package:repforja/widgets/ui_kit.dart' show PrimaryButton;
 import 'package:shared_preferences/shared_preferences.dart';
 
 const _code = '7891000100103';
@@ -36,6 +40,46 @@ const _label = '''
 }
 ''';
 
+Future<void> _openScanner(WidgetTester tester, FoodBarcodeLookup lookup) async {
+  await tester.binding.setSurfaceSize(const Size(420, 900));
+  addTearDown(() => tester.binding.setSurfaceSize(null));
+  const channel = MethodChannel('plugins.flutter.io/camera');
+  final messenger = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+  messenger.setMockMethodCallHandler(channel, (call) async {
+    expect(call.method, 'availableCameras');
+    return <Map<String, Object>>[];
+  });
+  addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+  late BuildContext context;
+  await tester.pumpWidget(
+    MaterialApp(
+      theme: AppTheme.light,
+      home: Builder(
+        builder: (ctx) {
+          context = ctx;
+          return const Scaffold();
+        },
+      ),
+    ),
+  );
+  showFoodEditor(context, startBarcode: true, barcodeLookup: lookup);
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 450));
+  await tester.pump();
+  await tester.pumpAndSettle();
+  expect(find.byType(FoodBarcodeCamera), findsOneWidget);
+  await tester.tap(find.text(t.scanTypeBarcode));
+  await tester.pumpAndSettle();
+}
+
+Future<void> _saveScannedFood(WidgetTester tester) async {
+  final save = find.byWidgetPredicate((widget) => widget is PrimaryButton && widget.label == t.save);
+  await tester.ensureVisible(save);
+  await tester.pumpAndSettle();
+  await tester.tap(save);
+  await tester.pumpAndSettle();
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -53,6 +97,112 @@ void main() {
     }
     final frame = (bytes: bytes, width: width, height: height, stride: stride, bgra: false);
     expect(decodeFoodBarcodeFrame(frame), _code);
+
+    const rotatedStride = height * 4 + 8;
+    final bgra = Uint8List(rotatedStride * width)..fillRange(0, rotatedStride * width, 255);
+    for (var y = 0; y < height; y++) {
+      for (var x = 0; x < width; x++) {
+        final pixel = x * rotatedStride + (height - 1 - y) * 4;
+        bgra.fillRange(pixel, pixel + 3, bytes[y * stride + x]);
+      }
+    }
+    expect(
+      decodeFoodBarcodeFrame((bytes: bgra, width: height, height: width, stride: rotatedStride, bgra: true)),
+      _code,
+    );
+  });
+
+  group('internal barcode workflow', () {
+    setUp(() async {
+      SharedPreferences.setMockInitialValues({});
+      await Store.instance.init();
+      fit.resetAllData();
+      fit.setLanguage('pt');
+      fit.setUnits('kg');
+    });
+
+    tearDown(() => setAppLanguage('en'));
+
+    testWidgets('typed barcode uses the product lookup after consent and saves reviewed values', (
+      tester,
+    ) async {
+      var requests = 0;
+      final lookup = FoodBarcodeLookup(
+        fetch: (uri) async {
+          requests++;
+          expect(uri.path, '/api/v2/product/$_code.json');
+          return jsonDecode(_label);
+        },
+      );
+      await _openScanner(tester, lookup);
+      final field = find.byType(TextField);
+      await tester.enterText(field, '123');
+      await tester.tap(find.text(t.continueBtn));
+      await tester.pumpAndSettle();
+      expect(find.text(t.scanInvalid), findsOneWidget);
+      await tester.enterText(field, _code);
+      await tester.tap(find.text(t.continueBtn));
+      await tester.pumpAndSettle();
+
+      expect(requests, 0);
+      expect(fit.foodByBarcode(_code), isNull);
+      await tester.tap(find.text(t.scanSearchOnline).last);
+      await tester.pumpAndSettle();
+      expect(requests, 1);
+      expect(find.text('Bebida de aveia'), findsOneWidget);
+      expect(fit.foodByBarcode(_code), isNull);
+      await _saveScannedFood(tester);
+
+      final food = fit.foodByBarcode(_code)!;
+      expect(food.grams, 200);
+      expect(food.liquid, isTrue);
+      expect(food.macros.kcal, 96);
+      expect(food.macros.sodium, 120);
+    });
+
+    testWidgets('typing a saved barcode reuses that food without opening an online lookup', (tester) async {
+      final saved = fit.saveFood(name: 'Produto salvo', barcode: _code, grams: 80);
+      await _openScanner(tester, FoodBarcodeLookup(fetch: (_) async => fail('unexpected network request')));
+      await tester.enterText(find.byType(TextField), _code);
+      await tester.tap(find.text(t.continueBtn));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Produto salvo'), findsOneWidget);
+      expect(find.text(t.scanSearchOnline), findsNothing);
+      await _saveScannedFood(tester);
+      expect(fit.foods.single.id, saved.id);
+    });
+
+    testWidgets('an unavailable product keeps its code in the editor and can be retried', (tester) async {
+      var requests = 0;
+      await _openScanner(
+        tester,
+        FoodBarcodeLookup(
+          fetch: (_) async {
+            requests++;
+            return {'status': 0};
+          },
+        ),
+      );
+      await tester.enterText(find.byType(TextField), _code);
+      await tester.tap(find.text(t.continueBtn));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(t.scanSearchOnline).last);
+      await tester.pumpAndSettle();
+      expect(requests, 2);
+      expect(find.text(_code), findsOneWidget);
+
+      final retry = find.text(t.scanSearchOnline);
+      await tester.ensureVisible(retry);
+      await tester.pumpAndSettle();
+      await tester.tap(retry);
+      await tester.pumpAndSettle();
+      expect(requests, 2);
+      await tester.tap(find.text(t.cancel).last);
+      await tester.pumpAndSettle();
+      expect(requests, 2);
+      expect(find.text(_code), findsOneWidget);
+    });
   });
 
   test('a confirmed lookup stops before fallback if the editor leaves the foreground', () async {

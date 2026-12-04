@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:camera/camera.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:zxing_lib/common.dart';
 import 'package:zxing_lib/oned.dart';
 import 'package:zxing_lib/zxing.dart';
@@ -14,7 +15,9 @@ bool get foodBarcodeCameraSupported =>
     !kIsWeb && const {TargetPlatform.android, TargetPlatform.iOS}.contains(defaultTargetPlatform);
 
 class FoodBarcodeCamera extends StatefulWidget {
-  const FoodBarcodeCamera({super.key});
+  const FoodBarcodeCamera({super.key, this.initialCode = ''});
+
+  final String initialCode;
 
   @override
   State<FoodBarcodeCamera> createState() => _FoodBarcodeCameraState();
@@ -26,6 +29,9 @@ class _FoodBarcodeCameraState extends State<FoodBarcodeCamera> with WidgetsBindi
   bool _opening = false;
   bool _decoding = false;
   bool _done = false;
+  bool _typing = false;
+  bool _invalidCode = false;
+  late final _manualCode = TextEditingController(text: widget.initialCode);
   Future<void>? _closing;
   final _decodeInterval = Stopwatch()..start();
 
@@ -37,13 +43,13 @@ class _FoodBarcodeCameraState extends State<FoodBarcodeCamera> with WidgetsBindi
   }
 
   Future<void> _open() async {
-    if (_opening || _controller != null || _done || _failed) return;
+    if (_opening || _controller != null || _done || _failed || _typing) return;
     _opening = true;
     try {
       await _closing;
-      if (!mounted) return;
+      if (!mounted || _typing) return;
       final cameras = await availableCameras();
-      if (!mounted) return;
+      if (!mounted || _typing) return;
       if (cameras.isEmpty) {
         setState(() => _failed = true);
         return;
@@ -63,11 +69,19 @@ class _FoodBarcodeCameraState extends State<FoodBarcodeCamera> with WidgetsBindi
       await controller.startImageStream(_onFrame);
       if (mounted && controller == _controller) setState(() {});
     } on CameraException {
-      unawaited(_close());
-      if (mounted) setState(() => _failed = true);
+      _cameraFailed();
+    } on MissingPluginException {
+      _cameraFailed();
+    } on PlatformException {
+      _cameraFailed();
     } finally {
       _opening = false;
     }
+  }
+
+  void _cameraFailed() {
+    unawaited(_close());
+    if (mounted && !_typing) setState(() => _failed = true);
   }
 
   Future<void> _close() async {
@@ -97,7 +111,12 @@ class _FoodBarcodeCameraState extends State<FoodBarcodeCamera> with WidgetsBindi
   }
 
   Future<void> _onFrame(CameraImage image) async {
-    if (!mounted || _done || _decoding || _decodeInterval.elapsedMilliseconds < 250 || image.planes.isEmpty) {
+    if (!mounted ||
+        _done ||
+        _typing ||
+        _decoding ||
+        _decodeInterval.elapsedMilliseconds < 250 ||
+        image.planes.isEmpty) {
       return;
     }
     _decoding = true;
@@ -113,14 +132,28 @@ class _FoodBarcodeCameraState extends State<FoodBarcodeCamera> with WidgetsBindi
     );
     try {
       final code = await compute(decodeFoodBarcodeFrame, frame);
-      if (code == null || !mounted || _done || controller != _controller) return;
+      if (code == null || !mounted || _done || _typing || controller != _controller) return;
       _finish(code);
     } finally {
       _decoding = false;
     }
   }
 
-  void _finish(String? value) {
+  void _enterManualCode() {
+    setState(() => _typing = true);
+    unawaited(_close());
+  }
+
+  void _submitManualCode() {
+    final code = normalizeFoodBarcode(_manualCode.text);
+    if (code == null) {
+      setState(() => _invalidCode = true);
+      return;
+    }
+    _finish(code);
+  }
+
+  void _finish(String value) {
     if (_done || ModalRoute.of(context)?.isCurrent != true) return;
     _done = true;
     Navigator.of(context).pop(value);
@@ -130,6 +163,7 @@ class _FoodBarcodeCameraState extends State<FoodBarcodeCamera> with WidgetsBindi
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     unawaited(_close());
+    _manualCode.dispose();
     super.dispose();
   }
 
@@ -137,34 +171,60 @@ class _FoodBarcodeCameraState extends State<FoodBarcodeCamera> with WidgetsBindi
   Widget build(BuildContext context) {
     final camera = _controller;
     return Scaffold(
-      appBar: AppBar(title: Text(t.scanRow)),
+      appBar: AppBar(title: Text(_typing ? t.scanTypeBarcode : t.scanRow)),
       body: SafeArea(
-        child: Column(
-          children: [
-            Expanded(
-              child: Center(
-                child: _failed
-                    ? Padding(
-                        padding: const EdgeInsets.all(24),
-                        child: Text(t.scanCameraUnavailable, textAlign: TextAlign.center),
-                      )
-                    : camera?.value.isInitialized == true
-                    ? CameraPreview(camera!)
-                    : const CircularProgressIndicator(),
+        child: _typing
+            ? _manualForm()
+            : Column(
+                children: [
+                  Expanded(
+                    child: Center(
+                      child: _failed
+                          ? Padding(
+                              padding: const EdgeInsets.all(24),
+                              child: Text(t.scanCameraUnavailable, textAlign: TextAlign.center),
+                            )
+                          : camera?.value.isInitialized == true
+                          ? CameraPreview(camera!)
+                          : const CircularProgressIndicator(),
+                    ),
+                  ),
+                  if (!_failed)
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(24, 16, 24, 8),
+                      child: Text(t.scanCameraHint, textAlign: TextAlign.center),
+                    ),
+                  TextButton(onPressed: _enterManualCode, child: Text(t.scanTypeBarcode)),
+                  const SizedBox(height: 12),
+                ],
               ),
-            ),
-            if (!_failed)
-              Padding(
-                padding: const EdgeInsets.fromLTRB(24, 16, 24, 8),
-                child: Text(t.scanCameraHint, textAlign: TextAlign.center),
-              ),
-            TextButton(onPressed: () => _finish(''), child: Text(t.scanTypeBarcode)),
-            const SizedBox(height: 12),
-          ],
-        ),
       ),
     );
   }
+
+  Widget _manualForm() => ListView(
+    padding: const EdgeInsets.all(24),
+    children: [
+      TextField(
+        controller: _manualCode,
+        autofocus: true,
+        keyboardType: TextInputType.number,
+        inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+        textInputAction: TextInputAction.done,
+        onSubmitted: (_) => _submitManualCode(),
+        onChanged: (_) {
+          if (_invalidCode) setState(() => _invalidCode = false);
+        },
+        decoration: InputDecoration(
+          labelText: t.scanBarcodeLabel,
+          errorText: _invalidCode ? t.scanInvalid : null,
+          border: const OutlineInputBorder(),
+        ),
+      ),
+      const SizedBox(height: 16),
+      FilledButton(onPressed: _submitManualCode, child: Text(t.continueBtn)),
+    ],
+  );
 }
 
 typedef FoodBarcodeFrame = ({Uint8List bytes, int width, int height, int stride, bool bgra});

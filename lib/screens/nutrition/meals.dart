@@ -1,5 +1,20 @@
 part of '../nutrition_screen.dart';
 
+class _ScanProductAction extends StatelessWidget {
+  const _ScanProductAction({required this.size, required this.onTap});
+
+  final double size;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => RoundAction(
+    label: t.scanRow,
+    size: size,
+    onTap: onTap,
+    child: Icon(PhosphorIconsRegular.barcode, size: 22, color: context.gc.text),
+  );
+}
+
 class _SearchBar extends StatelessWidget {
   const _SearchBar();
 
@@ -32,6 +47,13 @@ class _SearchBar extends StatelessWidget {
           ),
         ),
       ),
+      if (foodBarcodeCameraSupported) ...[
+        const SizedBox(width: 10),
+        _ScanProductAction(
+          size: 52,
+          onTap: () => showFoodEditor(context, meal: fit.defaultMeal, startBarcode: true),
+        ),
+      ],
       const SizedBox(width: 10),
       RoundAction(
         label: t.newFood,

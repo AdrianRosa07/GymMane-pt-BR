@@ -92,6 +92,12 @@ class _AddFoodSheetState extends State<_AddFoodSheet> {
     if (f != null && mounted) await _open(f);
   }
 
+  Future<void> _scanProduct() async {
+    _focus.unfocus();
+    final food = await showFoodEditor(context, startBarcode: true);
+    if (food != null && mounted) await _open(food);
+  }
+
   Future<void> _info(FoodItem f) async {
     await FoodSticker.warm(context, f.photo);
     if (!mounted) return;
@@ -357,6 +363,10 @@ class _AddFoodSheetState extends State<_AddFoodSheet> {
             onChanged: (_) => setState(() {}),
           ),
         ),
+        if (foodBarcodeCameraSupported) ...[
+          const SizedBox(width: 8),
+          _ScanProductAction(size: 48, onTap: _scanProduct),
+        ],
         const SizedBox(width: 8),
         RoundAction(
           label: t.newFood,
@@ -1762,12 +1772,19 @@ class _QuickAddSheetState extends State<_QuickAddSheet> {
 }
 
 class _TextInput extends StatelessWidget {
-  const _TextInput({required this.controller, required this.hint, this.label, this.numeric = false});
+  const _TextInput({
+    required this.controller,
+    required this.hint,
+    this.label,
+    this.numeric = false,
+    this.readOnly = false,
+  });
 
   final TextEditingController controller;
   final String hint;
   final String? label;
   final bool numeric;
+  final bool readOnly;
 
   @override
   Widget build(BuildContext context) {
@@ -1782,6 +1799,7 @@ class _TextInput extends StatelessWidget {
           controller: controller,
           textCapitalization: numeric ? TextCapitalization.none : TextCapitalization.sentences,
           keyboardType: numeric ? TextInputType.number : null,
+          readOnly: readOnly,
           inputFormatters: numeric ? [FilteringTextInputFormatter.digitsOnly] : null,
           style: AppTheme.f(15.5, weight: FontWeight.w700, color: gc.text),
           cursorColor: gc.accent,
@@ -1807,9 +1825,21 @@ Future<FoodItem?> showFoodEditor(
   String name = '',
   AiFoodPick? pick,
   bool sharedLabel = false,
+  bool startBarcode = false,
+  FoodBarcodeLookup? barcodeLookup,
 }) =>
     _sheet<FoodItem?>(
-        context, (_) => _FoodEditor(food: food, from: from, meal: meal, asShake: asShake, name: name, pick: pick, sharedLabel: sharedLabel));
+        context, (_) => _FoodEditor(
+          food: food,
+          from: from,
+          meal: meal,
+          asShake: asShake,
+          name: name,
+          pick: pick,
+          sharedLabel: sharedLabel,
+          startBarcode: startBarcode,
+          barcodeLookup: barcodeLookup,
+        ));
 
 class _PhotoChoice extends StatelessWidget {
   const _PhotoChoice({
@@ -1860,7 +1890,17 @@ class _PhotoChoice extends StatelessWidget {
 }
 
 class _FoodEditor extends StatefulWidget {
-  const _FoodEditor({this.food, this.from, this.meal, this.asShake = false, this.name = '', this.pick, this.sharedLabel = false});
+  const _FoodEditor({
+    this.food,
+    this.from,
+    this.meal,
+    this.asShake = false,
+    this.name = '',
+    this.pick,
+    this.sharedLabel = false,
+    this.startBarcode = false,
+    this.barcodeLookup,
+  });
 
   final FoodItem? food;
   final FoodItem? from;
@@ -1869,6 +1909,8 @@ class _FoodEditor extends StatefulWidget {
   final String name;
   final AiFoodPick? pick;
   final bool sharedLabel;
+  final bool startBarcode;
+  final FoodBarcodeLookup? barcodeLookup;
 
   @override
   State<_FoodEditor> createState() => _FoodEditorState();
@@ -1997,6 +2039,7 @@ class _FoodEditorState extends State<_FoodEditor> with _StickerDrafts {
   late final _barcode = TextEditingController(text: _base?.barcode ?? '');
   late bool _openFoodFacts = _base?.openFoodFacts ?? false;
   bool _showBarcode = false;
+  bool _barcodeResolved = false;
   bool _scanning = false;
   late final _name = TextEditingController(text: _base?.name ?? widget.name.trim());
   late final _serving = TextEditingController(text: _base?.serving ?? '');
@@ -2043,6 +2086,11 @@ class _FoodEditorState extends State<_FoodEditor> with _StickerDrafts {
     super.initState();
     final pick = widget.pick;
     if (pick != null) _take(pick);
+    if (widget.startBarcode) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) unawaited(_scan(closeOnCancel: true));
+      });
+    }
   }
 
   @override
@@ -2106,22 +2154,32 @@ class _FoodEditorState extends State<_FoodEditor> with _StickerDrafts {
     if (meal != null) showLogFoodSheet(context, saved, meal);
   }
 
-  Future<void> _scan() async {
+  Future<void> _scan({bool closeOnCancel = false, bool typed = false}) async {
     if (_scanning || _working) return;
     HapticFeedback.selectionClick();
     setState(() => _scanning = true);
     try {
-      final raw = await Navigator.of(context).push<String>(
-        MaterialPageRoute(builder: (_) => const FoodBarcodeCamera()),
-      );
-      if (!mounted || raw == null) return;
-      if (raw.isEmpty) {
-        setState(() => _showBarcode = true);
+      final raw = typed
+          ? _barcode.text
+          : await Navigator.of(context).push<String>(
+              MaterialPageRoute(builder: (_) => FoodBarcodeCamera(initialCode: _barcode.text)),
+            );
+      if (!mounted) return;
+      if (raw == null) {
+        if (closeOnCancel && ModalRoute.of(context)?.isCurrent == true) Navigator.of(context).pop();
         return;
       }
       final barcode = normalizeFoodBarcode(raw);
-      if (barcode == null) return;
-      final result = await FoodBarcodeLookup().lookup(
+      if (barcode == null) {
+        showNotchToast(context, t.scanInvalid);
+        return;
+      }
+      FocusManager.instance.primaryFocus?.unfocus();
+      setState(() {
+        _showBarcode = true;
+        _barcode.text = barcode;
+      });
+      final result = await (widget.barcodeLookup ?? FoodBarcodeLookup()).lookup(
         barcode,
         saved: fit.foodByBarcode(barcode),
         active: () {
@@ -2138,8 +2196,7 @@ class _FoodEditorState extends State<_FoodEditor> with _StickerDrafts {
       );
       if (!mounted) return;
       setState(() {
-        _showBarcode = true;
-        _barcode.text = barcode;
+        _barcodeResolved = result.saved != null || result.pick != null;
         final food = result.saved;
         if (food != null) {
           _dropDrafts();
@@ -2393,7 +2450,11 @@ class _FoodEditorState extends State<_FoodEditor> with _StickerDrafts {
           : widget.from != null
               ? t.editValues
               : t.newFood,
-          subtitle: widget.sharedLabel ? t.reviewSharedLabel : (widget.from != null ? t.editLibraryHint : null)),
+          subtitle: _scanning && _showBarcode
+              ? t.scanLookingUp
+              : (widget.sharedLabel || _barcodeResolved)
+                  ? t.reviewSharedLabel
+                  : (widget.from != null ? t.editLibraryHint : null)),
       const SizedBox(height: 16),
       if (widget.food == null && widget.from == null) ...[
         _FoodRow(
@@ -2408,7 +2469,7 @@ class _FoodEditorState extends State<_FoodEditor> with _StickerDrafts {
           badge: BetaTag(t.sectionBeta, small: true),
           onTap: _fromAi,
         ),
-        if (foodBarcodeCameraSupported && !_showBarcode) ...[
+        if (foodBarcodeCameraSupported && !_barcodeResolved && !_showBarcode) ...[
           const SizedBox(height: 8),
           _FoodRow(
             leading: Container(
@@ -2466,7 +2527,21 @@ class _FoodEditorState extends State<_FoodEditor> with _StickerDrafts {
       _TextInput(controller: _name, hint: t.foodNameHint, label: t.nameLabel),
       if (_showBarcode || _barcode.text.isNotEmpty) ...[
         const SizedBox(height: 8),
-        _TextInput(controller: _barcode, hint: t.scanTypeBarcode, label: t.scanBarcodeLabel, numeric: true),
+        _TextInput(
+          controller: _barcode,
+          hint: t.scanTypeBarcode,
+          label: t.scanBarcodeLabel,
+          numeric: true,
+          readOnly: _scanning || _barcodeResolved,
+        ),
+        if (_showBarcode && !_barcodeResolved)
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TextButton(
+              onPressed: _scanning ? null : () => _scan(typed: true),
+              child: Text(_scanning ? t.scanLookingUp : t.scanSearchOnline),
+            ),
+          ),
         if (_openFoodFacts)
           Align(
             alignment: AlignmentDirectional.centerStart,
