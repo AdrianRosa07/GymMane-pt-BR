@@ -410,7 +410,7 @@ class _ExercisePickerSheetState extends State<_ExercisePickerSheet> {
   List<Exercise> get _results {
     final all = fit.allExercises;
     if (_q.text.trim().isEmpty) return all.take(40).toList();
-    return all.where(exerciseSearch(_q.text)).take(60).toList();
+    return exerciseSearchResults(all, _q.text).take(60).toList();
   }
 
   @override

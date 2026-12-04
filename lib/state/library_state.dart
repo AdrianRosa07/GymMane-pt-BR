@@ -194,13 +194,16 @@ mixin LibraryState on FitCore {
     final zone = kBodyZones[exZoneFilter];
     if (zone != null) {
       final inside = _groupedByMuscle(list.where((ex) => zone.contains(ex.primary)).toList());
-      return [...inside, ..._groupedByMuscle(list.where((ex) => !zone.contains(ex.primary)).toList())];
+      return orderMuscleSearchResults(
+        [...inside, ..._groupedByMuscle(list.where((ex) => !zone.contains(ex.primary)).toList())],
+        query,
+      ).toList();
     }
     final muscle = exMuscleFilter;
-    if (muscle == null) return _groupedByMuscle(list);
+    if (muscle == null) return orderMuscleSearchResults(_groupedByMuscle(list), query).toList();
     final primary = list.where((ex) => ex.primary == muscle);
     final secondary = _groupedByMuscle(list.where((ex) => ex.primary != muscle).toList());
-    return [...primary, ...secondary];
+    return orderMuscleSearchResults([...primary, ...secondary], query).toList();
   }
 
   List<Exercise> _groupedByMuscle(List<Exercise> list) {

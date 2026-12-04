@@ -467,7 +467,7 @@ class _ExercisePickState extends State<_ExercisePick> {
 
   List<Exercise> get _results {
     final all = fit.allExercises;
-    if (_q.text.trim().isNotEmpty) return all.where(exerciseSearch(_q.text)).take(60).toList();
+    if (_q.text.trim().isNotEmpty) return exerciseSearchResults(all, _q.text).take(60).toList();
     final timed = [for (final e in all) if (fit.modeOf(e.id) == 'time') e];
     final rest = [for (final e in all) if (fit.modeOf(e.id) != 'time') e];
     return [...timed, ...rest].take(60).toList();

@@ -42,17 +42,17 @@ void main() {
       fit.setLanguage('pt');
     });
 
-    test('busca na biblioteca por músculo, apelidos e nomes de academia', () {
-      final lead = {
-        'posterior': 'C5jncD2',
-        'isquio': 'standing-single-leg-curl',
-        'isquiotibiais': 'wQ2c4XD',
-        'flexora': 'cable-standing-leg-curl',
-        'stiff': 'dumbbell-stiff-leg-deadlift',
-      };
-      for (final MapEntry(key: query, value: id) in lead.entries) {
-        final hits = kExercises.where(exerciseSearch(query)).map((exercise) => exercise.id);
-        expect(hits, contains(id), reason: query);
+    test('buscas pelo posterior mostram os exercícios de força antes dos alongamentos', () {
+      for (final query in ['posterior', 'posterior de coxa', 'isquio', 'isquiotibiais', 'femoral', 'flexora', 'stiff']) {
+        final results = fit.exercisesMatching(query);
+        expect(results, isNotEmpty, reason: query);
+        expect(results.every((exercise) => exercise.primary == 'hamstrings'), isTrue, reason: query);
+        final kinds = results.map(fit.kindOf).toList();
+        expect(kinds.first, isNot('stretch'), reason: query);
+        expect(kinds.last, 'stretch', reason: query);
+        final firstStretch = kinds.indexOf('stretch');
+        expect(kinds.skip(firstStretch), everyElement('stretch'), reason: query);
+        expect(fit.trainSearchResults(query).map((e) => e.id), results.map((e) => e.id), reason: query);
       }
       expect(fit.matchExerciseByName('Stiff com barra')?.id, 'barbell-stiff-leg-deadlift');
       expect(fit.matchExerciseByName('Extensão de quadril na polia')?.id, 'Kpajagk');

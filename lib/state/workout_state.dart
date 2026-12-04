@@ -120,7 +120,7 @@ mixin WorkoutState on FitCore, SettingsState, LibraryState, PlacesState, StatsSt
 
   List<Exercise> trainSearchResults(String query) {
     if (query.trim().isEmpty) return const [];
-    return allExercises.where((e) => !isArchived(e.id)).where(exerciseSearch(query)).take(40).toList();
+    return exerciseSearchResults(allExercises.where((e) => !isArchived(e.id)), query).take(40).toList();
   }
 
   static const _pickTarget = 6;

@@ -1861,7 +1861,7 @@ class _MergeTargetSheetState extends State<_MergeTargetSheet> {
   Widget build(BuildContext context) {
     final gc = context.gc;
     final all = fit.mergeTargets(widget.from.id);
-    final results = _q.text.trim().isEmpty ? all.take(40).toList() : all.where(exerciseSearch(_q.text)).take(60).toList();
+    final results = _q.text.trim().isEmpty ? all.take(40).toList() : exerciseSearchResults(all, _q.text).take(60).toList();
 
     return Padding(
       padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),

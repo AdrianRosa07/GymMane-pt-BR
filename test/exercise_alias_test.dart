@@ -107,6 +107,18 @@ void main() {
         'Dumbbell Standing Overhead Press');
   });
 
+  test('posterior de coxa aliases select only the primary muscle', () {
+    final expected = kExercises.where((e) => e.primary == 'hamstrings').map((e) => e.id);
+    for (final query in ['posterior', 'posterior de coxa', 'isquio', 'isquiotibiais', 'femoral', 'flexora', 'stiff']) {
+      expect(_search(query).map((e) => e.id), expected, reason: query);
+    }
+  });
+
+  test('specific phrases still narrow the result to the named exercise', () {
+    expect(_search('stiff com barra').map((e) => e.id), ['barbell-stiff-leg-deadlift']);
+    expect(_search('flexora na polia').map((e) => e.id), ['cable-standing-leg-curl']);
+  });
+
   test('an empty search keeps the whole catalog', () {
     expect(_search('   ').length, kExercises.length);
   });

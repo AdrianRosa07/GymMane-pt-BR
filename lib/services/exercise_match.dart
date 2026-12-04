@@ -1,5 +1,5 @@
 import '../catalog/exercise_aliases.dart';
-import '../catalog/exercise_catalog.dart' show kFilterMuscles;
+import '../catalog/exercise_catalog.dart' show kFilterMuscles, kStretchIds;
 import '../models/exercise.dart';
 
 const _stop = {'the', 'a', 'an', 'with', 'on', 'to', 'and', 'or', 'in', 'for', 'v', 'var'};
@@ -76,19 +76,32 @@ final Map<String, String> _aliasIndex = {
     for (final alias in entry.value) sortedKey(alias): entry.key,
 };
 
+const _muscleSearchAliases = {
+  'hamstrings': {'posterior', 'posterior de coxa', 'isquio', 'isquiotibiais', 'femoral', 'flexora', 'stiff'},
+};
+
+Set<String> _aliasMuscles(String key) => {
+  for (final entry in _muscleSearchAliases.entries)
+    if (entry.value.contains(key)) entry.key,
+};
+
+Set<String> _labelMuscles(String key) => {
+  for (final muscle in kFilterMuscles)
+    if (key.length > 2 && (_fold(muscleLabel(muscle)).startsWith(key) || _fold(muscle).startsWith(key)))
+      muscle,
+};
+
 typedef ExerciseFilter = bool Function(Exercise);
 
 ExerciseFilter exerciseSearch(String query) {
   final plain = query.trim().toLowerCase();
   if (plain.isEmpty) return (_) => true;
   final key = searchKey(query);
+  final aliases = _aliasMuscles(key);
+  if (aliases.isNotEmpty) return (exercise) => aliases.contains(exercise.primary);
+
   final words = [for (final w in key.split(' ')) if (w.isNotEmpty) _stem(w)];
-  final folded = _fold(query);
-  final muscles = {
-    if (folded.length > 2 && 'isquiotibiais'.startsWith(folded)) 'hamstrings',
-    for (final m in kFilterMuscles)
-      if (folded.length > 2 && (_fold(muscleLabel(m)).startsWith(folded) || _fold(m).startsWith(folded))) m,
-  };
+  final muscles = _labelMuscles(key);
 
   return (e) {
     if (muscles.contains(e.primary)) return true;
@@ -102,6 +115,23 @@ ExerciseFilter exerciseSearch(String query) {
     if (words.isEmpty) return false;
     return _hasWords(words, e.name) || _hasWords(words, label) || e.aliases.any((a) => _hasWords(words, a));
   };
+}
+
+Iterable<Exercise> exerciseSearchResults(Iterable<Exercise> exercises, String query) =>
+    orderMuscleSearchResults(exercises.where(exerciseSearch(query)), query);
+
+Iterable<Exercise> orderMuscleSearchResults(Iterable<Exercise> results, String query) {
+  final key = searchKey(query);
+  if (_aliasMuscles(key).isEmpty && _labelMuscles(key).isEmpty) return results;
+
+  // Keep catalogue order within each group.
+  final training = <Exercise>[];
+  final stretches = <Exercise>[];
+  for (final exercise in results) {
+    final stretch = exercise.kind == 'stretch' || (exercise.kind.isEmpty && kStretchIds.contains(exercise.id));
+    (stretch ? stretches : training).add(exercise);
+  }
+  return [...training, ...stretches];
 }
 
 bool _sameEquipment(Set<String> q, Set<String> c) {
