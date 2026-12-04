@@ -121,7 +121,7 @@ class _FoodBarcodeCameraState extends State<FoodBarcodeCamera> with WidgetsBindi
   }
 
   void _finish(String? value) {
-    if (_done) return;
+    if (_done || ModalRoute.of(context)?.isCurrent != true) return;
     _done = true;
     Navigator.of(context).pop(value);
   }
