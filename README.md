@@ -1,10 +1,12 @@
 # Repforja
 
-Diário de treinos e nutrição em português do Brasil, baseado no [GymMane de InlitX](https://github.com/InlitX/GymMane).
-Repforja é o novo nome da edição GymMane PT-BR a partir da versão 2.5.6.
-Esta versão foi modificada em 29 de novembro de 2026. Ela abre em português do Brasil
-e inclui pratos como arroz com feijão, tapioca com queijo minas e cuscuz de milho,
+<img src="assets/img/repforja-icon.png" alt="Ícone do Repforja" width="112" height="112">
+
+Diário de treinos e nutrição em português do Brasil, com registro offline.
+Inclui pratos como arroz com feijão, tapioca com queijo minas e cuscuz de milho,
 com registro em medidas caseiras.
+
+A edição brasileira é mantida por [AdrianRosa07](https://github.com/AdrianRosa07).
 
 Durante um treino, abra **Trocar exercício → Exercícios equivalentes** para ver opções com o mesmo movimento e músculo principal, de acordo com o equipamento do local. As séries já concluídas continuam no histórico. A ficha de cada exercício também mostra equivalentes quando há opções.
 
@@ -18,15 +20,15 @@ Para migrar seus dados, abra **Configurações → Dados e cópia de segurança 
 
 ## Instalar no Android
 
-1. No celular, abra a página de [download do APK](https://github.com/AdrianRosa07/GymMane-pt-BR/releases/latest/download/GymMane-pt-BR.apk).
+1. No celular, abra a página de [download do APK](https://github.com/AdrianRosa07/Repforja/releases/latest/download/GymMane-pt-BR.apk).
 2. Abra o arquivo baixado. Se o Android pedir, autorize a instalação pelo app que abriu o arquivo.
 3. Abra o Repforja. O app requer Android 7.0 ou superior.
 
 ### Receber atualizações pelo GitHub no celular
 
 1. Instale o [Obtainium para Android](https://obtainium.imranr.dev/).
-2. No celular, abra [Adicionar Repforja ao Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22io.github.adrianrosa07.gymmane.ptbr%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FAdrianRosa07%2FGymMane-pt-BR%22%2C%22author%22%3A%22AdrianRosa07%22%2C%22name%22%3A%22Repforja%22%7D) e confirme. Você também pode colar a URL deste repositório em **Adicionar aplicativo**.
-3. Permita as notificações do Obtainium. Quando aparecer uma versão nova, toque em **Atualizar** e confirme a instalação se o Android pedir. O Obtainium acompanha as versões mesmo com o GymMane fechado.
+2. No celular, abra [Adicionar Repforja ao Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22io.github.adrianrosa07.gymmane.ptbr%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FAdrianRosa07%2FRepforja%22%2C%22author%22%3A%22AdrianRosa07%22%2C%22name%22%3A%22Repforja%22%7D) e confirme. Você também pode colar a URL deste repositório em **Adicionar aplicativo**.
+3. Permita as notificações do Obtainium. Quando aparecer uma versão nova, toque em **Atualizar** e confirme a instalação se o Android pedir. O Obtainium acompanha as versões mesmo com o Repforja fechado.
 
 Quem prefere baixar pelo navegador pode usar sempre o link de download acima. Quem vem da edição 2.5.0 precisa fazer a migração abaixo uma vez.
 
@@ -41,6 +43,9 @@ A edição 2.5.1 tem um identificador Android próprio e aparece no celular como
 
 Nas próximas versões desta edição, abra o APK mais recente e toque em **Atualizar**. Se o Android recusar a atualização, preserve a instalação e o histórico enquanto confere a origem e a versão do arquivo.
 
+## Licença
+
+Baseado no [GymMane de InlitX](https://github.com/InlitX/GymMane), modificado em 29 de novembro de 2026 na edição brasileira que passou a se chamar Repforja.
 O código está disponível sob a [GPL-3.0](LICENSE) e os [termos adicionais de atribuição](ADDITIONAL_TERMS.md).
 As fontes dos dados nutricionais estão nos [créditos](CREDITS.md).
 

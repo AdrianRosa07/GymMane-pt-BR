@@ -160,7 +160,7 @@ jobs:
           if gh release view "$TAG" --json isDraft,targetCommitish > "$RUNNER_TEMP/release.json"; then
             jq -e --arg commit "$GITHUB_SHA" '.isDraft and .targetCommitish == $commit' "$RUNNER_TEMP/release.json"
           else
-            gh release create "$TAG" --draft --target "$GITHUB_SHA" --title "GymMane PT-BR $VERSION" --generate-notes
+            gh release create "$TAG" --draft --target "$GITHUB_SHA" --title "Repforja $VERSION" --generate-notes
           fi
           gh release upload "$TAG" "$RUNNER_TEMP/GymMane-pt-BR.apk" --clobber
           gh release edit "$TAG" --draft=false --latest
